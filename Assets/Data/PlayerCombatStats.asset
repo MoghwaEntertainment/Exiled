@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1c2eb9adeea6a7408734e45bebfd402, type: 3}
+  m_Name: PlayerCombatStats
+  m_EditorClassIdentifier: Assembly-CSharp::Exiled.PlayerCombatStats
+  changeTapTime: 0.25
+  attackBufferTime: 0.12
+  comboResetTime: 0.6
+  dashAttackGrace: 0.08
+  swordElement: 0
+  swordForward:
+    hitboxOffset: {x: 1.05, y: 0.95}
+    hitboxSize: {x: 1.5, y: 1.1}
+    activeTime: 0.1
+    cooldown: 0.3
+    damage: 1
+  swordUp:
+    hitboxOffset: {x: 0, y: 2.15}
+    hitboxSize: {x: 1.3, y: 1.3}
+    activeTime: 0.1
+    cooldown: 0.3
+    damage: 1
+  swordDown:
+    hitboxOffset: {x: 1, y: 0.35}
+    hitboxSize: {x: 1.6, y: 0.7}
+    activeTime: 0.1
+    cooldown: 0.3
+    damage: 1
+  swordAirForward:
+    hitboxOffset: {x: 1.05, y: 0.95}
+    hitboxSize: {x: 1.5, y: 1.1}
+    activeTime: 0.1
+    cooldown: 0.3
+    damage: 1
+  swordAirUp:
+    hitboxOffset: {x: 0, y: 2.15}
+    hitboxSize: {x: 1.3, y: 1.3}
+    activeTime: 0.1
+    cooldown: 0.3
+    damage: 1
+  swordAirDown:
+    hitboxOffset: {x: 0, y: -0.5}
+    hitboxSize: {x: 1.2, y: 1.3}
+    activeTime: 0.12
+    cooldown: 0.3
+    damage: 1
+  swordDashAttack:
+    hitboxOffset: {x: 1.3, y: 0.9}
+    hitboxSize: {x: 2.2, y: 1}
+    activeTime: 0.15
+    cooldown: 0.35
+    damage: 1.5
+  swordSkill:
+    hitboxOffset: {x: 0.6, y: 1}
+    hitboxSize: {x: 3, y: 1.8}
+    activeTime: 0.15
+    cooldown: 0.6
+    damage: 2
+  spearElement: 1
+  spearRush:
+    hitboxOffset: {x: 0.9, y: 0.9}
+    hitboxSize: {x: 1.4, y: 1}
+    activeTime: 0
+    cooldown: 0.4
+    damage: 2
+  hammerElement: 2
+  hammerChargeTime: 0.6
+  hammerSmash:
+    hitboxOffset: {x: 1.1, y: 0.8}
+    hitboxSize: {x: 1.6, y: 1.6}
+    activeTime: 0.12
+    cooldown: 0.45
+    damage: 2
+  hammerChargedSmash:
+    hitboxOffset: {x: 1.3, y: 0.9}
+    hitboxSize: {x: 2.2, y: 2}
+    activeTime: 0.15
+    cooldown: 0.6
+    damage: 7
+  superJumpCooldown: 0.5
+  hammerSuperJumpLaunch:
+    hitboxOffset: {x: 0, y: 0.2}
+    hitboxSize: {x: 2.4, y: 0.6}
+    activeTime: 0.1
+    cooldown: 0
+    damage: 2
+  hammerSuperJumpHead:
+    hitboxOffset: {x: 0, y: 2.4}
+    hitboxSize: {x: 1.3, y: 1.2}
+    activeTime: 0
+    cooldown: 0
+    damage: 2
