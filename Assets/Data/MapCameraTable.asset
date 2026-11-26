@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cb9e3c8c35b2c44baa7643c5e683a5e, type: 3}
+  m_Name: MapCameraTable
+  m_EditorClassIdentifier: Assembly-CSharp::Exiled.MapCameraTable
+  rows:
+  - index: 1010
+    offset: {x: 0, y: 0}
+    xFacing: 0
+    triggerIndex: 0
+    camAreaIndex: 0
+  - index: 1011
+    offset: {x: 0, y: 0}
+    xFacing: 3
+    triggerIndex: 1
+    camAreaIndex: 1011
+  - index: 1012
+    offset: {x: 0, y: 2}
+    xFacing: 0
+    triggerIndex: 0
+    camAreaIndex: 1012

@@ -10,14 +10,12 @@ namespace Exiled
     ///  - 플레이어가 바꾼 키: 환경설정 메뉴(Esc)에서 변경 → PlayerPrefs 에 저장 (InputBindingStore)
     ///
     /// 기본 배치                      키보드          패드
-    ///  이동                           WASD           좌스틱 / D패드
-    ///  점프                           Space          A
-    ///  대시                           L              RT
-    ///  달리기 (홀드)                   LCtrl          LT      * 대시 버튼을 누른 채 유지해도 달리기
-    ///  공격                           J              X
-    ///  스킬                           K              Y
-    ///  체인지 (홀드)                   LShift         RB      * 체인지+공격 = 창, 체인지+스킬 = 망치
-    ///  갈고리                         I              LB
+    ///  이동                           방향키          좌스틱 / D패드
+    ///  점프                           X              A
+    ///  돌진 (대시)                     C              LB      * 지상 돌진 후 누르고 있으면 달리기
+    ///  공격                           Z              RB      * 현재 무기로 공격
+    ///  스킬                           A              RT      * ↑ 슈퍼 점프(검) / ←→ 창 돌진 / 홀드 파쇄(둔기) — 쓰면 그 무기로 바뀜
+    ///  갈고리                         S              LT
     /// </summary>
     [DefaultExecutionOrder(-100)]
     public class GameInput : MonoBehaviour
@@ -39,10 +37,8 @@ namespace Exiled
         public InputAction Move { get; private set; }
         public InputAction Jump { get; private set; }
         public InputAction Dash { get; private set; }
-        public InputAction Run { get; private set; }
         public InputAction Attack { get; private set; }
         public InputAction Skill { get; private set; }
-        public InputAction Change { get; private set; }
         public InputAction Grapple { get; private set; }
 
         /// <summary>원본 이동 벡터</summary>
@@ -51,6 +47,8 @@ namespace Exiled
         public Vector2 MoveDigital { get; private set; }
         /// <summary>환경설정 메뉴가 열려 있으면 false</summary>
         public bool GameplayEnabled { get; private set; } = true;
+        /// <summary>화면 전환 연출(입장 · 퇴장 · 사망) 중이면 true — 게임 입력을 받지 않음</summary>
+        public bool InputBlocked { get; private set; }
 
         /// <summary>키 배치가 바뀌었을 때 (HUD 갱신 등)</summary>
         public event Action BindingsChanged;
@@ -72,10 +70,8 @@ namespace Exiled
             Move = Map.FindAction("Move", true);
             Jump = Map.FindAction("Jump", true);
             Dash = Map.FindAction("Dash", true);
-            Run = Map.FindAction("Run", true);
             Attack = Map.FindAction("Attack", true);
             Skill = Map.FindAction("Skill", true);
-            Change = Map.FindAction("Change", true);
             Grapple = Map.FindAction("Grapple", true);
 
             InputBindingStore.Load(Asset);
@@ -86,7 +82,7 @@ namespace Exiled
 
         void OnEnable()
         {
-            if (GameplayEnabled) Map?.Enable();
+            if (GameplayEnabled && !InputBlocked) Map?.Enable();
         }
 
         void OnDisable() => Map?.Disable();
@@ -98,7 +94,7 @@ namespace Exiled
 
         void Update()
         {
-            if (!GameplayEnabled || Move == null)
+            if (!GameplayEnabled || InputBlocked || Move == null)
             {
                 MoveRaw = Vector2.zero;
                 MoveDigital = Vector2.zero;
@@ -115,7 +111,7 @@ namespace Exiled
         {
             GameplayEnabled = on;
             if (Map == null) return;
-            if (on && isActiveAndEnabled) Map.Enable();
+            if (on && !InputBlocked && isActiveAndEnabled) Map.Enable();
             else Map.Disable();
             if (!on)
             {
@@ -125,6 +121,21 @@ namespace Exiled
         }
 
         public void NotifyBindingsChanged() => BindingsChanged?.Invoke();
+
+        /// <summary>연출 중 입력 차단. 환경설정의 SetGameplayEnabled 와 따로 관리 (둘 다 풀려야 입력을 받음)</summary>
+        public void SetInputBlocked(bool on)
+        {
+            if (InputBlocked == on) return;
+            InputBlocked = on;
+            if (on)
+            {
+                MoveRaw = Vector2.zero;
+                MoveDigital = Vector2.zero;
+            }
+            if (Map == null) return;
+            if (!on && GameplayEnabled && isActiveAndEnabled) Map.Enable();
+            else if (on) Map.Disable();
+        }
 
         // ───────────────────────── 바인딩 조회 ─────────────────────────
 
@@ -163,11 +174,20 @@ namespace Exiled
         {
             int i = FindBindingIndex(action, group, part);
             if (i < 0) return "-";
+            // 방향키는 "Up Arrow" 대신 기호로
+            string path = action.bindings[i].effectivePath;
+            if (!string.IsNullOrEmpty(path))
+            {
+                if (path.EndsWith("/upArrow")) return "↑";
+                if (path.EndsWith("/downArrow")) return "↓";
+                if (path.EndsWith("/leftArrow")) return "←";
+                if (path.EndsWith("/rightArrow")) return "→";
+            }
             string s = action.GetBindingDisplayString(i);
             return string.IsNullOrEmpty(s) ? "-" : s;
         }
 
-        /// <summary>이동 키 4개를 이어 붙인 표시 (예: "W/A/S/D")</summary>
+        /// <summary>이동 키 4개를 이어 붙인 표시 (예: "↑/←/↓/→")</summary>
         public string MoveKeyNames(string group = KeyboardGroup) =>
             KeyName(Move, group, "up") + "/" + KeyName(Move, group, "left") + "/" +
             KeyName(Move, group, "down") + "/" + KeyName(Move, group, "right");
@@ -182,18 +202,16 @@ namespace Exiled
 
             InputAction move = map.AddAction("Move", InputActionType.Value);
             move.AddCompositeBinding("2DVector")
-                .With("Up", "<Keyboard>/w", KeyboardGroup).With("Down", "<Keyboard>/s", KeyboardGroup)
-                .With("Left", "<Keyboard>/a", KeyboardGroup).With("Right", "<Keyboard>/d", KeyboardGroup);
+                .With("Up", "<Keyboard>/upArrow", KeyboardGroup).With("Down", "<Keyboard>/downArrow", KeyboardGroup)
+                .With("Left", "<Keyboard>/leftArrow", KeyboardGroup).With("Right", "<Keyboard>/rightArrow", KeyboardGroup);
             move.AddBinding("<Gamepad>/leftStick").WithGroup(GamepadGroup);
             move.AddBinding("<Gamepad>/dpad").WithGroup(GamepadGroup);
 
-            AddButton(map, "Jump", "<Keyboard>/space", "<Gamepad>/buttonSouth");
-            AddButton(map, "Dash", "<Keyboard>/l", "<Gamepad>/rightTrigger");
-            AddButton(map, "Run", "<Keyboard>/leftCtrl", "<Gamepad>/leftTrigger");
-            AddButton(map, "Attack", "<Keyboard>/j", "<Gamepad>/buttonWest");
-            AddButton(map, "Skill", "<Keyboard>/k", "<Gamepad>/buttonNorth");
-            AddButton(map, "Change", "<Keyboard>/leftShift", "<Gamepad>/rightShoulder");
-            AddButton(map, "Grapple", "<Keyboard>/i", "<Gamepad>/leftShoulder");
+            AddButton(map, "Jump", "<Keyboard>/x", "<Gamepad>/buttonSouth");
+            AddButton(map, "Dash", "<Keyboard>/c", "<Gamepad>/leftShoulder");
+            AddButton(map, "Attack", "<Keyboard>/z", "<Gamepad>/rightShoulder");
+            AddButton(map, "Skill", "<Keyboard>/a", "<Gamepad>/rightTrigger");
+            AddButton(map, "Grapple", "<Keyboard>/s", "<Gamepad>/leftTrigger");
             return asset;
         }
 

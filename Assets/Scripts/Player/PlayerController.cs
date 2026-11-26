@@ -68,7 +68,7 @@ namespace Exiled
 
         // 입력
         Vector2 move;
-        bool jumpHeld, dashHeld, runHeld;
+        bool jumpHeld, dashHeld;
         float jumpPressedAt = -10f, dashPressedAt = -10f, grapplePressedAt = -10f;
 
         // 점프 / 공중
@@ -106,6 +106,17 @@ namespace Exiled
         float safeTimer;
         Color baseBodyColor = new Color(0.35f, 0.6f, 1f);
 
+        /// <summary>씬의 플레이어 (가상 UI 등이 찾을 때 사용)</summary>
+        public static PlayerController Main { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => Main = null;
+
+        void OnDestroy()
+        {
+            if (Main == this) Main = null;
+        }
+
         bool HasDoubleJump => abilities == null || abilities.doubleJump;
         bool HasAirDash => abilities == null || abilities.airDash;
         bool HasWallClimb => abilities == null || abilities.wallClimb;
@@ -113,6 +124,7 @@ namespace Exiled
 
         void Awake()
         {
+            if (Main == null) Main = this;
             rb = GetComponent<Rigidbody2D>();
             col = GetComponent<CapsuleCollider2D>();
             rb.gravityScale = 0f;
@@ -137,7 +149,6 @@ namespace Exiled
                 move = input.MoveDigital;
                 jumpHeld = input.Jump.IsPressed();
                 dashHeld = input.Dash.IsPressed();
-                runHeld = input.Run.IsPressed();
                 if (input.Jump.WasPressedThisFrame()) jumpPressedAt = now;
                 if (input.Dash.WasPressedThisFrame()) dashPressedAt = now;
                 if (input.Grapple.WasPressedThisFrame()) grapplePressedAt = now;
@@ -256,11 +267,13 @@ namespace Exiled
             Vector2 v = rb.linearVelocity;
             bool wasWallSliding = IsWallSliding;
 
-            // 달리기: 버튼 홀드 또는 지상 대시 후 대시 버튼 유지
+            // 달리기: 돌진(지상 · 공중) 후 돌진 버튼을 계속 누르고 있는 동안.
+            // 방향키를 안 눌러도 보고 있는 방향으로 계속 달리고, 공중(낙하 중)에서도 달리기 속도를 유지한다.
             if (!dashHeld) runLatched = false;
-            IsRunning = runHeld || runLatched;
+            IsRunning = runLatched;
             float maxSpeed = IsRunning ? stats.runSpeed : stats.walkSpeed;
-            float targetX = move.x * maxSpeed;
+            float moveX = move.x != 0f ? move.x : (IsRunning ? Facing : 0f);
+            float targetX = moveX * maxSpeed;
 
             // 수평 이동 (관성 거의 없음)
             bool controlLocked = now < wallJumpLockUntil;
@@ -403,7 +416,7 @@ namespace Exiled
         void ClampHorizontalToMoveSpeed()
         {
             Vector2 v = rb.linearVelocity;
-            float max = (runHeld || runLatched) ? stats.runSpeed : stats.walkSpeed;
+            float max = runLatched ? stats.runSpeed : stats.walkSpeed;
             v.x = Mathf.Clamp(v.x, -max, max);
             rb.linearVelocity = v;
         }
@@ -451,12 +464,14 @@ namespace Exiled
             {
                 if (!carryPhase && stats.airDashCarryDistance > 0.0001f)
                 {
-                    // 직선 구간 끝 → 감속하며 여운 구간
+                    // 직선 구간 끝 → 하강이 시작되는 여운 구간
                     carryPhase = true;
                     remaining = stats.airDashCarryDistance;
                     carryFrom = stats.dashSpeed;
-                    float max = (runHeld || runLatched) ? stats.runSpeed : stats.walkSpeed;
-                    carryTo = Mathf.Max(0f, move.x * moveDir) * max;
+                    float max = runLatched ? stats.runSpeed : stats.walkSpeed;
+                    carryTo = stats.runWhileDashHeld && dashHeld
+                        ? stats.runSpeed // 돌진 버튼 유지 → 달리기 속도로 이어짐
+                        : Mathf.Max(0f, move.x * moveDir) * max;
                 }
                 else { EndDash(now); TickNormal(dt, now); return; }
             }
@@ -465,9 +480,13 @@ namespace Exiled
             float vy = 0f;
             if (carryPhase)
             {
-                // 등감속 (v² 이 거리에 선형) → 정확히 carryDistance 만큼 가고 이동 속도로 이어짐
-                float k = remaining / stats.airDashCarryDistance;
-                speed = Mathf.Sqrt(carryTo * carryTo + (carryFrom * carryFrom - carryTo * carryTo) * k);
+                // 감속 옵션이 켜져 있으면 등감속 (v² 이 거리에 선형) → 정확히 carryDistance 만큼 가고 이동 속도로 이어짐.
+                // 꺼져 있으면 돌진 속도를 유지한 채 떨어지기 시작한다.
+                if (stats.airDashCarryDecelerates)
+                {
+                    float k = remaining / stats.airDashCarryDistance;
+                    speed = Mathf.Sqrt(carryTo * carryTo + (carryFrom * carryFrom - carryTo * carryTo) * k);
+                }
                 if (stats.airDashCarryUsesGravity)
                     vy = rb.linearVelocity.y - stats.Gravity * stats.fallGravityMultiplier * dt;
             }
@@ -487,7 +506,7 @@ namespace Exiled
             float dist = Mathf.Abs(rb.position.x - actionStartX);
             if (air) LastAirDashDistance = dist; else LastDashDistance = dist;
 
-            if (!air && stats.runWhileDashHeld && dashHeld) runLatched = true;
+            if (stats.runWhileDashHeld && dashHeld) runLatched = true; // 지상 돌진 · 공중 돌진 모두
             ClampHorizontalToMoveSpeed();
         }
 
@@ -584,7 +603,9 @@ namespace Exiled
 
         // ───────────────────────── 창 돌진 (PlayerCombat에서 호출) ─────────────────────────
 
-        public bool TryStartRush()
+        /// <param name="dir">돌진 방향 (-1 / 1). 0이면 입력 방향, 입력이 없으면 바라보는 방향.
+        /// 스킬과 방향키를 같은 프레임에 누르는 경우가 많아서 PlayerCombat이 직접 넘긴다.</param>
+        public bool TryStartRush(int dir = 0)
         {
             if (stats == null) return false;
             if (State == PlayerState.Frozen || State == PlayerState.Rush || State == PlayerState.SuperJumpWindup) return false;
@@ -595,7 +616,7 @@ namespace Exiled
             if (IsDashing) EndDash(now);
 
             if (!IsGrounded) rushAirUsed++;
-            moveDir = InputDirOrFacing();
+            moveDir = (dir != 0 && !IsWallSliding) ? (dir > 0 ? 1 : -1) : InputDirOrFacing();
             Facing = moveDir;
             State = PlayerState.Rush;
             remaining = stats.rushDistance;
@@ -625,7 +646,7 @@ namespace Exiled
             ClampHorizontalToMoveSpeed();
         }
 
-        // ───────────────────────── 망치 슈퍼 점프 (PlayerCombat에서 호출) ─────────────────────────
+        // ───────────────────────── 슈퍼 점프 — 검을 위로 찌르며 튀어오름 (PlayerCombat에서 호출) ─────────────────────────
 
         public bool TryStartSuperJump()
         {
@@ -684,6 +705,24 @@ namespace Exiled
             stateTimer = stats != null ? stats.hazardRespawnFreeze : 0.3f;
             respawnPending = true;
             rb.linearVelocity = Vector2.zero;
+        }
+
+        /// <summary>테스트 룸 이동 · 사망 연출 등 — 진행 중인 행동을 정리하고 그 자리로 옮긴 뒤 리스폰 이벤트 (카메라가 즉시 맞춤)</summary>
+        public void TeleportTo(Vector2 position)
+        {
+            if (State == PlayerState.Grapple) EndGrapple(false);
+            State = PlayerState.Normal;
+            stateTimer = 0f;
+            respawnPending = false;
+            rb.linearVelocity = Vector2.zero;
+            rb.position = position;
+            transform.position = position;
+            safePosition = position;
+            safeTimer = 0f;
+            IsWallSliding = false;
+            jumpRising = false;
+            ResetAirMoves();
+            Respawned?.Invoke();
         }
 
         void TickFrozen(float dt)

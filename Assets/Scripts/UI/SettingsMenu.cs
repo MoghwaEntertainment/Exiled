@@ -38,11 +38,9 @@ namespace Exiled
             new Row("이동 (왼쪽)", "Move", "left", ""),
             new Row("이동 (오른쪽)", "Move", "right", ""),
             new Row("점프", "Jump"),
-            new Row("대시", "Dash"),
-            new Row("달리기 (홀드)", "Run"),
+            new Row("돌진 (홀드 = 달리기)", "Dash"),
             new Row("공격", "Attack"),
-            new Row("스킬", "Skill"),
-            new Row("체인지 (홀드)", "Change"),
+            new Row("스킬 (방향 / 홀드)", "Skill"),
             new Row("갈고리", "Grapple"),
         };
 
@@ -152,6 +150,8 @@ namespace Exiled
                 .WithControlsExcluding("<Keyboard>/anyKey")
                 .WithControlsExcluding("<Keyboard>/f1")
                 .WithControlsExcluding("<Keyboard>/f2")
+                .WithControlsExcluding("<Keyboard>/f3")
+                .WithControlsExcluding("<Keyboard>/f4")
                 .WithControlsExcluding("<Mouse>/position")
                 .WithControlsExcluding("<Mouse>/delta")
                 .WithControlsExcluding("<Mouse>/scroll")

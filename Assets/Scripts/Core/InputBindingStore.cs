@@ -10,7 +10,8 @@ namespace Exiled
     /// </summary>
     public static class InputBindingStore
     {
-        public const string PrefsKey = "Exiled.InputBindings.v1";
+        // v2: 기본 배치를 방향키 + Z/X/C/A/S 로 바꾸면서 예전 변경분은 버림
+        public const string PrefsKey = "Exiled.InputBindings.v2";
 
         public static void Load(InputActionAsset asset)
         {

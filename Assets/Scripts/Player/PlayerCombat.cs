@@ -5,13 +5,13 @@ using UnityEngine;
 namespace Exiled
 {
     /// <summary>
-    /// 무기 입력 — 블러드본 변형 공격처럼 '체인지 홀드 + 버튼'으로 다른 무기가 튀어나온다.
-    ///   공격              → 검 (기본 무기). 2모션 교대, 성능 동일. 앞/위/아래, 대시 공격, 점프 공격
-    ///   스킬              → 검 스킬 (임시: 넓은 베기)
-    ///   체인지 + 공격     → 창: 돌진 (완전 직선, 불) / 공중이면 점프 돌진
-    ///   체인지 + 스킬     → 망치 (전기): 탭 = 내려치기, 홀드 = 차지, 위 + = 슈퍼 점프
-    ///   체인지 단독 탭    → 빈 슬롯 (ChangeTapped 이벤트)
-    /// 공격은 이동을 막지 않는다. 쿨다운은 무기별이라 검 후딜 중에도 창/망치로 바로 이어진다.
+    /// 무기 입력 — 스킬을 쓰면 그 스킬의 무기로 바뀌고, 이후 기본 공격도 그 무기(원소)로 나간다.
+    ///   공격 (Z / RB)           → 현재 무기로 공격. 2모션 교대(성능 동일), 앞/위/아래, 대시 공격, 점프 공격
+    ///                              공중 ↓ + 공격 = 하단 쳐내기 (포고)
+    ///   ↑ + 스킬 (A / RT)       → 검: 슈퍼 점프 (지상에서만, 위로 찌르며 튀어오름)
+    ///   ←→ + 스킬               → 창: 돌진 (완전 직선, 불) / 공중이면 공중 돌진
+    ///   스킬 홀드               → 둔기: 0.6초 모은 뒤 떼면 파쇄 (약한 벽), 일찍 떼면 내려치기 (전기)
+    /// 방향은 ↑ 이 ←→ 보다 우선. 공격은 이동을 막지 않는다. 스킬 쿨다운은 스킬별.
     /// </summary>
     [DefaultExecutionOrder(-10)]
     public class PlayerCombat : MonoBehaviour
@@ -27,13 +27,46 @@ namespace Exiled
         public SpriteRenderer chargeBar;
         public bool showHitboxes = true;
 
+        /// <summary>지금 들고 있는 무기 — 기본 공격의 원소와 색이 이걸 따른다</summary>
+        public WeaponType CurrentWeapon { get; private set; } = WeaponType.Sword;
+        /// <summary>마지막으로 판정을 낸 무기 (HUD 표시용)</summary>
         public WeaponType LastWeapon { get; private set; } = WeaponType.Sword;
         public string LastActionName { get; private set; } = "-";
         public bool IsCharging { get; private set; }
         public float ChargeRatio =>
             IsCharging && stats != null ? Mathf.Clamp01((Time.time - chargeStartTime) / Mathf.Max(0.01f, stats.hammerChargeTime)) : 0f;
 
-        public event Action ChangeTapped;
+        /// <summary>무기가 바뀐 순간 (새 무기)</summary>
+        public event Action<WeaponType> WeaponChanged;
+
+        public bool HasSpear => abilities == null || abilities.spear;
+        public bool HasHammer => abilities == null || abilities.hammer;
+        public bool HasSuperJump => abilities == null || abilities.superJump;
+
+        public static string WeaponName(WeaponType w)
+        {
+            switch (w)
+            {
+                case WeaponType.Spear: return "창";
+                case WeaponType.Hammer: return "둔기";
+                default: return "검";
+            }
+        }
+
+        /// <summary>스킬 쿨다운 남은 비율 (0 = 사용 가능). 검 = 슈퍼 점프, 창 = 돌진, 둔기 = 내려치기/파쇄</summary>
+        public float SkillCooldown01(WeaponType w)
+        {
+            float now = Time.time;
+            switch (w)
+            {
+                case WeaponType.Spear: return Remain(spearReadyTime, spearCooldownLength, now);
+                case WeaponType.Hammer: return Remain(hammerReadyTime, hammerCooldownLength, now);
+                default: return Remain(superJumpReadyTime, superJumpCooldownLength, now);
+            }
+        }
+
+        static float Remain(float readyAt, float length, float now) =>
+            length <= 0.0001f ? 0f : Mathf.Clamp01((readyAt - now) / length);
 
         class ActiveHitbox
         {
@@ -56,22 +89,20 @@ namespace Exiled
         ContactFilter2D hitFilter;
         Rigidbody2D rb;
 
-        float swordReadyTime, skillReadyTime, spearReadyTime, hammerReadyTime;
-        float lastSwordAttackTime = -10f;
+        float attackReadyTime, superJumpReadyTime, spearReadyTime, hammerReadyTime;
+        float superJumpCooldownLength, spearCooldownLength, hammerCooldownLength;
+        float lastAttackTime = -10f;
         int comboIndex;
-        float swordBufferedAt = -10f;
-        float changePressedAt = -10f;
-        bool comboUsedDuringChange;
+        float attackBufferedAt = -10f;
         float chargeStartTime;
 
         static readonly Color SwordColorA = new Color(1f, 1f, 1f, 0.35f);
         static readonly Color SwordColorB = new Color(0.75f, 0.9f, 1f, 0.35f);
-        static readonly Color SpearColor = new Color(1f, 0.5f, 0.1f, 0.45f);
-        static readonly Color HammerColor = new Color(0.3f, 0.85f, 1f, 0.45f);
+        static readonly Color SpearColorA = new Color(1f, 0.5f, 0.1f, 0.45f);
+        static readonly Color SpearColorB = new Color(1f, 0.68f, 0.3f, 0.45f);
+        static readonly Color HammerColorA = new Color(0.3f, 0.85f, 1f, 0.45f);
+        static readonly Color HammerColorB = new Color(0.55f, 0.95f, 1f, 0.45f);
         static readonly Color ChargedColor = new Color(1f, 0.9f, 0.2f, 0.55f);
-
-        bool HasSpear => abilities == null || abilities.spear;
-        bool HasHammer => abilities == null || abilities.hammer;
 
         void Awake()
         {
@@ -107,48 +138,34 @@ namespace Exiled
             float now = Time.time;
             bool frozen = controller.State == PlayerState.Frozen;
 
-            if (input.Change.WasPressedThisFrame())
-            {
-                changePressedAt = now;
-                comboUsedDuringChange = false;
-            }
-            bool changeHeld = input.Change.IsPressed();
-
             if (!frozen)
             {
-                if (input.Attack.WasPressedThisFrame())
-                {
-                    if (changeHeld && HasSpear) { comboUsedDuringChange = true; DoSpear(now); }
-                    else swordBufferedAt = now;
-                }
+                if (input.Attack.WasPressedThisFrame()) attackBufferedAt = now;
+                if (input.Skill.WasPressedThisFrame()) OnSkillPressed(now);
 
-                if (input.Skill.WasPressedThisFrame())
+                // 기본 공격은 선입력 허용
+                if (now - attackBufferedAt <= stats.attackBufferTime && now >= attackReadyTime)
                 {
-                    if (changeHeld && HasHammer) { comboUsedDuringChange = true; BeginHammer(now); }
-                    else DoSwordSkill(now);
+                    attackBufferedAt = -10f;
+                    IsCharging = false; // 모으던 파쇄는 취소
+                    DoAttack(now);
                 }
-
-                // 검 공격은 선입력 허용
-                if (now - swordBufferedAt <= stats.attackBufferTime && now >= swordReadyTime)
-                {
-                    swordBufferedAt = -10f;
-                    DoSwordAttack(now);
-                }
-            }
-
-            if (input.Change.WasReleasedThisFrame() && !comboUsedDuringChange && now - changePressedAt <= stats.changeTapTime)
-            {
-                LastActionName = "체인지 탭 (빈 슬롯)";
-                ChangeTapped?.Invoke();
             }
 
             UpdateCharge(now, frozen);
             UpdateVisuals();
         }
 
-        // ───────────────────────── 검 ─────────────────────────
+        void SetWeapon(WeaponType w)
+        {
+            if (CurrentWeapon == w) return;
+            CurrentWeapon = w;
+            WeaponChanged?.Invoke(w);
+        }
 
-        void DoSwordAttack(float now)
+        // ───────────────────────── 기본 공격 (현재 무기) ─────────────────────────
+
+        void DoAttack(float now)
         {
             bool grounded = controller.IsGrounded;
             float y = input.MoveDigital.y;
@@ -160,86 +177,108 @@ namespace Exiled
 
             if (y > 0f)
             {
-                def = grounded ? stats.swordUp : stats.swordAirUp;
-                name = grounded ? "검: 위 베기" : "검: 점프 위 베기";
+                def = grounded ? stats.up : stats.airUp;
+                name = grounded ? "위 공격" : "점프 위 공격";
             }
             else if (y < 0f && !grounded)
             {
-                def = stats.swordAirDown;
+                def = stats.airDown;
                 flags |= HitFlags.DownSlash;
-                name = "검: 점프 아래 베기";
+                name = "하단 쳐내기";
             }
             else if (y < 0f)
             {
-                def = stats.swordDown;
-                name = "검: 아래 베기";
+                def = stats.down;
+                name = "아래 공격";
             }
             else if (dashAttack)
             {
-                def = stats.swordDashAttack;
-                name = "검: 대시 공격";
+                def = stats.dashAttack;
+                name = "대시 공격";
             }
             else
             {
-                def = grounded ? stats.swordForward : stats.swordAirForward;
-                name = grounded ? "검: 앞 베기" : "검: 점프 앞 베기";
+                def = grounded ? stats.forward : stats.airForward;
+                name = grounded ? "앞 공격" : "점프 앞 공격";
             }
 
             // 2모션 교대 (성능 동일, 표시만 다름)
-            comboIndex = now - lastSwordAttackTime <= stats.comboResetTime ? 1 - comboIndex : 0;
-            lastSwordAttackTime = now;
-            swordReadyTime = now + def.cooldown;
-            LastActionName = name + (comboIndex == 0 ? " [1]" : " [2]");
+            comboIndex = now - lastAttackTime <= stats.comboResetTime ? 1 - comboIndex : 0;
+            lastAttackTime = now;
+            attackReadyTime = now + def.cooldown;
+            WeaponType w = CurrentWeapon;
+            LastActionName = WeaponName(w) + ": " + name + (comboIndex == 0 ? " [1]" : " [2]");
 
             bool downSlash = (flags & HitFlags.DownSlash) != 0;
-            Spawn(def, WeaponType.Sword, stats.swordElement, flags, comboIndex == 0 ? SwordColorA : SwordColorB, downSlash, null);
+            Spawn(def, w, stats.ElementOf(w), flags, AttackColor(w, comboIndex), downSlash, null);
         }
 
-        void DoSwordSkill(float now)
+        static Color AttackColor(WeaponType w, int combo)
         {
-            if (now < skillReadyTime) return;
-            var def = stats.swordSkill;
-            skillReadyTime = now + def.cooldown;
-            LastActionName = "검: 스킬 (임시 넓은 베기)";
-            Spawn(def, WeaponType.Sword, stats.swordElement, HitFlags.Skill, SwordColorA, false, null);
+            switch (w)
+            {
+                case WeaponType.Spear: return combo == 0 ? SpearColorA : SpearColorB;
+                case WeaponType.Hammer: return combo == 0 ? HammerColorA : HammerColorB;
+                default: return combo == 0 ? SwordColorA : SwordColorB;
+            }
         }
 
-        // ───────────────────────── 창 ─────────────────────────
+        // ───────────────────────── 스킬 (방향으로 무기 선택) ─────────────────────────
 
-        void DoSpear(float now)
+        void OnSkillPressed(float now)
         {
-            if (now < spearReadyTime) return;
-            bool grounded = controller.IsGrounded;
-            if (!controller.TryStartRush()) return;
+            if (IsCharging) return;
+            Vector2 d = input.MoveDigital;
+            if (d.y > 0f) { DoSuperJump(now); return; }
+            if (d.x != 0f) { DoSpearRush(now, d.x > 0f ? 1 : -1); return; }
+            BeginHammer(now);
+        }
 
-            spearReadyTime = now + stats.spearRush.cooldown;
-            LastActionName = grounded ? "창: 돌진" : "창: 점프 돌진";
+        // 검: ↑ + 스킬
+        void DoSuperJump(float now)
+        {
+            if (!HasSuperJump || now < superJumpReadyTime) return;
+            if (!controller.IsGrounded) { LastActionName = "검: 슈퍼 점프 (지상에서만)"; return; }
+            if (!controller.TryStartSuperJump()) return;
+
+            superJumpCooldownLength = stats.superJumpCooldown;
+            superJumpReadyTime = now + superJumpCooldownLength;
+            SetWeapon(WeaponType.Sword);
+            LastActionName = "검: 슈퍼 점프";
+        }
+
+        void OnSuperJumpLaunched()
+        {
+            if (stats == null) return;
             int id = controller.ActionId;
-            Spawn(stats.spearRush, WeaponType.Spear, stats.spearElement, HitFlags.Rush, SpearColor, false,
+            Spawn(stats.superJumpHead, WeaponType.Sword, stats.swordElement, HitFlags.SuperJump, ChargedColor, false,
+                () => controller.IsSuperJumpRising && controller.ActionId == id);
+        }
+
+        // 창: ←→ + 스킬
+        void DoSpearRush(float now, int dir)
+        {
+            if (!HasSpear || now < spearReadyTime) return;
+            bool grounded = controller.IsGrounded;
+            if (!controller.TryStartRush(dir)) return;
+
+            spearCooldownLength = stats.spearRush.cooldown;
+            spearReadyTime = now + spearCooldownLength;
+            SetWeapon(WeaponType.Spear);
+            LastActionName = grounded ? "창: 돌진" : "창: 공중 돌진";
+            int id = controller.ActionId;
+            Spawn(stats.spearRush, WeaponType.Spear, stats.spearElement, HitFlags.Rush, SpearColorA, false,
                 () => controller.State == PlayerState.Rush && controller.ActionId == id);
         }
 
-        // ───────────────────────── 망치 ─────────────────────────
-
+        // 둔기: 스킬 홀드
         void BeginHammer(float now)
         {
-            if (now < hammerReadyTime || IsCharging) return;
-            LastWeapon = WeaponType.Hammer;
-
-            // 위 + 망치 (지상) → 바닥을 내려쳐 슈퍼 점프
-            if (input.MoveDigital.y > 0f && controller.IsGrounded)
-            {
-                if (controller.TryStartSuperJump())
-                {
-                    hammerReadyTime = now + stats.superJumpCooldown;
-                    LastActionName = "망치: 슈퍼 점프";
-                }
-                return;
-            }
-
+            if (!HasHammer || now < hammerReadyTime) return;
+            SetWeapon(WeaponType.Hammer);
             IsCharging = true;
             chargeStartTime = now;
-            LastActionName = "망치: 차지 중...";
+            LastActionName = "둔기: 힘 모으는 중...";
         }
 
         void UpdateCharge(float now, bool frozen)
@@ -252,19 +291,11 @@ namespace Exiled
             IsCharging = false;
             bool charged = now - chargeStartTime >= stats.hammerChargeTime;
             var def = charged ? stats.hammerChargedSmash : stats.hammerSmash;
-            hammerReadyTime = now + def.cooldown;
-            LastActionName = charged ? "망치: 차지 내려치기" : "망치: 내려치기";
+            hammerCooldownLength = def.cooldown;
+            hammerReadyTime = now + hammerCooldownLength;
+            LastActionName = charged ? "둔기: 파쇄" : "둔기: 내려치기";
             Spawn(def, WeaponType.Hammer, stats.hammerElement, charged ? HitFlags.Charged : HitFlags.None,
-                charged ? ChargedColor : HammerColor, false, null);
-        }
-
-        void OnSuperJumpLaunched()
-        {
-            if (stats == null) return;
-            int id = controller.ActionId;
-            Spawn(stats.hammerSuperJumpLaunch, WeaponType.Hammer, stats.hammerElement, HitFlags.SuperJump, HammerColor, false, null);
-            Spawn(stats.hammerSuperJumpHead, WeaponType.Hammer, stats.hammerElement, HitFlags.SuperJump, ChargedColor, false,
-                () => controller.IsSuperJumpRising && controller.ActionId == id);
+                charged ? ChargedColor : HammerColorA, false, null);
         }
 
         // ───────────────────────── 히트박스 ─────────────────────────

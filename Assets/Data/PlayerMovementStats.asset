@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PlayerMovementStats
   m_EditorClassIdentifier: Assembly-CSharp::Exiled.PlayerMovementStats
   walkSpeed: 3
-  runSpeed: 6
+  runSpeed: 10
   groundAccelTime: 0.03
   groundDecelTime: 0.02
   airAccelTime: 0.05
@@ -31,12 +31,13 @@ MonoBehaviour:
   dashDistance: 4
   dashSpeed: 20
   dashCooldown: 0.25
-  airDashStraightDistance: 2.75
-  airDashCarryDistance: 1
+  airDashStraightDistance: 2
+  airDashCarryDistance: 2
   airDashCarryUsesGravity: 1
+  airDashCarryDecelerates: 0
   airDashes: 1
   wallSlideSpeed: 3
-  wallJumpHeight: 2.6
+  wallJumpHeight: 3
   wallJumpHorizontalSpeed: 6
   wallJumpControlLockTime: 0.13
   wallCoyoteTime: 0.08
