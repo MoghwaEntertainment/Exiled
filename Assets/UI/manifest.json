@@ -1,0 +1,1244 @@
+{
+  "version": 1,
+  "referenceCanvas": {
+    "width": 1672,
+    "height": 941,
+    "origin": "top-left",
+    "unit": "px"
+  },
+  "format": "RGBA PNG",
+  "textPolicy": "텍스트와 수치는 PNG에 넣지 않고 게임 UI에서 표시. Screens는 시안 확인용 통이미지.",
+  "assetScope": "원본 통이미지에서 분리 가능한 화면은 그대로 보존. 투명 부품은 같은 디자인으로 재구성했으며 원래 레이어의 무손실 복구본은 아님.",
+  "assets": [
+    {
+      "id": "icon_weapon_sword",
+      "path": "Icons/Weapons/icon_weapon_sword.png",
+      "width": 155,
+      "height": 311,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9993,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 0,
+      "sourceRect": {
+        "x": 83,
+        "y": 2,
+        "width": 155,
+        "height": 311
+      }
+    },
+    {
+      "id": "icon_weapon_hammer",
+      "path": "Icons/Weapons/icon_weapon_hammer.png",
+      "width": 187,
+      "height": 302,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9995,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 1,
+      "sourceRect": {
+        "x": 383,
+        "y": 8,
+        "width": 187,
+        "height": 302
+      }
+    },
+    {
+      "id": "icon_weapon_spear",
+      "path": "Icons/Weapons/icon_weapon_spear.png",
+      "width": 101,
+      "height": 309,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9997,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 2,
+      "sourceRect": {
+        "x": 722,
+        "y": 4,
+        "width": 101,
+        "height": 309
+      }
+    },
+    {
+      "id": "icon_item_holy_book",
+      "path": "Icons/Items/icon_item_holy_book.png",
+      "width": 237,
+      "height": 273,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9998,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 3,
+      "sourceRect": {
+        "x": 983,
+        "y": 26,
+        "width": 237,
+        "height": 273
+      }
+    },
+    {
+      "id": "icon_category_key",
+      "path": "Icons/Items/icon_category_key.png",
+      "width": 163,
+      "height": 309,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 4,
+      "sourceRect": {
+        "x": 79,
+        "y": 318,
+        "width": 163,
+        "height": 309
+      }
+    },
+    {
+      "id": "icon_item_potion",
+      "path": "Icons/Items/icon_item_potion.png",
+      "width": 159,
+      "height": 284,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9998,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 5,
+      "sourceRect": {
+        "x": 390,
+        "y": 335,
+        "width": 159,
+        "height": 284
+      }
+    },
+    {
+      "id": "icon_relic_crescent",
+      "path": "Icons/Relics/icon_relic_crescent.png",
+      "width": 232,
+      "height": 280,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9995,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 6,
+      "sourceRect": {
+        "x": 664,
+        "y": 333,
+        "width": 232,
+        "height": 280
+      }
+    },
+    {
+      "id": "icon_relic_crown",
+      "path": "Icons/Relics/icon_relic_crown.png",
+      "width": 274,
+      "height": 218,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9997,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 7,
+      "sourceRect": {
+        "x": 956,
+        "y": 353,
+        "width": 274,
+        "height": 218
+      }
+    },
+    {
+      "id": "icon_relic_crystal",
+      "path": "Icons/Relics/icon_relic_crystal.png",
+      "width": 218,
+      "height": 278,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9997,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 8,
+      "sourceRect": {
+        "x": 44,
+        "y": 647,
+        "width": 218,
+        "height": 278
+      }
+    },
+    {
+      "id": "icon_relic_locket",
+      "path": "Icons/Relics/icon_relic_locket.png",
+      "width": 270,
+      "height": 269,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9998,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 9,
+      "sourceRect": {
+        "x": 337,
+        "y": 652,
+        "width": 270,
+        "height": 269
+      }
+    },
+    {
+      "id": "icon_relic_feather",
+      "path": "Icons/Relics/icon_relic_feather.png",
+      "width": 215,
+      "height": 285,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 10,
+      "sourceRect": {
+        "x": 673,
+        "y": 639,
+        "width": 215,
+        "height": 285
+      }
+    },
+    {
+      "id": "icon_relic_bell",
+      "path": "Icons/Relics/icon_relic_bell.png",
+      "width": 208,
+      "height": 268,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9991,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 11,
+      "sourceRect": {
+        "x": 988,
+        "y": 637,
+        "width": 208,
+        "height": 268
+      }
+    },
+    {
+      "id": "icon_relic_mask",
+      "path": "Icons/Relics/icon_relic_mask.png",
+      "width": 225,
+      "height": 296,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9997,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 12,
+      "sourceRect": {
+        "x": 45,
+        "y": 944,
+        "width": 225,
+        "height": 296
+      }
+    },
+    {
+      "id": "icon_relic_sun",
+      "path": "Icons/Relics/icon_relic_sun.png",
+      "width": 275,
+      "height": 290,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9997,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 13,
+      "sourceRect": {
+        "x": 335,
+        "y": 944,
+        "width": 275,
+        "height": 290
+      }
+    },
+    {
+      "id": "icon_stat_hp",
+      "path": "Icons/Stats/icon_stat_hp.png",
+      "width": 217,
+      "height": 274,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9997,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 14,
+      "sourceRect": {
+        "x": 672,
+        "y": 957,
+        "width": 217,
+        "height": 274
+      }
+    },
+    {
+      "id": "icon_stat_fp",
+      "path": "Icons/Stats/icon_stat_fp.png",
+      "width": 178,
+      "height": 285,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "items_atlas",
+      "sourceCell": 15,
+      "sourceRect": {
+        "x": 995,
+        "y": 949,
+        "width": 178,
+        "height": 285
+      }
+    },
+    {
+      "id": "ui_tab_normal",
+      "path": "Common/Frames/ui_tab_normal.png",
+      "width": 294,
+      "height": 100,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9998,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 0,
+      "sourceRect": {
+        "x": 10,
+        "y": 116,
+        "width": 294,
+        "height": 100
+      },
+      "nineSliceBorder": {
+        "left": 20,
+        "bottom": 20,
+        "right": 20,
+        "top": 20
+      },
+      "nineSliceStatus": "초기 권장값, 실제 표시 크기에서 조정"
+    },
+    {
+      "id": "ui_tab_selected",
+      "path": "Common/Frames/ui_tab_selected.png",
+      "width": 294,
+      "height": 101,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 1,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 1,
+      "sourceRect": {
+        "x": 324,
+        "y": 115,
+        "width": 294,
+        "height": 101
+      },
+      "nineSliceBorder": {
+        "left": 20,
+        "bottom": 20,
+        "right": 20,
+        "top": 20
+      },
+      "nineSliceStatus": "초기 권장값, 실제 표시 크기에서 조정"
+    },
+    {
+      "id": "ui_keycap",
+      "path": "Common/Frames/ui_keycap.png",
+      "width": 178,
+      "height": 85,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9993,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 2,
+      "sourceRect": {
+        "x": 694,
+        "y": 119,
+        "width": 178,
+        "height": 85
+      },
+      "nineSliceBorder": {
+        "left": 17,
+        "bottom": 17,
+        "right": 17,
+        "top": 17
+      },
+      "nineSliceStatus": "초기 권장값, 실제 표시 크기에서 조정"
+    },
+    {
+      "id": "ui_row_normal",
+      "path": "Common/Frames/ui_row_normal.png",
+      "width": 305,
+      "height": 97,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 3,
+      "sourceRect": {
+        "x": 943,
+        "y": 114,
+        "width": 305,
+        "height": 97
+      },
+      "nineSliceBorder": {
+        "left": 19,
+        "bottom": 19,
+        "right": 19,
+        "top": 19
+      },
+      "nineSliceStatus": "초기 권장값, 실제 표시 크기에서 조정"
+    },
+    {
+      "id": "ui_slot_normal",
+      "path": "Common/Frames/ui_slot_normal.png",
+      "width": 210,
+      "height": 214,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9995,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 4,
+      "sourceRect": {
+        "x": 52,
+        "y": 357,
+        "width": 210,
+        "height": 214
+      },
+      "nineSliceBorder": {
+        "left": 42,
+        "bottom": 42,
+        "right": 42,
+        "top": 42
+      },
+      "nineSliceStatus": "초기 권장값, 실제 표시 크기에서 조정"
+    },
+    {
+      "id": "ui_slot_selected",
+      "path": "Common/Frames/ui_slot_selected.png",
+      "width": 211,
+      "height": 214,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 5,
+      "sourceRect": {
+        "x": 367,
+        "y": 358,
+        "width": 211,
+        "height": 214
+      },
+      "nineSliceBorder": {
+        "left": 42,
+        "bottom": 42,
+        "right": 42,
+        "top": 42
+      },
+      "nineSliceStatus": "초기 권장값, 실제 표시 크기에서 조정"
+    },
+    {
+      "id": "ui_circle_normal",
+      "path": "Common/Frames/ui_circle_normal.png",
+      "width": 274,
+      "height": 271,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 6,
+      "sourceRect": {
+        "x": 646,
+        "y": 331,
+        "width": 274,
+        "height": 271
+      }
+    },
+    {
+      "id": "ui_circle_selected",
+      "path": "Common/Frames/ui_circle_selected.png",
+      "width": 273,
+      "height": 273,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 7,
+      "sourceRect": {
+        "x": 960,
+        "y": 330,
+        "width": 273,
+        "height": 273
+      }
+    },
+    {
+      "id": "ui_panel_filled",
+      "path": "Common/Frames/ui_panel_filled.png",
+      "width": 297,
+      "height": 221,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 8,
+      "sourceRect": {
+        "x": 10,
+        "y": 672,
+        "width": 297,
+        "height": 221
+      },
+      "nineSliceBorder": {
+        "left": 44,
+        "bottom": 44,
+        "right": 44,
+        "top": 44
+      },
+      "nineSliceStatus": "초기 권장값, 실제 표시 크기에서 조정"
+    },
+    {
+      "id": "ui_panel_border",
+      "path": "Common/Frames/ui_panel_border.png",
+      "width": 294,
+      "height": 221,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 9,
+      "sourceRect": {
+        "x": 324,
+        "y": 673,
+        "width": 294,
+        "height": 221
+      },
+      "nineSliceBorder": {
+        "left": 44,
+        "bottom": 44,
+        "right": 44,
+        "top": 44
+      },
+      "nineSliceStatus": "초기 권장값, 실제 표시 크기에서 조정"
+    },
+    {
+      "id": "ui_description_panel",
+      "path": "Common/Frames/ui_description_panel.png",
+      "width": 294,
+      "height": 103,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9997,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 10,
+      "sourceRect": {
+        "x": 637,
+        "y": 736,
+        "width": 294,
+        "height": 103
+      },
+      "nineSliceBorder": {
+        "left": 21,
+        "bottom": 21,
+        "right": 21,
+        "top": 21
+      },
+      "nineSliceStatus": "초기 권장값, 실제 표시 크기에서 조정"
+    },
+    {
+      "id": "ui_row_selected",
+      "path": "Common/Frames/ui_row_selected.png",
+      "width": 297,
+      "height": 104,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 1,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 11,
+      "sourceRect": {
+        "x": 948,
+        "y": 735,
+        "width": 297,
+        "height": 104
+      },
+      "nineSliceBorder": {
+        "left": 21,
+        "bottom": 21,
+        "right": 21,
+        "top": 21
+      },
+      "nineSliceStatus": "초기 권장값, 실제 표시 크기에서 조정"
+    },
+    {
+      "id": "ui_divider",
+      "path": "Common/Frames/ui_divider.png",
+      "width": 294,
+      "height": 68,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 1,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 12,
+      "sourceRect": {
+        "x": 10,
+        "y": 1059,
+        "width": 294,
+        "height": 68
+      }
+    },
+    {
+      "id": "ui_arrow_left",
+      "path": "Common/Frames/ui_arrow_left.png",
+      "width": 90,
+      "height": 115,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9997,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 13,
+      "sourceRect": {
+        "x": 420,
+        "y": 1039,
+        "width": 90,
+        "height": 115
+      }
+    },
+    {
+      "id": "ui_close",
+      "path": "Common/Frames/ui_close.png",
+      "width": 117,
+      "height": 117,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.999,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 14,
+      "sourceRect": {
+        "x": 724,
+        "y": 1037,
+        "width": 117,
+        "height": 117
+      }
+    },
+    {
+      "id": "ui_cursor_ring",
+      "path": "Common/Frames/ui_cursor_ring.png",
+      "width": 194,
+      "height": 195,
+      "category": "frame",
+      "hasAlpha": true,
+      "transparentPixelRatio": 1,
+      "sourceAtlas": "chrome_atlas",
+      "sourceCell": 15,
+      "sourceRect": {
+        "x": 999,
+        "y": 1000,
+        "width": 194,
+        "height": 195
+      }
+    },
+    {
+      "id": "icon_skill_sword_1",
+      "path": "Icons/Skills/icon_skill_sword_1.png",
+      "width": 306,
+      "height": 269,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9998,
+      "sourceAtlas": "skills_atlas",
+      "sourceCell": 0,
+      "sourceRect": {
+        "x": 55,
+        "y": 62,
+        "width": 306,
+        "height": 269
+      }
+    },
+    {
+      "id": "icon_skill_sword_2",
+      "path": "Icons/Skills/icon_skill_sword_2.png",
+      "width": 307,
+      "height": 272,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 1,
+      "sourceAtlas": "skills_atlas",
+      "sourceCell": 1,
+      "sourceRect": {
+        "x": 404,
+        "y": 61,
+        "width": 307,
+        "height": 272
+      }
+    },
+    {
+      "id": "icon_skill_sword_3",
+      "path": "Icons/Skills/icon_skill_sword_3.png",
+      "width": 288,
+      "height": 320,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 1,
+      "sourceAtlas": "skills_atlas",
+      "sourceCell": 2,
+      "sourceRect": {
+        "x": 754,
+        "y": 29,
+        "width": 288,
+        "height": 320
+      }
+    },
+    {
+      "id": "icon_skill_sword_4",
+      "path": "Icons/Skills/icon_skill_sword_4.png",
+      "width": 314,
+      "height": 283,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "skills_atlas",
+      "sourceCell": 3,
+      "sourceRect": {
+        "x": 1095,
+        "y": 67,
+        "width": 314,
+        "height": 283
+      }
+    },
+    {
+      "id": "icon_skill_hammer_1",
+      "path": "Icons/Skills/icon_skill_hammer_1.png",
+      "width": 318,
+      "height": 286,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "skills_atlas",
+      "sourceCell": 4,
+      "sourceRect": {
+        "x": 40,
+        "y": 392,
+        "width": 318,
+        "height": 286
+      }
+    },
+    {
+      "id": "icon_skill_hammer_2",
+      "path": "Icons/Skills/icon_skill_hammer_2.png",
+      "width": 272,
+      "height": 264,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9997,
+      "sourceAtlas": "skills_atlas",
+      "sourceCell": 5,
+      "sourceRect": {
+        "x": 407,
+        "y": 393,
+        "width": 272,
+        "height": 264
+      }
+    },
+    {
+      "id": "icon_skill_hammer_3",
+      "path": "Icons/Skills/icon_skill_hammer_3.png",
+      "width": 315,
+      "height": 293,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "skills_atlas",
+      "sourceCell": 6,
+      "sourceRect": {
+        "x": 737,
+        "y": 395,
+        "width": 315,
+        "height": 293
+      }
+    },
+    {
+      "id": "icon_skill_hammer_4",
+      "path": "Icons/Skills/icon_skill_hammer_4.png",
+      "width": 312,
+      "height": 299,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 1,
+      "sourceAtlas": "skills_atlas",
+      "sourceCell": 7,
+      "sourceRect": {
+        "x": 1098,
+        "y": 382,
+        "width": 312,
+        "height": 299
+      }
+    },
+    {
+      "id": "icon_skill_spear_1",
+      "path": "Icons/Skills/icon_skill_spear_1.png",
+      "width": 318,
+      "height": 289,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "skills_atlas",
+      "sourceCell": 8,
+      "sourceRect": {
+        "x": 36,
+        "y": 724,
+        "width": 318,
+        "height": 289
+      }
+    },
+    {
+      "id": "icon_skill_spear_2",
+      "path": "Icons/Skills/icon_skill_spear_2.png",
+      "width": 303,
+      "height": 278,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9996,
+      "sourceAtlas": "skills_atlas",
+      "sourceCell": 9,
+      "sourceRect": {
+        "x": 389,
+        "y": 728,
+        "width": 303,
+        "height": 278
+      }
+    },
+    {
+      "id": "icon_skill_spear_3",
+      "path": "Icons/Skills/icon_skill_spear_3.png",
+      "width": 309,
+      "height": 286,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "skills_atlas",
+      "sourceCell": 10,
+      "sourceRect": {
+        "x": 738,
+        "y": 724,
+        "width": 309,
+        "height": 286
+      }
+    },
+    {
+      "id": "icon_skill_spear_4",
+      "path": "Icons/Skills/icon_skill_spear_4.png",
+      "width": 321,
+      "height": 292,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "skills_atlas",
+      "sourceCell": 11,
+      "sourceRect": {
+        "x": 1086,
+        "y": 724,
+        "width": 321,
+        "height": 292
+      }
+    },
+    {
+      "id": "icon_tab_stat",
+      "path": "Icons/Tabs/icon_tab_stat.png",
+      "width": 247,
+      "height": 301,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9993,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 0,
+      "sourceRect": {
+        "x": 41,
+        "y": 11,
+        "width": 247,
+        "height": 301
+      }
+    },
+    {
+      "id": "icon_tab_inventory",
+      "path": "Icons/Tabs/icon_tab_inventory.png",
+      "width": 288,
+      "height": 250,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9983,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 1,
+      "sourceRect": {
+        "x": 332,
+        "y": 52,
+        "width": 288,
+        "height": 250
+      }
+    },
+    {
+      "id": "icon_tab_monsters",
+      "path": "Icons/Tabs/icon_tab_monsters.png",
+      "width": 270,
+      "height": 278,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9982,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 2,
+      "sourceRect": {
+        "x": 658,
+        "y": 34,
+        "width": 270,
+        "height": 278
+      }
+    },
+    {
+      "id": "icon_tab_map",
+      "path": "Icons/Tabs/icon_tab_map.png",
+      "width": 285,
+      "height": 240,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9989,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 3,
+      "sourceRect": {
+        "x": 956,
+        "y": 59,
+        "width": 285,
+        "height": 240
+      }
+    },
+    {
+      "id": "icon_tab_settings",
+      "path": "Icons/Tabs/icon_tab_settings.png",
+      "width": 243,
+      "height": 241,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9988,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 4,
+      "sourceRect": {
+        "x": 39,
+        "y": 351,
+        "width": 243,
+        "height": 241
+      }
+    },
+    {
+      "id": "icon_monster_beetle",
+      "path": "Icons/Monsters/icon_monster_beetle.png",
+      "width": 277,
+      "height": 283,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9986,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 5,
+      "sourceRect": {
+        "x": 320,
+        "y": 330,
+        "width": 277,
+        "height": 283
+      }
+    },
+    {
+      "id": "icon_monster_hood",
+      "path": "Icons/Monsters/icon_monster_hood.png",
+      "width": 264,
+      "height": 293,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9994,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 6,
+      "sourceRect": {
+        "x": 632,
+        "y": 330,
+        "width": 264,
+        "height": 293
+      }
+    },
+    {
+      "id": "icon_monster_bird",
+      "path": "Icons/Monsters/icon_monster_bird.png",
+      "width": 288,
+      "height": 284,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9993,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 7,
+      "sourceRect": {
+        "x": 948,
+        "y": 333,
+        "width": 288,
+        "height": 284
+      }
+    },
+    {
+      "id": "icon_monster_mushroom",
+      "path": "Icons/Monsters/icon_monster_mushroom.png",
+      "width": 282,
+      "height": 312,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.999,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 8,
+      "sourceRect": {
+        "x": 14,
+        "y": 623,
+        "width": 282,
+        "height": 312
+      }
+    },
+    {
+      "id": "icon_monster_wolf",
+      "path": "Icons/Monsters/icon_monster_wolf.png",
+      "width": 305,
+      "height": 273,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9996,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 9,
+      "sourceRect": {
+        "x": 323,
+        "y": 639,
+        "width": 305,
+        "height": 273
+      }
+    },
+    {
+      "id": "icon_monster_crown",
+      "path": "Icons/Monsters/icon_monster_crown.png",
+      "width": 300,
+      "height": 306,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9993,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 10,
+      "sourceRect": {
+        "x": 633,
+        "y": 623,
+        "width": 300,
+        "height": 306
+      }
+    },
+    {
+      "id": "icon_map_knight",
+      "path": "Maps/Markers/icon_map_knight.png",
+      "width": 159,
+      "height": 224,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9982,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 11,
+      "sourceRect": {
+        "x": 1019,
+        "y": 659,
+        "width": 159,
+        "height": 224
+      }
+    },
+    {
+      "id": "character_knight_walk",
+      "path": "Characters/character_knight_walk.png",
+      "width": 281,
+      "height": 300,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9989,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 12,
+      "sourceRect": {
+        "x": 10,
+        "y": 935,
+        "width": 281,
+        "height": 300
+      }
+    },
+    {
+      "id": "icon_map_memory",
+      "path": "Maps/Markers/icon_map_memory.png",
+      "width": 312,
+      "height": 236,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9991,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 13,
+      "sourceRect": {
+        "x": 320,
+        "y": 979,
+        "width": 312,
+        "height": 236
+      }
+    },
+    {
+      "id": "icon_map_position",
+      "path": "Maps/Markers/icon_map_position.png",
+      "width": 87,
+      "height": 85,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9996,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 14,
+      "sourceRect": {
+        "x": 754,
+        "y": 1043,
+        "width": 87,
+        "height": 85
+      }
+    },
+    {
+      "id": "ui_arrow_down",
+      "path": "Common/Frames/ui_arrow_down.png",
+      "width": 117,
+      "height": 99,
+      "category": "icon",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9999,
+      "sourceAtlas": "navigation_atlas",
+      "sourceCell": 15,
+      "sourceRect": {
+        "x": 1037,
+        "y": 1037,
+        "width": 117,
+        "height": 99
+      }
+    },
+    {
+      "id": "ui_pause_map_geometry",
+      "path": "Maps/ui_pause_map_geometry.png",
+      "width": 1048,
+      "height": 454,
+      "category": "map",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9975,
+      "sourceAtlas": "map_shapes_atlas",
+      "sourceCell": 0,
+      "sourceRect": {
+        "x": 67,
+        "y": 102,
+        "width": 1048,
+        "height": 454
+      }
+    },
+    {
+      "id": "ui_quickmap_geometry",
+      "path": "Maps/ui_quickmap_geometry.png",
+      "width": 966,
+      "height": 472,
+      "category": "map",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9992,
+      "sourceAtlas": "map_shapes_atlas",
+      "sourceCell": 1,
+      "sourceRect": {
+        "x": 108,
+        "y": 749,
+        "width": 966,
+        "height": 472
+      }
+    },
+    {
+      "id": "bg_pause",
+      "path": "Backgrounds/bg_pause.png",
+      "width": 1672,
+      "height": 941,
+      "category": "background",
+      "hasAlpha": false,
+      "transparentPixelRatio": 0
+    },
+    {
+      "id": "bg_gameplay",
+      "path": "Backgrounds/bg_gameplay.png",
+      "width": 1672,
+      "height": 941,
+      "category": "background",
+      "hasAlpha": false,
+      "transparentPixelRatio": 0
+    },
+    {
+      "id": "monster_beetle_full",
+      "path": "Characters/monster_beetle_full.png",
+      "width": 1195,
+      "height": 1316,
+      "category": "character",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0.9992
+    },
+    {
+      "id": "memory_capture",
+      "path": "Maps/memory_capture.png",
+      "width": 486,
+      "height": 257,
+      "category": "scene",
+      "hasAlpha": false,
+      "transparentPixelRatio": 0
+    },
+    {
+      "id": "ui_pause_stat",
+      "path": "Screens/ui_pause_stat.png",
+      "width": 1672,
+      "height": 941,
+      "category": "reference_screen",
+      "hasAlpha": false,
+      "transparentPixelRatio": 0,
+      "use": "시안 확인용, 게임 UI는 분리된 PNG와 텍스트로 조립"
+    },
+    {
+      "id": "ui_pause_relics",
+      "path": "Screens/ui_pause_relics.png",
+      "width": 1672,
+      "height": 941,
+      "category": "reference_screen",
+      "hasAlpha": true,
+      "transparentPixelRatio": 0,
+      "use": "시안 확인용, 게임 UI는 분리된 PNG와 텍스트로 조립"
+    },
+    {
+      "id": "ui_pause_inventory",
+      "path": "Screens/ui_pause_inventory.png",
+      "width": 1672,
+      "height": 941,
+      "category": "reference_screen",
+      "hasAlpha": false,
+      "transparentPixelRatio": 0,
+      "use": "시안 확인용, 게임 UI는 분리된 PNG와 텍스트로 조립"
+    },
+    {
+      "id": "ui_pause_monsters",
+      "path": "Screens/ui_pause_monsters.png",
+      "width": 1672,
+      "height": 941,
+      "category": "reference_screen",
+      "hasAlpha": false,
+      "transparentPixelRatio": 0,
+      "use": "시안 확인용, 게임 UI는 분리된 PNG와 텍스트로 조립"
+    },
+    {
+      "id": "ui_pause_map",
+      "path": "Screens/ui_pause_map.png",
+      "width": 1672,
+      "height": 941,
+      "category": "reference_screen",
+      "hasAlpha": false,
+      "transparentPixelRatio": 0,
+      "use": "시안 확인용, 게임 UI는 분리된 PNG와 텍스트로 조립"
+    },
+    {
+      "id": "ui_quickmap",
+      "path": "Screens/ui_quickmap.png",
+      "width": 1672,
+      "height": 941,
+      "category": "reference_screen",
+      "hasAlpha": false,
+      "transparentPixelRatio": 0,
+      "use": "시안 확인용, 게임 UI는 분리된 PNG와 텍스트로 조립"
+    },
+    {
+      "id": "ui_pause_settings",
+      "path": "Screens/ui_pause_settings.png",
+      "width": 1672,
+      "height": 941,
+      "category": "reference_screen",
+      "hasAlpha": false,
+      "transparentPixelRatio": 0,
+      "use": "시안 확인용, 게임 UI는 분리된 PNG와 텍스트로 조립"
+    }
+  ]
+}

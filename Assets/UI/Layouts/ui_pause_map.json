@@ -1,0 +1,418 @@
+{
+  "id": "ui_pause_map",
+  "referenceCanvas": {
+    "width": 1672,
+    "height": 941,
+    "origin": "top-left",
+    "unit": "px"
+  },
+  "name": "맵",
+  "sourceSlide": 10,
+  "nodes": [
+    {
+      "id": "image_224",
+      "type": "image",
+      "assetId": "bg_pause",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 941
+      },
+      "z": 0,
+      "group": "background"
+    },
+    {
+      "id": "image_225",
+      "type": "image",
+      "assetId": "ui_panel_filled",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 82
+      },
+      "z": 10,
+      "group": "navigation",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_226",
+      "type": "image",
+      "assetId": "ui_keycap",
+      "rect": {
+        "x": 45,
+        "y": 13,
+        "width": 105,
+        "height": 52
+      },
+      "z": 20,
+      "group": "navigation"
+    },
+    {
+      "id": "text_227",
+      "type": "text",
+      "text": "LB",
+      "rect": {
+        "x": 45,
+        "y": 17,
+        "width": 105,
+        "height": 44
+      },
+      "fontSize": 25,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_228",
+      "type": "image",
+      "assetId": "ui_keycap",
+      "rect": {
+        "x": 1515,
+        "y": 13,
+        "width": 105,
+        "height": 52
+      },
+      "z": 20,
+      "group": "navigation"
+    },
+    {
+      "id": "text_229",
+      "type": "text",
+      "text": "RB",
+      "rect": {
+        "x": 1515,
+        "y": 17,
+        "width": 105,
+        "height": 44
+      },
+      "fontSize": 25,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_230",
+      "type": "image",
+      "assetId": "ui_tab_normal",
+      "rect": {
+        "x": 190,
+        "y": 9,
+        "width": 240,
+        "height": 63
+      },
+      "z": 20,
+      "group": "navigation",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "text_231",
+      "type": "text",
+      "text": "캐릭터 스탯",
+      "rect": {
+        "x": 190,
+        "y": 22,
+        "width": 240,
+        "height": 43
+      },
+      "fontSize": 28,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_232",
+      "type": "image",
+      "assetId": "ui_tab_normal",
+      "rect": {
+        "x": 452,
+        "y": 9,
+        "width": 240,
+        "height": 63
+      },
+      "z": 20,
+      "group": "navigation",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "text_233",
+      "type": "text",
+      "text": "소지품",
+      "rect": {
+        "x": 452,
+        "y": 22,
+        "width": 240,
+        "height": 43
+      },
+      "fontSize": 28,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_234",
+      "type": "image",
+      "assetId": "ui_tab_normal",
+      "rect": {
+        "x": 714,
+        "y": 9,
+        "width": 240,
+        "height": 63
+      },
+      "z": 20,
+      "group": "navigation",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "text_235",
+      "type": "text",
+      "text": "몬스터 정보",
+      "rect": {
+        "x": 714,
+        "y": 22,
+        "width": 240,
+        "height": 43
+      },
+      "fontSize": 28,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_236",
+      "type": "image",
+      "assetId": "ui_tab_selected",
+      "rect": {
+        "x": 976,
+        "y": 9,
+        "width": 240,
+        "height": 63
+      },
+      "z": 20,
+      "group": "navigation",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "text_237",
+      "type": "text",
+      "text": "맵",
+      "rect": {
+        "x": 976,
+        "y": 22,
+        "width": 240,
+        "height": 43
+      },
+      "fontSize": 28,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_238",
+      "type": "image",
+      "assetId": "ui_tab_normal",
+      "rect": {
+        "x": 1238,
+        "y": 9,
+        "width": 240,
+        "height": 63
+      },
+      "z": 20,
+      "group": "navigation",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "text_239",
+      "type": "text",
+      "text": "설정",
+      "rect": {
+        "x": 1238,
+        "y": 22,
+        "width": 240,
+        "height": 43
+      },
+      "fontSize": 28,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_240",
+      "type": "image",
+      "assetId": "ui_pause_map_geometry",
+      "rect": {
+        "x": 140,
+        "y": 247,
+        "width": 1250,
+        "height": 507
+      },
+      "z": 20,
+      "group": "body"
+    },
+    {
+      "id": "image_241",
+      "type": "image",
+      "assetId": "character_knight_walk",
+      "rect": {
+        "x": 553,
+        "y": 339,
+        "width": 68,
+        "height": 81
+      },
+      "z": 40,
+      "group": "body"
+    },
+    {
+      "id": "text_242",
+      "type": "text",
+      "text": "현위치",
+      "rect": {
+        "x": 550,
+        "y": 286,
+        "width": 110,
+        "height": 45
+      },
+      "fontSize": 25,
+      "color": "#eee4d1",
+      "z": 50,
+      "group": "body",
+      "align": "left"
+    },
+    {
+      "id": "image_243",
+      "type": "image",
+      "assetId": "ui_arrow_down",
+      "rect": {
+        "x": 585,
+        "y": 326,
+        "width": 18,
+        "height": 16
+      },
+      "z": 40,
+      "group": "body"
+    },
+    {
+      "id": "image_244",
+      "type": "image",
+      "assetId": "icon_map_memory",
+      "rect": {
+        "x": 335,
+        "y": 678,
+        "width": 44,
+        "height": 35
+      },
+      "z": 40,
+      "group": "body"
+    },
+    {
+      "id": "text_245",
+      "type": "text",
+      "text": "기억",
+      "rect": {
+        "x": 327,
+        "y": 628,
+        "width": 85,
+        "height": 41
+      },
+      "fontSize": 25,
+      "color": "#eee4d1",
+      "z": 50,
+      "group": "body",
+      "align": "left"
+    },
+    {
+      "id": "image_246",
+      "type": "image",
+      "assetId": "icon_map_memory",
+      "rect": {
+        "x": 882,
+        "y": 679,
+        "width": 46,
+        "height": 34
+      },
+      "z": 40,
+      "group": "body"
+    },
+    {
+      "id": "text_247",
+      "type": "text",
+      "text": "기억",
+      "rect": {
+        "x": 866,
+        "y": 628,
+        "width": 85,
+        "height": 41
+      },
+      "fontSize": 25,
+      "color": "#eee4d1",
+      "z": 50,
+      "group": "body",
+      "align": "left"
+    },
+    {
+      "id": "image_248",
+      "type": "image",
+      "assetId": "ui_cursor_ring",
+      "rect": {
+        "x": 861,
+        "y": 653,
+        "width": 89,
+        "height": 88
+      },
+      "z": 45,
+      "group": "body"
+    },
+    {
+      "id": "image_249",
+      "type": "image",
+      "assetId": "ui_panel_filled",
+      "rect": {
+        "x": 1100,
+        "y": 546,
+        "width": 520,
+        "height": 346
+      },
+      "z": 35,
+      "group": "body",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_250",
+      "type": "image",
+      "assetId": "memory_capture",
+      "rect": {
+        "x": 1118,
+        "y": 562,
+        "width": 485,
+        "height": 258
+      },
+      "z": 40,
+      "group": "body"
+    },
+    {
+      "id": "text_251",
+      "type": "text",
+      "text": "기억 아이템",
+      "rect": {
+        "x": 1120,
+        "y": 832,
+        "width": 480,
+        "height": 52
+      },
+      "fontSize": 28,
+      "color": "#eee4d1",
+      "z": 50,
+      "group": "body",
+      "align": "center"
+    }
+  ],
+  "notes": "방 구성 이미지는 시안용. 실제 방 연결과 기억 위치는 게임의 맵 데이터로 교체."
+}

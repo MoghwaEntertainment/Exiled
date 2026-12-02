@@ -1,0 +1,742 @@
+{
+  "id": "ui_pause_inventory",
+  "referenceCanvas": {
+    "width": 1672,
+    "height": 941,
+    "origin": "top-left",
+    "unit": "px"
+  },
+  "name": "소지품",
+  "sourceSlide": 8,
+  "nodes": [
+    {
+      "id": "image_124",
+      "type": "image",
+      "assetId": "bg_pause",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 941
+      },
+      "z": 0,
+      "group": "background"
+    },
+    {
+      "id": "image_125",
+      "type": "image",
+      "assetId": "ui_panel_filled",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 82
+      },
+      "z": 10,
+      "group": "navigation",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_126",
+      "type": "image",
+      "assetId": "ui_keycap",
+      "rect": {
+        "x": 45,
+        "y": 13,
+        "width": 105,
+        "height": 52
+      },
+      "z": 20,
+      "group": "navigation"
+    },
+    {
+      "id": "text_127",
+      "type": "text",
+      "text": "LB",
+      "rect": {
+        "x": 45,
+        "y": 17,
+        "width": 105,
+        "height": 44
+      },
+      "fontSize": 25,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_128",
+      "type": "image",
+      "assetId": "ui_keycap",
+      "rect": {
+        "x": 1515,
+        "y": 13,
+        "width": 105,
+        "height": 52
+      },
+      "z": 20,
+      "group": "navigation"
+    },
+    {
+      "id": "text_129",
+      "type": "text",
+      "text": "RB",
+      "rect": {
+        "x": 1515,
+        "y": 17,
+        "width": 105,
+        "height": 44
+      },
+      "fontSize": 25,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_130",
+      "type": "image",
+      "assetId": "ui_tab_normal",
+      "rect": {
+        "x": 190,
+        "y": 9,
+        "width": 240,
+        "height": 63
+      },
+      "z": 20,
+      "group": "navigation",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "text_131",
+      "type": "text",
+      "text": "캐릭터 스탯",
+      "rect": {
+        "x": 190,
+        "y": 22,
+        "width": 240,
+        "height": 43
+      },
+      "fontSize": 28,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_132",
+      "type": "image",
+      "assetId": "ui_tab_selected",
+      "rect": {
+        "x": 452,
+        "y": 9,
+        "width": 240,
+        "height": 63
+      },
+      "z": 20,
+      "group": "navigation",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "text_133",
+      "type": "text",
+      "text": "소지품",
+      "rect": {
+        "x": 452,
+        "y": 22,
+        "width": 240,
+        "height": 43
+      },
+      "fontSize": 28,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_134",
+      "type": "image",
+      "assetId": "ui_tab_normal",
+      "rect": {
+        "x": 714,
+        "y": 9,
+        "width": 240,
+        "height": 63
+      },
+      "z": 20,
+      "group": "navigation",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "text_135",
+      "type": "text",
+      "text": "몬스터 정보",
+      "rect": {
+        "x": 714,
+        "y": 22,
+        "width": 240,
+        "height": 43
+      },
+      "fontSize": 28,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_136",
+      "type": "image",
+      "assetId": "ui_tab_normal",
+      "rect": {
+        "x": 976,
+        "y": 9,
+        "width": 240,
+        "height": 63
+      },
+      "z": 20,
+      "group": "navigation",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "text_137",
+      "type": "text",
+      "text": "맵",
+      "rect": {
+        "x": 976,
+        "y": 22,
+        "width": 240,
+        "height": 43
+      },
+      "fontSize": 28,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_138",
+      "type": "image",
+      "assetId": "ui_tab_normal",
+      "rect": {
+        "x": 1238,
+        "y": 9,
+        "width": 240,
+        "height": 63
+      },
+      "z": 20,
+      "group": "navigation",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "text_139",
+      "type": "text",
+      "text": "설정",
+      "rect": {
+        "x": 1238,
+        "y": 22,
+        "width": 240,
+        "height": 43
+      },
+      "fontSize": 28,
+      "color": "#eee4d1",
+      "z": 30,
+      "group": "navigation",
+      "align": "center"
+    },
+    {
+      "id": "image_140",
+      "type": "image",
+      "assetId": "ui_panel_filled",
+      "rect": {
+        "x": 25,
+        "y": 146,
+        "width": 305,
+        "height": 710
+      },
+      "z": 10,
+      "group": "body",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_141",
+      "type": "image",
+      "assetId": "ui_panel_filled",
+      "rect": {
+        "x": 345,
+        "y": 146,
+        "width": 680,
+        "height": 710
+      },
+      "z": 10,
+      "group": "body",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_142",
+      "type": "image",
+      "assetId": "ui_panel_filled",
+      "rect": {
+        "x": 1040,
+        "y": 146,
+        "width": 600,
+        "height": 710
+      },
+      "z": 10,
+      "group": "body",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_143",
+      "type": "image",
+      "assetId": "ui_row_selected",
+      "rect": {
+        "x": 30,
+        "y": 245,
+        "width": 300,
+        "height": 122
+      },
+      "z": 20,
+      "group": "categories",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_144",
+      "type": "image",
+      "assetId": "icon_category_key",
+      "rect": {
+        "x": 50,
+        "y": 263,
+        "width": 75,
+        "height": 85
+      },
+      "z": 30,
+      "group": "body"
+    },
+    {
+      "id": "text_145",
+      "type": "text",
+      "text": "키 아이템",
+      "rect": {
+        "x": 143,
+        "y": 280,
+        "width": 176,
+        "height": 60
+      },
+      "fontSize": 29,
+      "color": "#eee4d1",
+      "z": 50,
+      "group": "body",
+      "align": "left"
+    },
+    {
+      "id": "image_146",
+      "type": "image",
+      "assetId": "ui_row_normal",
+      "rect": {
+        "x": 30,
+        "y": 390,
+        "width": 300,
+        "height": 122
+      },
+      "z": 20,
+      "group": "categories",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_147",
+      "type": "image",
+      "assetId": "icon_item_potion",
+      "rect": {
+        "x": 50,
+        "y": 408,
+        "width": 75,
+        "height": 85
+      },
+      "z": 30,
+      "group": "body"
+    },
+    {
+      "id": "text_148",
+      "type": "text",
+      "text": "소모품",
+      "rect": {
+        "x": 143,
+        "y": 425,
+        "width": 176,
+        "height": 60
+      },
+      "fontSize": 29,
+      "color": "#eee4d1",
+      "z": 50,
+      "group": "body",
+      "align": "left"
+    },
+    {
+      "id": "image_149",
+      "type": "image",
+      "assetId": "ui_row_normal",
+      "rect": {
+        "x": 30,
+        "y": 535,
+        "width": 300,
+        "height": 122
+      },
+      "z": 20,
+      "group": "categories",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_150",
+      "type": "image",
+      "assetId": "icon_relic_locket",
+      "rect": {
+        "x": 50,
+        "y": 553,
+        "width": 75,
+        "height": 85
+      },
+      "z": 30,
+      "group": "body"
+    },
+    {
+      "id": "text_151",
+      "type": "text",
+      "text": "유물",
+      "rect": {
+        "x": 143,
+        "y": 570,
+        "width": 176,
+        "height": 60
+      },
+      "fontSize": 29,
+      "color": "#eee4d1",
+      "z": 50,
+      "group": "body",
+      "align": "left"
+    },
+    {
+      "id": "image_152",
+      "type": "image",
+      "assetId": "ui_row_normal",
+      "rect": {
+        "x": 30,
+        "y": 680,
+        "width": 300,
+        "height": 122
+      },
+      "z": 20,
+      "group": "categories",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_153",
+      "type": "image",
+      "assetId": "icon_weapon_sword",
+      "rect": {
+        "x": 50,
+        "y": 698,
+        "width": 75,
+        "height": 85
+      },
+      "z": 30,
+      "group": "body"
+    },
+    {
+      "id": "text_154",
+      "type": "text",
+      "text": "무기",
+      "rect": {
+        "x": 143,
+        "y": 715,
+        "width": 176,
+        "height": 60
+      },
+      "fontSize": 29,
+      "color": "#eee4d1",
+      "z": 50,
+      "group": "body",
+      "align": "left"
+    },
+    {
+      "id": "image_155",
+      "type": "image",
+      "assetId": "ui_slot_selected",
+      "rect": {
+        "x": 366,
+        "y": 190,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_156",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 532,
+        "y": 190,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_157",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 698,
+        "y": 190,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_158",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 864,
+        "y": 190,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_159",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 366,
+        "y": 355,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_160",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 532,
+        "y": 355,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_161",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 698,
+        "y": 355,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_162",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 864,
+        "y": 355,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_163",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 366,
+        "y": 520,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_164",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 532,
+        "y": 520,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_165",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 698,
+        "y": 520,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_166",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 864,
+        "y": 520,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_167",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 366,
+        "y": 685,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_168",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 532,
+        "y": 685,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_169",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 698,
+        "y": 685,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_170",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 864,
+        "y": 685,
+        "width": 157,
+        "height": 157
+      },
+      "z": 20,
+      "group": "inventory_grid",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_171",
+      "type": "image",
+      "assetId": "icon_item_holy_book",
+      "rect": {
+        "x": 392,
+        "y": 208,
+        "width": 103,
+        "height": 121
+      },
+      "z": 30,
+      "group": "body"
+    },
+    {
+      "id": "image_172",
+      "type": "image",
+      "assetId": "icon_item_holy_book",
+      "rect": {
+        "x": 1130,
+        "y": 155,
+        "width": 420,
+        "height": 420
+      },
+      "z": 30,
+      "group": "body"
+    },
+    {
+      "id": "image_173",
+      "type": "image",
+      "assetId": "ui_description_panel",
+      "rect": {
+        "x": 1060,
+        "y": 617,
+        "width": 560,
+        "height": 239
+      },
+      "z": 20,
+      "group": "detail",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "text_174",
+      "type": "text",
+      "text": "설명 텍스트",
+      "rect": {
+        "x": 1090,
+        "y": 706,
+        "width": 500,
+        "height": 55
+      },
+      "fontSize": 30,
+      "color": "#eee4d1",
+      "z": 50,
+      "group": "detail",
+      "align": "center"
+    }
+  ]
+}

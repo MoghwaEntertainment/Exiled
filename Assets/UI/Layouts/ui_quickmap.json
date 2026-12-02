@@ -1,0 +1,127 @@
+{
+  "id": "ui_quickmap",
+  "referenceCanvas": {
+    "width": 1672,
+    "height": 941,
+    "origin": "top-left",
+    "unit": "px"
+  },
+  "name": "퀵맵",
+  "sourceSlide": 11,
+  "nodes": [
+    {
+      "id": "image_252",
+      "type": "image",
+      "assetId": "bg_gameplay",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 941
+      },
+      "z": 0,
+      "group": "world"
+    },
+    {
+      "id": "image_253",
+      "type": "image",
+      "assetId": "character_knight_walk",
+      "rect": {
+        "x": 335,
+        "y": 666,
+        "width": 170,
+        "height": 175
+      },
+      "z": 10,
+      "group": "player"
+    },
+    {
+      "id": "image_254",
+      "type": "image",
+      "assetId": "ui_panel_filled",
+      "rect": {
+        "x": 218,
+        "y": 110,
+        "width": 1232,
+        "height": 737
+      },
+      "z": 20,
+      "group": "overlay",
+      "scaleMode": "sliced",
+      "opacity": 0.75
+    },
+    {
+      "id": "image_255",
+      "type": "image",
+      "assetId": "ui_panel_border",
+      "rect": {
+        "x": 218,
+        "y": 110,
+        "width": 1232,
+        "height": 737
+      },
+      "z": 21,
+      "group": "overlay",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_256",
+      "type": "image",
+      "assetId": "ui_quickmap_geometry",
+      "rect": {
+        "x": 390,
+        "y": 218,
+        "width": 895,
+        "height": 421
+      },
+      "z": 30,
+      "group": "map"
+    },
+    {
+      "id": "text_257",
+      "type": "text",
+      "text": "퀵맵",
+      "rect": {
+        "x": 268,
+        "y": 138,
+        "width": 300,
+        "height": 67
+      },
+      "fontSize": 40,
+      "color": "#eee4d1",
+      "z": 40,
+      "group": "map",
+      "align": "left"
+    },
+    {
+      "id": "image_258",
+      "type": "image",
+      "assetId": "icon_map_position",
+      "rect": {
+        "x": 619,
+        "y": 599,
+        "width": 20,
+        "height": 20
+      },
+      "z": 40,
+      "group": "map"
+    },
+    {
+      "id": "text_259",
+      "type": "text",
+      "text": "현위치",
+      "rect": {
+        "x": 649,
+        "y": 587,
+        "width": 140,
+        "height": 45
+      },
+      "fontSize": 25,
+      "color": "#eee4d1",
+      "z": 50,
+      "group": "map",
+      "align": "left"
+    }
+  ],
+  "layerRule": "world < player < overlay < map < text. 플레이어를 overlay 이후에 그리지 않음."
+}

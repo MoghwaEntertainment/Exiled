@@ -1,0 +1,336 @@
+{
+  "id": "ui_pause_relics",
+  "referenceCanvas": {
+    "width": 1672,
+    "height": 941,
+    "origin": "top-left",
+    "unit": "px"
+  },
+  "name": "캐릭터 스탯 · 유물 선택",
+  "sourceSlide": 7,
+  "extends": "ui_pause_stat",
+  "hiddenGroups": [
+    "ability"
+  ],
+  "nodes": [
+    {
+      "id": "image_101",
+      "type": "image",
+      "assetId": "ui_panel_filled",
+      "rect": {
+        "x": 888,
+        "y": 160,
+        "width": 728,
+        "height": 725
+      },
+      "z": 80,
+      "group": "relic_popup",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "text_102",
+      "type": "text",
+      "text": "유물",
+      "rect": {
+        "x": 925,
+        "y": 177,
+        "width": 620,
+        "height": 52
+      },
+      "fontSize": 34,
+      "color": "#eee4d1",
+      "z": 100,
+      "group": "relic_popup",
+      "align": "center"
+    },
+    {
+      "id": "image_103",
+      "type": "image",
+      "assetId": "ui_keycap",
+      "rect": {
+        "x": 1544,
+        "y": 177,
+        "width": 54,
+        "height": 52
+      },
+      "z": 90,
+      "group": "relic_popup"
+    },
+    {
+      "id": "image_104",
+      "type": "image",
+      "assetId": "ui_close",
+      "rect": {
+        "x": 1557,
+        "y": 190,
+        "width": 28,
+        "height": 28
+      },
+      "z": 100,
+      "group": "relic_popup"
+    },
+    {
+      "id": "image_105",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 919,
+        "y": 249,
+        "width": 157,
+        "height": 145
+      },
+      "z": 90,
+      "group": "relic_popup",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_106",
+      "type": "image",
+      "assetId": "icon_relic_crescent",
+      "rect": {
+        "x": 941,
+        "y": 265,
+        "width": 112,
+        "height": 112
+      },
+      "z": 100,
+      "group": "relic_popup"
+    },
+    {
+      "id": "image_107",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 1093,
+        "y": 249,
+        "width": 157,
+        "height": 145
+      },
+      "z": 90,
+      "group": "relic_popup",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_108",
+      "type": "image",
+      "assetId": "icon_relic_crown",
+      "rect": {
+        "x": 1115,
+        "y": 265,
+        "width": 112,
+        "height": 112
+      },
+      "z": 100,
+      "group": "relic_popup"
+    },
+    {
+      "id": "image_109",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 1267,
+        "y": 249,
+        "width": 157,
+        "height": 145
+      },
+      "z": 90,
+      "group": "relic_popup",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_110",
+      "type": "image",
+      "assetId": "icon_relic_crystal",
+      "rect": {
+        "x": 1289,
+        "y": 265,
+        "width": 112,
+        "height": 112
+      },
+      "z": 100,
+      "group": "relic_popup"
+    },
+    {
+      "id": "image_111",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 1441,
+        "y": 249,
+        "width": 157,
+        "height": 145
+      },
+      "z": 90,
+      "group": "relic_popup",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_112",
+      "type": "image",
+      "assetId": "icon_relic_locket",
+      "rect": {
+        "x": 1463,
+        "y": 265,
+        "width": 112,
+        "height": 112
+      },
+      "z": 100,
+      "group": "relic_popup"
+    },
+    {
+      "id": "image_113",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 919,
+        "y": 411,
+        "width": 157,
+        "height": 145
+      },
+      "z": 90,
+      "group": "relic_popup",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_114",
+      "type": "image",
+      "assetId": "icon_relic_feather",
+      "rect": {
+        "x": 941,
+        "y": 427,
+        "width": 112,
+        "height": 112
+      },
+      "z": 100,
+      "group": "relic_popup"
+    },
+    {
+      "id": "image_115",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 1093,
+        "y": 411,
+        "width": 157,
+        "height": 145
+      },
+      "z": 90,
+      "group": "relic_popup",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_116",
+      "type": "image",
+      "assetId": "icon_relic_bell",
+      "rect": {
+        "x": 1115,
+        "y": 427,
+        "width": 112,
+        "height": 112
+      },
+      "z": 100,
+      "group": "relic_popup"
+    },
+    {
+      "id": "image_117",
+      "type": "image",
+      "assetId": "ui_slot_selected",
+      "rect": {
+        "x": 1267,
+        "y": 411,
+        "width": 157,
+        "height": 145
+      },
+      "z": 90,
+      "group": "relic_popup",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_118",
+      "type": "image",
+      "assetId": "icon_relic_mask",
+      "rect": {
+        "x": 1289,
+        "y": 427,
+        "width": 112,
+        "height": 112
+      },
+      "z": 100,
+      "group": "relic_popup"
+    },
+    {
+      "id": "image_119",
+      "type": "image",
+      "assetId": "ui_slot_normal",
+      "rect": {
+        "x": 1441,
+        "y": 411,
+        "width": 157,
+        "height": 145
+      },
+      "z": 90,
+      "group": "relic_popup",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "image_120",
+      "type": "image",
+      "assetId": "icon_relic_sun",
+      "rect": {
+        "x": 1463,
+        "y": 427,
+        "width": 112,
+        "height": 112
+      },
+      "z": 100,
+      "group": "relic_popup"
+    },
+    {
+      "id": "image_121",
+      "type": "image",
+      "assetId": "ui_description_panel",
+      "rect": {
+        "x": 913,
+        "y": 579,
+        "width": 681,
+        "height": 260
+      },
+      "z": 90,
+      "group": "relic_popup",
+      "scaleMode": "sliced"
+    },
+    {
+      "id": "text_122",
+      "type": "text",
+      "text": "어떤 나라의 어떤 유물로 사용자의\n공격성을 증폭시킨다",
+      "rect": {
+        "x": 947,
+        "y": 609,
+        "width": 613,
+        "height": 103
+      },
+      "fontSize": 28,
+      "color": "#eee4d1",
+      "z": 100,
+      "group": "relic_popup",
+      "align": "center"
+    },
+    {
+      "id": "text_123",
+      "type": "text",
+      "text": "공격력 +50%",
+      "rect": {
+        "x": 947,
+        "y": 746,
+        "width": 613,
+        "height": 58
+      },
+      "fontSize": 34,
+      "color": "#eee4d1",
+      "z": 100,
+      "group": "relic_popup",
+      "align": "center"
+    }
+  ],
+  "openRule": "기본 화면의 equipment/navigation은 유지하고 ability 영역에 relic_popup을 표시"
+}
