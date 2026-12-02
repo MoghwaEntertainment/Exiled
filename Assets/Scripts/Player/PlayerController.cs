@@ -238,8 +238,12 @@ namespace Exiled
 
         void TickNormal(float dt, float now)
         {
+            // 슈퍼 점프로 올라가는 동안(최고점 · 천장까지)은 점프 · 돌진 · 갈고리로 캔슬 안 됨.
+            // 그 사이에 누른 입력은 선입력 시간 안이면 슈퍼 점프가 끝나는 순간 나감
+            bool locked = IsSuperJumpRising;
+
             // 대시 시작
-            if (DashBuffered && now >= dashReadyTime)
+            if (!locked && DashBuffered && now >= dashReadyTime)
             {
                 bool air = !IsGrounded;
                 if (!air || (HasAirDash && airDashesUsed < stats.airDashes))
@@ -252,7 +256,7 @@ namespace Exiled
             }
 
             // 갈고리 시작
-            if (Buffered(grapplePressedAt, ActionBufferTime) && HasGrapple)
+            if (!locked && Buffered(grapplePressedAt, ActionBufferTime) && HasGrapple)
             {
                 var target = FindGrappleTarget();
                 if (target != null)
@@ -306,7 +310,7 @@ namespace Exiled
             }
 
             // 점프 (선입력 + 코요테)
-            if (JumpBuffered)
+            if (!locked && JumpBuffered)
             {
                 if (CanGroundJump(now))
                 {
@@ -379,6 +383,7 @@ namespace Exiled
         {
             v.y = JumpVelocity(height);
             jumpRising = true;
+            IsSuperJumpRising = false; // 슈퍼 점프 중 점프 = 슈퍼 점프 캔슬 (머리 위 판정 끝)
             IsGrounded = false;
             IsWallSliding = false;
             trackingApex = true;
@@ -442,6 +447,7 @@ namespace Exiled
             jumpRising = false;
             trackingApex = false;
             actionStartX = rb.position.x;
+            IsSuperJumpRising = false;
             ActionId++;
         }
 
@@ -557,6 +563,7 @@ namespace Exiled
             IsWallSliding = false;
             jumpRising = false;
             trackingApex = false;
+            IsSuperJumpRising = false;
             ActionId++;
         }
 
@@ -609,6 +616,7 @@ namespace Exiled
         {
             if (stats == null) return false;
             if (State == PlayerState.Frozen || State == PlayerState.Rush || State == PlayerState.SuperJumpWindup) return false;
+            if (IsSuperJumpRising) return false; // 슈퍼 점프가 끝날 때까지 캔슬 안 됨
             if (!IsGrounded && rushAirUsed >= stats.rushAirUses) return false;
 
             float now = Time.time;
@@ -624,6 +632,7 @@ namespace Exiled
             jumpRising = false;
             trackingApex = false;
             actionStartX = rb.position.x;
+            IsSuperJumpRising = false;
             ActionId++;
             return true;
         }
@@ -669,6 +678,7 @@ namespace Exiled
             IsGrounded = false;
             jumpUsedSinceGrounded = true;
             jumpRising = false; // 가변 컷 없음
+            jumpPressedAt = -10f; // 준비 동작 중에 누른 점프가 발사 순간 바로 캔슬하지 않게
             IsSuperJumpRising = true;
             trackingApex = true;
             apexStartY = rb.position.y;
@@ -683,6 +693,7 @@ namespace Exiled
         public void Pogo()
         {
             if (stats == null || State == PlayerState.Frozen) return;
+            if (IsSuperJumpRising) return; // 슈퍼 점프가 끝날 때까지 캔슬 안 됨
             if (State == PlayerState.Grapple) EndGrapple(false);
             State = PlayerState.Normal;
 
@@ -690,6 +701,7 @@ namespace Exiled
             v.y = JumpVelocity(stats.pogoHeight);
             rb.linearVelocity = v;
             jumpRising = false;
+            IsSuperJumpRising = false;
             IsWallSliding = false;
             trackingApex = true;
             apexStartY = rb.position.y;

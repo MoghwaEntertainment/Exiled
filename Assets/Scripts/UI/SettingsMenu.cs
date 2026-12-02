@@ -5,7 +5,8 @@ namespace Exiled
 {
     /// <summary>
     /// 환경설정 — 키 배치 변경 (IMGUI 임시 UI. 저장/충돌 처리 로직은 InputBindingStore + 여기 함수들이라 정식 UI로 옮기기 쉬움)
-    ///  Esc / 패드 Start : 열기·닫기 (열려 있는 동안 게임 일시정지)
+    ///  일시정지 > 설정 > 게임 설정 > 키 배치 에서 연다 (PauseMenu). 닫으면 일시정지 화면으로 돌아감
+    ///  Esc / 패드 B : 닫기.  openWithEscape 를 켜면 예전처럼 Esc / 패드 Start 로 바로 열고 닫음
     ///  칸 클릭 → 새 키 누르기 (Esc 취소). 이미 다른 동작에 쓰는 키면 서로 바꾼다.
     ///  '기본' : 그 칸만 기본값으로,  '전체 초기화' : 전부 기본값으로
     /// 바꾼 키는 즉시 PlayerPrefs 에 저장되고 다음 실행 때도 유지된다.
@@ -13,9 +14,15 @@ namespace Exiled
     public class SettingsMenu : MonoBehaviour
     {
         public GameInput input;
+        [Tooltip("켜면 Esc / 패드 Start 로 바로 열고 닫음 (일시정지 메뉴 없이 쓸 때). 기본은 일시정지 메뉴에서 연다")]
+        public bool openWithEscape = false;
 
         public bool IsOpen { get; private set; }
         public bool IsRebinding => rebindOp != null || pendingRow >= 0;
+        /// <summary>일시정지 메뉴에서 연 경우 true — 닫아도 게임 시간 · 입력은 일시정지 메뉴가 관리</summary>
+        public bool IsEmbedded { get; private set; }
+
+        System.Action onEmbeddedClosed;
 
         struct Row
         {
@@ -79,10 +86,17 @@ namespace Exiled
         {
             if (input == null || input.Map == null) return;
 
-            if (!IsRebinding && Time.frameCount > blockToggleUntilFrame && TogglePressed())
+            if (!IsRebinding && Time.frameCount > blockToggleUntilFrame)
             {
-                if (IsOpen) Close();
-                else Open();
+                if (IsOpen && IsEmbedded)
+                {
+                    if (BackPressed()) Close();
+                }
+                else if (openWithEscape && TogglePressed())
+                {
+                    if (IsOpen) Close();
+                    else Open();
+                }
             }
 
             // 메뉴 클릭(마우스 버튼)이 새 키로 잡히지 않게 살짝 늦게 듣기 시작
@@ -102,13 +116,32 @@ namespace Exiled
             return pad != null && pad.startButton.wasPressedThisFrame;
         }
 
+        // 일시정지 메뉴에서 연 경우: Esc 또는 '뒤로'(X / 패드 B) 로 닫기
+        bool BackPressed()
+        {
+            var kb = Keyboard.current;
+            if (kb != null && kb.escapeKey.wasPressedThisFrame) return true;
+            return input != null && input.Cancel != null && input.Cancel.WasPressedThisFrame();
+        }
+
         public void Open()
         {
             if (IsOpen || input == null) return;
             IsOpen = true;
+            IsEmbedded = false;
             savedTimeScale = Time.timeScale;
             Time.timeScale = 0f;
             input.SetGameplayEnabled(false);
+        }
+
+        /// <summary>일시정지 메뉴 위에 연다. 시간 · 게임 입력은 건드리지 않음. 닫히면 onClosed 호출</summary>
+        public void OpenFromMenu(System.Action onClosed)
+        {
+            if (IsOpen || input == null) return;
+            IsOpen = true;
+            IsEmbedded = true;
+            onEmbeddedClosed = onClosed;
+            blockToggleUntilFrame = Time.frameCount + 1; // 연 버튼 입력으로 바로 닫히지 않게
         }
 
         public void Close()
@@ -117,6 +150,19 @@ namespace Exiled
             CancelRebind();
             pendingRow = -1;
             IsOpen = false;
+            if (IsEmbedded)
+            {
+                IsEmbedded = false;
+                if (input != null)
+                {
+                    InputBindingStore.Save(input.Asset);
+                    input.SetGameplayEnabled(false); // 리바인드가 게임 입력을 건드렸어도 일시정지 상태 유지
+                }
+                System.Action callback = onEmbeddedClosed;
+                onEmbeddedClosed = null;
+                callback?.Invoke();
+                return;
+            }
             Time.timeScale = savedTimeScale > 0f ? savedTimeScale : 1f;
             if (input != null)
             {
@@ -262,7 +308,7 @@ namespace Exiled
         void OnGUI()
         {
             if (!IsOpen || input == null || input.Map == null) return;
-            GUI.depth = -100; // HUD 위에 그림
+            GUI.depth = -200; // HUD · 일시정지 메뉴 위에 그림
 
             float s = Mathf.Max(0.5f, Screen.height / 1080f);
             EnsureStyles(s);
@@ -307,7 +353,7 @@ namespace Exiled
             GUI.enabled = !busy;
             if (GUILayout.Button("전체 초기화", buttonStyle, GUILayout.Width(200f * s), GUILayout.Height(rowH))) ResetAll();
             GUILayout.FlexibleSpace();
-            if (GUILayout.Button("닫기 (Esc)", buttonStyle, GUILayout.Width(200f * s), GUILayout.Height(rowH))) Close();
+            if (GUILayout.Button(IsEmbedded ? "뒤로 (Esc / B)" : "닫기 (Esc)", buttonStyle, GUILayout.Width(200f * s), GUILayout.Height(rowH))) Close();
             GUI.enabled = true;
             GUILayout.EndHorizontal();
             GUILayout.EndArea();

@@ -1,0 +1,555 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfaacb9e3233d444eaecd446fbc51703, type: 3}
+  m_Name: AbilityTable
+  m_EditorClassIdentifier: Assembly-CSharp::Exiled.AbilityTable
+  rows:
+  - index: 1
+    nameKey: 20000011
+    enumName: VIGOR
+    dataType: 0
+    limitMax: 100
+  - index: 2
+    nameKey: 20000021
+    enumName: MIND
+    dataType: 0
+    limitMax: 100
+  - index: 3
+    nameKey: 20000031
+    enumName: ENDURANCE
+    dataType: 0
+    limitMax: 100
+  - index: 4
+    nameKey: 20000041
+    enumName: STRENGTH
+    dataType: 0
+    limitMax: 100
+  - index: 5
+    nameKey: 20000051
+    enumName: DEXTERITY
+    dataType: 0
+    limitMax: 100
+  - index: 6
+    nameKey: 20000061
+    enumName: INTELLIGENCE
+    dataType: 0
+    limitMax: 100
+  - index: 7
+    nameKey: 20000071
+    enumName: FAITH
+    dataType: 0
+    limitMax: 100
+  - index: 8
+    nameKey: 20000081
+    enumName: HP
+    dataType: 0
+    limitMax: 0
+  - index: 9
+    nameKey: 20000091
+    enumName: FP
+    dataType: 0
+    limitMax: 0
+  - index: 10
+    nameKey: 20000101
+    enumName: STAMINA
+    dataType: 0
+    limitMax: 0
+  - index: 11
+    nameKey: 20000111
+    enumName: STAMINA_RECOVERY
+    dataType: 1
+    limitMax: 0
+  - index: 12
+    nameKey: 20000121
+    enumName: EQUIP_LOAD
+    dataType: 0
+    limitMax: 0
+  - index: 13
+    nameKey: 20000131
+    enumName: MEMORY
+    dataType: 0
+    limitMax: 0
+  - index: 14
+    nameKey: 20000141
+    enumName: POTION_CHARGES
+    dataType: 0
+    limitMax: 0
+  - index: 15
+    nameKey: 20000151
+    enumName: HP_POTION_RECOVERY
+    dataType: 0
+    limitMax: 0
+  - index: 16
+    nameKey: 20000161
+    enumName: FP_POTION_RECOVERY
+    dataType: 0
+    limitMax: 0
+  - index: 17
+    nameKey: 20000171
+    enumName: PHYSICAL_ATTACK
+    dataType: 0
+    limitMax: 0
+  - index: 18
+    nameKey: 20000181
+    enumName: SLASH_ATTACK
+    dataType: 0
+    limitMax: 0
+  - index: 19
+    nameKey: 20000191
+    enumName: THRUST_ATTACK
+    dataType: 0
+    limitMax: 0
+  - index: 20
+    nameKey: 20000201
+    enumName: STRIKE_ATTACK
+    dataType: 0
+    limitMax: 0
+  - index: 21
+    nameKey: 20000211
+    enumName: RANGED_ATTACK
+    dataType: 0
+    limitMax: 0
+  - index: 22
+    nameKey: 20000221
+    enumName: MAGIC_ATTACK
+    dataType: 0
+    limitMax: 0
+  - index: 23
+    nameKey: 20000231
+    enumName: FIRE_ATTACK
+    dataType: 0
+    limitMax: 0
+  - index: 24
+    nameKey: 20000241
+    enumName: WATER_ATTACK
+    dataType: 0
+    limitMax: 0
+  - index: 25
+    nameKey: 20000251
+    enumName: LIGHTNING_ATTACK
+    dataType: 0
+    limitMax: 0
+  - index: 26
+    nameKey: 20000261
+    enumName: HOLY_ATTACK
+    dataType: 0
+    limitMax: 0
+  - index: 27
+    nameKey: 20000271
+    enumName: SORCERY_SCALING
+    dataType: 0
+    limitMax: 0
+  - index: 28
+    nameKey: 20000281
+    enumName: MIRACLE_SCALING
+    dataType: 0
+    limitMax: 0
+  - index: 29
+    nameKey: 20000291
+    enumName: CRITICAL_ATTACK
+    dataType: 0
+    limitMax: 0
+  - index: 30
+    nameKey: 20000301
+    enumName: STAGGER_BUILDUP
+    dataType: 0
+    limitMax: 0
+  - index: 31
+    nameKey: 20000311
+    enumName: WOUND_BUILDUP
+    dataType: 0
+    limitMax: 0
+  - index: 32
+    nameKey: 20000321
+    enumName: POISON_BUILDUP
+    dataType: 1
+    limitMax: 0
+  - index: 33
+    nameKey: 20000331
+    enumName: FROST_BUILDUP
+    dataType: 1
+    limitMax: 0
+  - index: 34
+    nameKey: 20000341
+    enumName: PHYSICAL_ATTACK_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 35
+    nameKey: 20000351
+    enumName: SLASH_ATTACK_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 36
+    nameKey: 20000361
+    enumName: THRUST_ATTACK_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 37
+    nameKey: 20000371
+    enumName: STRIKE_ATTACK_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 38
+    nameKey: 20000381
+    enumName: RANGED_ATTACK_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 39
+    nameKey: 20000391
+    enumName: MAGIC_ATTACK_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 40
+    nameKey: 20000401
+    enumName: FIRE_ATTACK_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 41
+    nameKey: 20000411
+    enumName: WATER_ATTACK_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 42
+    nameKey: 20000421
+    enumName: LIGHTNING_ATTACK_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 43
+    nameKey: 20000431
+    enumName: HOLY_ATTACK_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 44
+    nameKey: 20000441
+    enumName: SORCERY_SCALING_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 45
+    nameKey: 20000451
+    enumName: MIRACLE_SCALING_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 46
+    nameKey: 20000461
+    enumName: CRITICAL_ATTACK_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 47
+    nameKey: 20000471
+    enumName: STAGGER_BUILDUP_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 48
+    nameKey: 20000481
+    enumName: STUN_BUILDUP_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 49
+    nameKey: 20000491
+    enumName: WOUND_BUILDUP_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 50
+    nameKey: 20000501
+    enumName: POISON_BUILDUP_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 51
+    nameKey: 20000511
+    enumName: FROST_BUILDUP_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 52
+    nameKey: 20000521
+    enumName: PHYSICAL_SCALING_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 53
+    nameKey: 20000531
+    enumName: MAGIC_SCALING_PCT
+    dataType: 1
+    limitMax: 0
+  - index: 54
+    nameKey: 20000541
+    enumName: ELEMENT_SCALING_PCT
+    dataType: 0
+    limitMax: 100000
+  - index: 55
+    nameKey: 20000551
+    enumName: HOLY_SCALING_PCT
+    dataType: 0
+    limitMax: 100000
+  - index: 56
+    nameKey: 20000561
+    enumName: PHYSICAL_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 57
+    nameKey: 20000571
+    enumName: SLASH_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 58
+    nameKey: 20000581
+    enumName: THRUST_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 59
+    nameKey: 20000591
+    enumName: STRIKE_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 60
+    nameKey: 20000601
+    enumName: MAGIC_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 61
+    nameKey: 20000611
+    enumName: FIRE_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 62
+    nameKey: 20000621
+    enumName: WATER_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 63
+    nameKey: 20000631
+    enumName: LIGHTNING_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 64
+    nameKey: 20000641
+    enumName: HOLY_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 65
+    nameKey: 20000651
+    enumName: GUARD_PHYSICAL_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 66
+    nameKey: 20000661
+    enumName: GUARD_SLASH_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 67
+    nameKey: 20000671
+    enumName: GUARD_THRUST_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 68
+    nameKey: 20000681
+    enumName: GUARD_STRIKE_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 69
+    nameKey: 20000691
+    enumName: GUARD_MAGIC_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 70
+    nameKey: 20000701
+    enumName: GUARD_FIRE_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 71
+    nameKey: 20000711
+    enumName: GUARD_WATER_NEGATION
+    dataType: 0
+    limitMax: 100000
+  - index: 72
+    nameKey: 20000721
+    enumName: GUARD_LIGHTNING_NEGATION
+    dataType: 0
+    limitMax: 0
+  - index: 73
+    nameKey: 20000731
+    enumName: GUARD_HOLY_NEGATION
+    dataType: 0
+    limitMax: 0
+  - index: 74
+    nameKey: 20000741
+    enumName: GUARD_STRENGTH
+    dataType: 0
+    limitMax: 0
+  - index: 75
+    nameKey: 20000751
+    enumName: PARRY_THRESHOLD
+    dataType: 0
+    limitMax: 0
+  - index: 76
+    nameKey: 20000761
+    enumName: STAGGER_ENDURANCE
+    dataType: 0
+    limitMax: 0
+  - index: 77
+    nameKey: 20000771
+    enumName: STUN_RESIST
+    dataType: 0
+    limitMax: 0
+  - index: 78
+    nameKey: 20000781
+    enumName: POISON_RESIST
+    dataType: 0
+    limitMax: 0
+  - index: 79
+    nameKey: 20000791
+    enumName: WOUND_RESIST
+    dataType: 0
+    limitMax: 0
+  - index: 80
+    nameKey: 20000801
+    enumName: FROST_RESIST
+    dataType: 0
+    limitMax: 0
+  - index: 81
+    nameKey: 20000811
+    enumName: HP_PCT
+    dataType: 0
+    limitMax: 0
+  - index: 82
+    nameKey: 20000821
+    enumName: FP_PCT
+    dataType: 0
+    limitMax: 0
+  - index: 83
+    nameKey: 20000831
+    enumName: STAMINA_PCT
+    dataType: 0
+    limitMax: 0
+  - index: 84
+    nameKey: 20000841
+    enumName: EQUIP_LOAD_PCT
+    dataType: 0
+    limitMax: 0
+  - index: 85
+    nameKey: 20000851
+    enumName: GUARD_STRENGTH_PCT
+    dataType: 0
+    limitMax: 0
+  - index: 86
+    nameKey: 20000861
+    enumName: FINAL_DAMAGE_PCT
+    dataType: 0
+    limitMax: 0
+  - index: 87
+    nameKey: 20000871
+    enumName: FINAL_NEGATION_PCT
+    dataType: 0
+    limitMax: 0
+  - index: 88
+    nameKey: 20000881
+    enumName: DAMAGE_IMMUNITY
+    dataType: 0
+    limitMax: 1
+  - index: 89
+    nameKey: 20000891
+    enumName: STAGGER_IMMUNITY
+    dataType: 0
+    limitMax: 1
+  - index: 90
+    nameKey: 20000901
+    enumName: STUN_IMMUNITY
+    dataType: 0
+    limitMax: 1
+  - index: 91
+    nameKey: 20000911
+    enumName: POISON_IMMUNITY
+    dataType: 0
+    limitMax: 1
+  - index: 92
+    nameKey: 20000921
+    enumName: WOUND_IMMUNITY
+    dataType: 0
+    limitMax: 1
+  - index: 93
+    nameKey: 20000931
+    enumName: FROST_IMMUNITY
+    dataType: 0
+    limitMax: 1
+  - index: 94
+    nameKey: 20000941
+    enumName: CONTROL_DISABLED
+    dataType: 0
+    limitMax: 1
+  - index: 95
+    nameKey: 20000951
+    enumName: ATTACK_DISABLED
+    dataType: 0
+    limitMax: 1
+  - index: 96
+    nameKey: 20000961
+    enumName: MAGIC_DISABLED
+    dataType: 0
+    limitMax: 1
+  - index: 97
+    nameKey: 20000971
+    enumName: PRAYER_DISABLED
+    dataType: 0
+    limitMax: 1
+  - index: 98
+    nameKey: 20000981
+    enumName: DASH
+    dataType: 0
+    limitMax: 1
+  - index: 99
+    nameKey: 20000991
+    enumName: PULL
+    dataType: 0
+    limitMax: 1
+  - index: 100
+    nameKey: 20001001
+    enumName: LEAP
+    dataType: 0
+    limitMax: 1
+  - index: 101
+    nameKey: 20001011
+    enumName: PARRY
+    dataType: 0
+    limitMax: 1
+  - index: 102
+    nameKey: 20001021
+    enumName: DEFLECT
+    dataType: 0
+    limitMax: 1
+  - index: 103
+    nameKey: 20001031
+    enumName: PHYSICAL_REFLECTION
+    dataType: 0
+    limitMax: 1
+  - index: 104
+    nameKey: 20001041
+    enumName: ELEMENTAL_REFLECTION
+    dataType: 0
+    limitMax: 1
+  - index: 105
+    nameKey: 20001051
+    enumName: HP_RECOVERY
+    dataType: 1
+    limitMax: 1
+  - index: 106
+    nameKey: 20001061
+    enumName: ADD_AGGRO
+    dataType: 1
+    limitMax: 1
+  - index: 107
+    nameKey: 0
+    enumName: FP_COST_PCT
+    dataType: 1
+    limitMax: 100000
+  - index: 108
+    nameKey: 0
+    enumName: CLEANSE
+    dataType: 0
+    limitMax: 1

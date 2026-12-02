@@ -1,0 +1,6337 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0432dc88d87bb4692647c3058ea122, type: 3}
+  m_Name: ItemTable
+  m_EditorClassIdentifier: Assembly-CSharp::Exiled.ItemTable
+  items:
+  - index: 901001
+    nameKey: 19010011
+    descriptionKey: 19010012
+    itemType: OTHER
+    subType: POTION
+    rarity: COMMON
+    stackMax: 15
+    sortCategory: CONSUMABLE
+    sortOrder: 10
+    statIndex: 0
+  - index: 901002
+    nameKey: 19010021
+    descriptionKey: 19010022
+    itemType: OTHER
+    subType: POTION
+    rarity: COMMON
+    stackMax: 15
+    sortCategory: CONSUMABLE
+    sortOrder: 20
+    statIndex: 0
+  - index: 901003
+    nameKey: 19010031
+    descriptionKey: 19010032
+    itemType: OTHER
+    subType: POTION
+    rarity: UNCOMMON
+    stackMax: 15
+    sortCategory: CONSUMABLE
+    sortOrder: 30
+    statIndex: 0
+  - index: 904001
+    nameKey: 19040011
+    descriptionKey: 19040012
+    itemType: OTHER
+    subType: CRAFT_MATERIAL
+    rarity: RARE
+    stackMax: 15
+    sortCategory: CONSUMABLE
+    sortOrder: 40
+    statIndex: 0
+  - index: 903001
+    nameKey: 19030011
+    descriptionKey: 19030012
+    itemType: OTHER
+    subType: THROWABLE
+    rarity: UNCOMMON
+    stackMax: 10
+    sortCategory: CONSUMABLE
+    sortOrder: 50
+    statIndex: 0
+  - index: 903002
+    nameKey: 19030021
+    descriptionKey: 19030022
+    itemType: OTHER
+    subType: THROWABLE
+    rarity: UNCOMMON
+    stackMax: 10
+    sortCategory: CONSUMABLE
+    sortOrder: 60
+    statIndex: 0
+  - index: 903003
+    nameKey: 19030031
+    descriptionKey: 19030032
+    itemType: OTHER
+    subType: THROWABLE
+    rarity: UNCOMMON
+    stackMax: 10
+    sortCategory: CONSUMABLE
+    sortOrder: 70
+    statIndex: 0
+  - index: 903004
+    nameKey: 19030041
+    descriptionKey: 19030042
+    itemType: OTHER
+    subType: THROWABLE
+    rarity: UNCOMMON
+    stackMax: 10
+    sortCategory: CONSUMABLE
+    sortOrder: 80
+    statIndex: 0
+  - index: 903005
+    nameKey: 19030051
+    descriptionKey: 19030052
+    itemType: OTHER
+    subType: THROWABLE
+    rarity: UNCOMMON
+    stackMax: 10
+    sortCategory: CONSUMABLE
+    sortOrder: 90
+    statIndex: 0
+  - index: 201001
+    nameKey: 12010011
+    descriptionKey: 12010012
+    itemType: ARMOR
+    subType: HELMET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 100
+    statIndex: 1
+  - index: 202001
+    nameKey: 12020011
+    descriptionKey: 12020012
+    itemType: ARMOR
+    subType: CHEST
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 110
+    statIndex: 2
+  - index: 203001
+    nameKey: 12030011
+    descriptionKey: 12030012
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 120
+    statIndex: 3
+  - index: 204001
+    nameKey: 12040011
+    descriptionKey: 12040012
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 130
+    statIndex: 4
+  - index: 201002
+    nameKey: 12010021
+    descriptionKey: 12010022
+    itemType: ARMOR
+    subType: HELMET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 140
+    statIndex: 6
+  - index: 202002
+    nameKey: 12020021
+    descriptionKey: 12020022
+    itemType: ARMOR
+    subType: CHEST
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 150
+    statIndex: 7
+  - index: 203002
+    nameKey: 12030021
+    descriptionKey: 12030022
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 160
+    statIndex: 8
+  - index: 204002
+    nameKey: 12040021
+    descriptionKey: 12040022
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 170
+    statIndex: 9
+  - index: 201003
+    nameKey: 12010031
+    descriptionKey: 12010032
+    itemType: ARMOR
+    subType: HELMET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 180
+    statIndex: 11
+  - index: 202003
+    nameKey: 12020031
+    descriptionKey: 12020032
+    itemType: ARMOR
+    subType: CHEST
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 190
+    statIndex: 12
+  - index: 203003
+    nameKey: 12030031
+    descriptionKey: 12030032
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 200
+    statIndex: 13
+  - index: 204003
+    nameKey: 12040031
+    descriptionKey: 12040032
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 210
+    statIndex: 14
+  - index: 201004
+    nameKey: 12010041
+    descriptionKey: 12010042
+    itemType: ARMOR
+    subType: HELMET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 220
+    statIndex: 16
+  - index: 202004
+    nameKey: 12020041
+    descriptionKey: 12020042
+    itemType: ARMOR
+    subType: CHEST
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 230
+    statIndex: 17
+  - index: 203004
+    nameKey: 12030041
+    descriptionKey: 12030042
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 240
+    statIndex: 18
+  - index: 204004
+    nameKey: 12040041
+    descriptionKey: 12040042
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 250
+    statIndex: 19
+  - index: 201005
+    nameKey: 12010051
+    descriptionKey: 12010052
+    itemType: ARMOR
+    subType: HELMET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 260
+    statIndex: 21
+  - index: 202005
+    nameKey: 12020051
+    descriptionKey: 12020052
+    itemType: ARMOR
+    subType: CHEST
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 270
+    statIndex: 22
+  - index: 203005
+    nameKey: 12030051
+    descriptionKey: 12030052
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 280
+    statIndex: 23
+  - index: 204005
+    nameKey: 12040051
+    descriptionKey: 12040052
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 290
+    statIndex: 24
+  - index: 201006
+    nameKey: 12010061
+    descriptionKey: 12010062
+    itemType: ARMOR
+    subType: HELMET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 300
+    statIndex: 26
+  - index: 202006
+    nameKey: 12020061
+    descriptionKey: 12020062
+    itemType: ARMOR
+    subType: CHEST
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 310
+    statIndex: 27
+  - index: 203006
+    nameKey: 12030061
+    descriptionKey: 12030062
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 320
+    statIndex: 28
+  - index: 204006
+    nameKey: 12040061
+    descriptionKey: 12040062
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 330
+    statIndex: 29
+  - index: 201007
+    nameKey: 12010071
+    descriptionKey: 12010072
+    itemType: ARMOR
+    subType: HELMET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 340
+    statIndex: 31
+  - index: 202007
+    nameKey: 12020071
+    descriptionKey: 12020072
+    itemType: ARMOR
+    subType: CHEST
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 350
+    statIndex: 32
+  - index: 203007
+    nameKey: 12030071
+    descriptionKey: 12030072
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 360
+    statIndex: 33
+  - index: 204007
+    nameKey: 12040071
+    descriptionKey: 12040072
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 370
+    statIndex: 34
+  - index: 201008
+    nameKey: 12010081
+    descriptionKey: 12010082
+    itemType: ARMOR
+    subType: HELMET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 380
+    statIndex: 36
+  - index: 202008
+    nameKey: 12020081
+    descriptionKey: 12020082
+    itemType: ARMOR
+    subType: CHEST
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 390
+    statIndex: 37
+  - index: 203008
+    nameKey: 12030081
+    descriptionKey: 12030082
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 400
+    statIndex: 38
+  - index: 204008
+    nameKey: 12040081
+    descriptionKey: 12040082
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 410
+    statIndex: 39
+  - index: 201009
+    nameKey: 12010091
+    descriptionKey: 12010092
+    itemType: ARMOR
+    subType: HELMET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 420
+    statIndex: 41
+  - index: 202009
+    nameKey: 12020091
+    descriptionKey: 12020092
+    itemType: ARMOR
+    subType: CHEST
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 430
+    statIndex: 42
+  - index: 203009
+    nameKey: 12030091
+    descriptionKey: 12030092
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 440
+    statIndex: 43
+  - index: 204009
+    nameKey: 12040091
+    descriptionKey: 12040092
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 450
+    statIndex: 44
+  - index: 201010
+    nameKey: 12010101
+    descriptionKey: 12010102
+    itemType: ARMOR
+    subType: HELMET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 460
+    statIndex: 46
+  - index: 202010
+    nameKey: 12020101
+    descriptionKey: 12020102
+    itemType: ARMOR
+    subType: CHEST
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 470
+    statIndex: 47
+  - index: 203010
+    nameKey: 12030101
+    descriptionKey: 12030102
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 480
+    statIndex: 48
+  - index: 204010
+    nameKey: 12040101
+    descriptionKey: 12040102
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 490
+    statIndex: 49
+  - index: 201011
+    nameKey: 12010111
+    descriptionKey: 12010112
+    itemType: ARMOR
+    subType: HELMET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 500
+    statIndex: 51
+  - index: 202011
+    nameKey: 12020111
+    descriptionKey: 12020112
+    itemType: ARMOR
+    subType: CHEST
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 510
+    statIndex: 52
+  - index: 203011
+    nameKey: 12030111
+    descriptionKey: 12030112
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 520
+    statIndex: 53
+  - index: 204011
+    nameKey: 12040111
+    descriptionKey: 12040112
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 530
+    statIndex: 54
+  - index: 201012
+    nameKey: 12010121
+    descriptionKey: 12010122
+    itemType: ARMOR
+    subType: HELMET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 540
+    statIndex: 56
+  - index: 202012
+    nameKey: 12020121
+    descriptionKey: 12020122
+    itemType: ARMOR
+    subType: CHEST
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 550
+    statIndex: 57
+  - index: 203012
+    nameKey: 12030121
+    descriptionKey: 12030122
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 560
+    statIndex: 58
+  - index: 204012
+    nameKey: 12040121
+    descriptionKey: 12040122
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 570
+    statIndex: 59
+  - index: 201013
+    nameKey: 12010131
+    descriptionKey: 12010132
+    itemType: ARMOR
+    subType: HELMET
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 580
+    statIndex: 61
+  - index: 202013
+    nameKey: 12020131
+    descriptionKey: 12020132
+    itemType: ARMOR
+    subType: CHEST
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 590
+    statIndex: 62
+  - index: 203013
+    nameKey: 12030131
+    descriptionKey: 12030132
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 600
+    statIndex: 63
+  - index: 204013
+    nameKey: 12040131
+    descriptionKey: 12040132
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 610
+    statIndex: 64
+  - index: 201014
+    nameKey: 12010141
+    descriptionKey: 12010142
+    itemType: ARMOR
+    subType: HELMET
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 620
+    statIndex: 66
+  - index: 202014
+    nameKey: 12020141
+    descriptionKey: 12020142
+    itemType: ARMOR
+    subType: CHEST
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 630
+    statIndex: 67
+  - index: 203014
+    nameKey: 12030141
+    descriptionKey: 12030142
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 640
+    statIndex: 68
+  - index: 204014
+    nameKey: 12040141
+    descriptionKey: 12040142
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 650
+    statIndex: 69
+  - index: 201015
+    nameKey: 12010151
+    descriptionKey: 12010152
+    itemType: ARMOR
+    subType: HELMET
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 660
+    statIndex: 71
+  - index: 202015
+    nameKey: 12020151
+    descriptionKey: 12020152
+    itemType: ARMOR
+    subType: CHEST
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 670
+    statIndex: 72
+  - index: 203015
+    nameKey: 12030151
+    descriptionKey: 12030152
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 680
+    statIndex: 73
+  - index: 204015
+    nameKey: 12040151
+    descriptionKey: 12040152
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 690
+    statIndex: 74
+  - index: 201016
+    nameKey: 12010161
+    descriptionKey: 12010162
+    itemType: ARMOR
+    subType: HELMET
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 700
+    statIndex: 76
+  - index: 202016
+    nameKey: 12020161
+    descriptionKey: 12020162
+    itemType: ARMOR
+    subType: CHEST
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 710
+    statIndex: 77
+  - index: 203016
+    nameKey: 12030161
+    descriptionKey: 12030162
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 720
+    statIndex: 78
+  - index: 204016
+    nameKey: 12040161
+    descriptionKey: 12040162
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 730
+    statIndex: 79
+  - index: 201017
+    nameKey: 12010171
+    descriptionKey: 12010172
+    itemType: ARMOR
+    subType: HELMET
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 740
+    statIndex: 81
+  - index: 202017
+    nameKey: 12020171
+    descriptionKey: 12020172
+    itemType: ARMOR
+    subType: CHEST
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 750
+    statIndex: 82
+  - index: 203017
+    nameKey: 12030171
+    descriptionKey: 12030172
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 760
+    statIndex: 83
+  - index: 204017
+    nameKey: 12040171
+    descriptionKey: 12040172
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 770
+    statIndex: 84
+  - index: 201018
+    nameKey: 12010181
+    descriptionKey: 12010182
+    itemType: ARMOR
+    subType: HELMET
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 780
+    statIndex: 86
+  - index: 202018
+    nameKey: 12020181
+    descriptionKey: 12020182
+    itemType: ARMOR
+    subType: CHEST
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 790
+    statIndex: 87
+  - index: 203018
+    nameKey: 12030181
+    descriptionKey: 12030182
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 800
+    statIndex: 88
+  - index: 204018
+    nameKey: 12040181
+    descriptionKey: 12040182
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 810
+    statIndex: 89
+  - index: 201019
+    nameKey: 12010191
+    descriptionKey: 12010192
+    itemType: ARMOR
+    subType: HELMET
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 820
+    statIndex: 91
+  - index: 202019
+    nameKey: 12020191
+    descriptionKey: 12020192
+    itemType: ARMOR
+    subType: CHEST
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 830
+    statIndex: 92
+  - index: 203019
+    nameKey: 12030191
+    descriptionKey: 12030192
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 840
+    statIndex: 93
+  - index: 204019
+    nameKey: 12040191
+    descriptionKey: 12040192
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 850
+    statIndex: 94
+  - index: 201020
+    nameKey: 12010201
+    descriptionKey: 12010202
+    itemType: ARMOR
+    subType: HELMET
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 860
+    statIndex: 96
+  - index: 202020
+    nameKey: 12020201
+    descriptionKey: 12020202
+    itemType: ARMOR
+    subType: CHEST
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 870
+    statIndex: 97
+  - index: 203020
+    nameKey: 12030201
+    descriptionKey: 12030202
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 880
+    statIndex: 98
+  - index: 204020
+    nameKey: 12040201
+    descriptionKey: 12040202
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 890
+    statIndex: 99
+  - index: 201021
+    nameKey: 12010211
+    descriptionKey: 12010212
+    itemType: ARMOR
+    subType: HELMET
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 900
+    statIndex: 101
+  - index: 202021
+    nameKey: 12020211
+    descriptionKey: 12020212
+    itemType: ARMOR
+    subType: CHEST
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 910
+    statIndex: 102
+  - index: 203021
+    nameKey: 12030211
+    descriptionKey: 12030212
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 920
+    statIndex: 103
+  - index: 204021
+    nameKey: 12040211
+    descriptionKey: 12040212
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 930
+    statIndex: 104
+  - index: 201022
+    nameKey: 12010221
+    descriptionKey: 12010222
+    itemType: ARMOR
+    subType: HELMET
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 940
+    statIndex: 106
+  - index: 202022
+    nameKey: 12020221
+    descriptionKey: 12020222
+    itemType: ARMOR
+    subType: CHEST
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 950
+    statIndex: 107
+  - index: 203022
+    nameKey: 12030221
+    descriptionKey: 12030222
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 960
+    statIndex: 108
+  - index: 204022
+    nameKey: 12040221
+    descriptionKey: 12040222
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 970
+    statIndex: 109
+  - index: 201023
+    nameKey: 12010231
+    descriptionKey: 12010232
+    itemType: ARMOR
+    subType: HELMET
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 980
+    statIndex: 111
+  - index: 202023
+    nameKey: 12020231
+    descriptionKey: 12020232
+    itemType: ARMOR
+    subType: CHEST
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 990
+    statIndex: 112
+  - index: 203023
+    nameKey: 12030231
+    descriptionKey: 12030232
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 1000
+    statIndex: 113
+  - index: 204023
+    nameKey: 12040231
+    descriptionKey: 12040232
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 1010
+    statIndex: 114
+  - index: 201024
+    nameKey: 12010241
+    descriptionKey: 12010242
+    itemType: ARMOR
+    subType: HELMET
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 1020
+    statIndex: 116
+  - index: 202024
+    nameKey: 12020241
+    descriptionKey: 12020242
+    itemType: ARMOR
+    subType: CHEST
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 1030
+    statIndex: 117
+  - index: 203024
+    nameKey: 12030241
+    descriptionKey: 12030242
+    itemType: ARMOR
+    subType: GAUNTLET
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 1040
+    statIndex: 118
+  - index: 204024
+    nameKey: 12040241
+    descriptionKey: 12040242
+    itemType: ARMOR
+    subType: LEGGINGS
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ARMOR
+    sortOrder: 1050
+    statIndex: 119
+  - index: 101001
+    nameKey: 11010011
+    descriptionKey: 11010012
+    itemType: WEAPON
+    subType: SWORD
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1060
+    statIndex: 121
+  - index: 101002
+    nameKey: 11010021
+    descriptionKey: 11010022
+    itemType: WEAPON
+    subType: SWORD
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1070
+    statIndex: 122
+  - index: 102001
+    nameKey: 11020011
+    descriptionKey: 11020012
+    itemType: WEAPON
+    subType: HAMMER
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1080
+    statIndex: 123
+  - index: 103001
+    nameKey: 11030011
+    descriptionKey: 11030012
+    itemType: WEAPON
+    subType: SPEAR
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1090
+    statIndex: 124
+  - index: 104001
+    nameKey: 11040011
+    descriptionKey: 11040012
+    itemType: WEAPON
+    subType: BOW
+    rarity: COMMON
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1100
+    statIndex: 125
+  - index: 105001
+    nameKey: 11050011
+    descriptionKey: 11050012
+    itemType: WEAPON
+    subType: STAFF
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1110
+    statIndex: 126
+  - index: 106001
+    nameKey: 11060011
+    descriptionKey: 11060012
+    itemType: WEAPON
+    subType: TALISMAN
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1120
+    statIndex: 127
+  - index: 108001
+    nameKey: 11080011
+    descriptionKey: 11080012
+    itemType: WEAPON
+    subType: SHIELD
+    rarity: UNCOMMON
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1130
+    statIndex: 128
+  - index: 101003
+    nameKey: 11010031
+    descriptionKey: 11010032
+    itemType: WEAPON
+    subType: SWORD
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1140
+    statIndex: 129
+  - index: 101004
+    nameKey: 11010041
+    descriptionKey: 11010042
+    itemType: WEAPON
+    subType: SWORD
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1150
+    statIndex: 130
+  - index: 101005
+    nameKey: 11010051
+    descriptionKey: 11010052
+    itemType: WEAPON
+    subType: SWORD
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1160
+    statIndex: 131
+  - index: 101006
+    nameKey: 11010061
+    descriptionKey: 11010062
+    itemType: WEAPON
+    subType: SWORD
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1170
+    statIndex: 132
+  - index: 102002
+    nameKey: 11020021
+    descriptionKey: 11020022
+    itemType: WEAPON
+    subType: HAMMER
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1180
+    statIndex: 133
+  - index: 102003
+    nameKey: 11020031
+    descriptionKey: 11020032
+    itemType: WEAPON
+    subType: HAMMER
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1190
+    statIndex: 134
+  - index: 102004
+    nameKey: 11020041
+    descriptionKey: 11020042
+    itemType: WEAPON
+    subType: HAMMER
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1200
+    statIndex: 135
+  - index: 102005
+    nameKey: 11020051
+    descriptionKey: 11020052
+    itemType: WEAPON
+    subType: HAMMER
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1210
+    statIndex: 136
+  - index: 103002
+    nameKey: 11030021
+    descriptionKey: 11030022
+    itemType: WEAPON
+    subType: SPEAR
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1220
+    statIndex: 137
+  - index: 103003
+    nameKey: 11030031
+    descriptionKey: 11030032
+    itemType: WEAPON
+    subType: SPEAR
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1230
+    statIndex: 138
+  - index: 103004
+    nameKey: 11030041
+    descriptionKey: 11030042
+    itemType: WEAPON
+    subType: SPEAR
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1240
+    statIndex: 139
+  - index: 103005
+    nameKey: 11030051
+    descriptionKey: 11030052
+    itemType: WEAPON
+    subType: SPEAR
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1250
+    statIndex: 140
+  - index: 104002
+    nameKey: 11040021
+    descriptionKey: 11040022
+    itemType: WEAPON
+    subType: BOW
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1260
+    statIndex: 141
+  - index: 104003
+    nameKey: 11040031
+    descriptionKey: 11040032
+    itemType: WEAPON
+    subType: BOW
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1270
+    statIndex: 142
+  - index: 104004
+    nameKey: 11040041
+    descriptionKey: 11040042
+    itemType: WEAPON
+    subType: BOW
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1280
+    statIndex: 143
+  - index: 104005
+    nameKey: 11040051
+    descriptionKey: 11040052
+    itemType: WEAPON
+    subType: BOW
+    rarity: RARE
+    stackMax: 1
+    sortCategory: WEAPON
+    sortOrder: 1290
+    statIndex: 144
+  - index: 301001
+    nameKey: 13010011
+    descriptionKey: 13010012
+    itemType: ACCESSORY
+    subType: RING
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ACCESSORY
+    sortOrder: 1390
+    statIndex: 145
+  - index: 301002
+    nameKey: 13010021
+    descriptionKey: 13010022
+    itemType: ACCESSORY
+    subType: RING
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ACCESSORY
+    sortOrder: 1400
+    statIndex: 146
+  - index: 301003
+    nameKey: 13010031
+    descriptionKey: 13010032
+    itemType: ACCESSORY
+    subType: RING
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ACCESSORY
+    sortOrder: 1410
+    statIndex: 147
+  - index: 301004
+    nameKey: 13010041
+    descriptionKey: 13010042
+    itemType: ACCESSORY
+    subType: RING
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ACCESSORY
+    sortOrder: 1420
+    statIndex: 148
+  - index: 301005
+    nameKey: 13010051
+    descriptionKey: 13010052
+    itemType: ACCESSORY
+    subType: RING
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ACCESSORY
+    sortOrder: 1430
+    statIndex: 149
+  - index: 301006
+    nameKey: 13010061
+    descriptionKey: 13010062
+    itemType: ACCESSORY
+    subType: RING
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ACCESSORY
+    sortOrder: 1440
+    statIndex: 150
+  - index: 301007
+    nameKey: 13010071
+    descriptionKey: 13010072
+    itemType: ACCESSORY
+    subType: RING
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ACCESSORY
+    sortOrder: 1450
+    statIndex: 151
+  - index: 301008
+    nameKey: 13010081
+    descriptionKey: 13010082
+    itemType: ACCESSORY
+    subType: RING
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ACCESSORY
+    sortOrder: 1460
+    statIndex: 152
+  - index: 301009
+    nameKey: 13010091
+    descriptionKey: 13010092
+    itemType: ACCESSORY
+    subType: RING
+    rarity: RARE
+    stackMax: 1
+    sortCategory: ACCESSORY
+    sortOrder: 1470
+    statIndex: 153
+  equipStats:
+  - index: 1
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 800
+    - ability: SLASH_NEGATION
+      value: 800
+    - ability: THRUST_NEGATION
+      value: 800
+    - ability: STRIKE_NEGATION
+      value: 800
+    - ability: MAGIC_NEGATION
+      value: 400
+    - ability: FIRE_NEGATION
+      value: 400
+    - ability: WATER_NEGATION
+      value: 400
+    - ability: LIGHTNING_NEGATION
+      value: 400
+    - ability: HOLY_NEGATION
+      value: 400
+    - ability: STAGGER_ENDURANCE
+      value: 3
+    - ability: STUN_RESIST
+      value: 9
+    - ability: WOUND_RESIST
+      value: 9
+    - ability: POISON_RESIST
+      value: 9
+    - ability: FROST_RESIST
+      value: 9
+    enhanceId: 0
+    movesetId: 0
+  - index: 2
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2130
+    - ability: SLASH_NEGATION
+      value: 2130
+    - ability: THRUST_NEGATION
+      value: 2130
+    - ability: STRIKE_NEGATION
+      value: 2130
+    - ability: MAGIC_NEGATION
+      value: 1060
+    - ability: FIRE_NEGATION
+      value: 1060
+    - ability: WATER_NEGATION
+      value: 1060
+    - ability: LIGHTNING_NEGATION
+      value: 1060
+    - ability: HOLY_NEGATION
+      value: 1060
+    - ability: STAGGER_ENDURANCE
+      value: 8
+    - ability: STUN_RESIST
+      value: 24
+    - ability: WOUND_RESIST
+      value: 24
+    - ability: POISON_RESIST
+      value: 24
+    - ability: FROST_RESIST
+      value: 24
+    enhanceId: 0
+    movesetId: 0
+  - index: 3
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 800
+    - ability: SLASH_NEGATION
+      value: 800
+    - ability: THRUST_NEGATION
+      value: 800
+    - ability: STRIKE_NEGATION
+      value: 800
+    - ability: MAGIC_NEGATION
+      value: 400
+    - ability: FIRE_NEGATION
+      value: 400
+    - ability: WATER_NEGATION
+      value: 400
+    - ability: LIGHTNING_NEGATION
+      value: 400
+    - ability: HOLY_NEGATION
+      value: 400
+    - ability: STAGGER_ENDURANCE
+      value: 3
+    - ability: STUN_RESIST
+      value: 9
+    - ability: WOUND_RESIST
+      value: 9
+    - ability: POISON_RESIST
+      value: 9
+    - ability: FROST_RESIST
+      value: 9
+    enhanceId: 0
+    movesetId: 0
+  - index: 4
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1600
+    - ability: SLASH_NEGATION
+      value: 1600
+    - ability: THRUST_NEGATION
+      value: 1600
+    - ability: STRIKE_NEGATION
+      value: 1600
+    - ability: MAGIC_NEGATION
+      value: 800
+    - ability: FIRE_NEGATION
+      value: 800
+    - ability: WATER_NEGATION
+      value: 800
+    - ability: LIGHTNING_NEGATION
+      value: 800
+    - ability: HOLY_NEGATION
+      value: 800
+    - ability: STAGGER_ENDURANCE
+      value: 6
+    - ability: STUN_RESIST
+      value: 18
+    - ability: WOUND_RESIST
+      value: 18
+    - ability: POISON_RESIST
+      value: 18
+    - ability: FROST_RESIST
+      value: 18
+    enhanceId: 0
+    movesetId: 0
+  - index: 6
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 400
+    - ability: SLASH_NEGATION
+      value: 400
+    - ability: THRUST_NEGATION
+      value: 400
+    - ability: STRIKE_NEGATION
+      value: 400
+    - ability: MAGIC_NEGATION
+      value: 800
+    - ability: FIRE_NEGATION
+      value: 400
+    - ability: WATER_NEGATION
+      value: 400
+    - ability: LIGHTNING_NEGATION
+      value: 400
+    - ability: HOLY_NEGATION
+      value: 400
+    - ability: STAGGER_ENDURANCE
+      value: 3
+    - ability: STUN_RESIST
+      value: 9
+    - ability: WOUND_RESIST
+      value: 9
+    - ability: POISON_RESIST
+      value: 9
+    - ability: FROST_RESIST
+      value: 9
+    enhanceId: 0
+    movesetId: 0
+  - index: 7
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1060
+    - ability: SLASH_NEGATION
+      value: 1060
+    - ability: THRUST_NEGATION
+      value: 1060
+    - ability: STRIKE_NEGATION
+      value: 1060
+    - ability: MAGIC_NEGATION
+      value: 2130
+    - ability: FIRE_NEGATION
+      value: 1060
+    - ability: WATER_NEGATION
+      value: 1060
+    - ability: LIGHTNING_NEGATION
+      value: 1060
+    - ability: HOLY_NEGATION
+      value: 1060
+    - ability: STAGGER_ENDURANCE
+      value: 8
+    - ability: STUN_RESIST
+      value: 24
+    - ability: WOUND_RESIST
+      value: 24
+    - ability: POISON_RESIST
+      value: 24
+    - ability: FROST_RESIST
+      value: 24
+    enhanceId: 0
+    movesetId: 0
+  - index: 8
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 400
+    - ability: SLASH_NEGATION
+      value: 400
+    - ability: THRUST_NEGATION
+      value: 400
+    - ability: STRIKE_NEGATION
+      value: 400
+    - ability: MAGIC_NEGATION
+      value: 800
+    - ability: FIRE_NEGATION
+      value: 400
+    - ability: WATER_NEGATION
+      value: 400
+    - ability: LIGHTNING_NEGATION
+      value: 400
+    - ability: HOLY_NEGATION
+      value: 400
+    - ability: STAGGER_ENDURANCE
+      value: 3
+    - ability: STUN_RESIST
+      value: 9
+    - ability: WOUND_RESIST
+      value: 9
+    - ability: POISON_RESIST
+      value: 9
+    - ability: FROST_RESIST
+      value: 9
+    enhanceId: 0
+    movesetId: 0
+  - index: 9
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 800
+    - ability: SLASH_NEGATION
+      value: 800
+    - ability: THRUST_NEGATION
+      value: 800
+    - ability: STRIKE_NEGATION
+      value: 800
+    - ability: MAGIC_NEGATION
+      value: 1600
+    - ability: FIRE_NEGATION
+      value: 800
+    - ability: WATER_NEGATION
+      value: 800
+    - ability: LIGHTNING_NEGATION
+      value: 800
+    - ability: HOLY_NEGATION
+      value: 800
+    - ability: STAGGER_ENDURANCE
+      value: 6
+    - ability: STUN_RESIST
+      value: 18
+    - ability: WOUND_RESIST
+      value: 18
+    - ability: POISON_RESIST
+      value: 18
+    - ability: FROST_RESIST
+      value: 18
+    enhanceId: 0
+    movesetId: 0
+  - index: 11
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 400
+    - ability: SLASH_NEGATION
+      value: 400
+    - ability: THRUST_NEGATION
+      value: 400
+    - ability: STRIKE_NEGATION
+      value: 400
+    - ability: MAGIC_NEGATION
+      value: 400
+    - ability: FIRE_NEGATION
+      value: 800
+    - ability: WATER_NEGATION
+      value: 400
+    - ability: LIGHTNING_NEGATION
+      value: 400
+    - ability: HOLY_NEGATION
+      value: 400
+    - ability: STAGGER_ENDURANCE
+      value: 3
+    - ability: STUN_RESIST
+      value: 9
+    - ability: WOUND_RESIST
+      value: 9
+    - ability: POISON_RESIST
+      value: 9
+    - ability: FROST_RESIST
+      value: 9
+    enhanceId: 0
+    movesetId: 0
+  - index: 12
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1060
+    - ability: SLASH_NEGATION
+      value: 1060
+    - ability: THRUST_NEGATION
+      value: 1060
+    - ability: STRIKE_NEGATION
+      value: 1060
+    - ability: MAGIC_NEGATION
+      value: 1060
+    - ability: FIRE_NEGATION
+      value: 2130
+    - ability: WATER_NEGATION
+      value: 1060
+    - ability: LIGHTNING_NEGATION
+      value: 1060
+    - ability: HOLY_NEGATION
+      value: 1060
+    - ability: STAGGER_ENDURANCE
+      value: 8
+    - ability: STUN_RESIST
+      value: 24
+    - ability: WOUND_RESIST
+      value: 24
+    - ability: POISON_RESIST
+      value: 24
+    - ability: FROST_RESIST
+      value: 24
+    enhanceId: 0
+    movesetId: 0
+  - index: 13
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 400
+    - ability: SLASH_NEGATION
+      value: 400
+    - ability: THRUST_NEGATION
+      value: 400
+    - ability: STRIKE_NEGATION
+      value: 400
+    - ability: MAGIC_NEGATION
+      value: 400
+    - ability: FIRE_NEGATION
+      value: 800
+    - ability: WATER_NEGATION
+      value: 400
+    - ability: LIGHTNING_NEGATION
+      value: 400
+    - ability: HOLY_NEGATION
+      value: 400
+    - ability: STAGGER_ENDURANCE
+      value: 3
+    - ability: STUN_RESIST
+      value: 9
+    - ability: WOUND_RESIST
+      value: 9
+    - ability: POISON_RESIST
+      value: 9
+    - ability: FROST_RESIST
+      value: 9
+    enhanceId: 0
+    movesetId: 0
+  - index: 14
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 800
+    - ability: SLASH_NEGATION
+      value: 800
+    - ability: THRUST_NEGATION
+      value: 800
+    - ability: STRIKE_NEGATION
+      value: 800
+    - ability: MAGIC_NEGATION
+      value: 800
+    - ability: FIRE_NEGATION
+      value: 1600
+    - ability: WATER_NEGATION
+      value: 800
+    - ability: LIGHTNING_NEGATION
+      value: 800
+    - ability: HOLY_NEGATION
+      value: 800
+    - ability: STAGGER_ENDURANCE
+      value: 6
+    - ability: STUN_RESIST
+      value: 18
+    - ability: WOUND_RESIST
+      value: 18
+    - ability: POISON_RESIST
+      value: 18
+    - ability: FROST_RESIST
+      value: 18
+    enhanceId: 0
+    movesetId: 0
+  - index: 16
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 400
+    - ability: SLASH_NEGATION
+      value: 400
+    - ability: THRUST_NEGATION
+      value: 400
+    - ability: STRIKE_NEGATION
+      value: 400
+    - ability: MAGIC_NEGATION
+      value: 400
+    - ability: FIRE_NEGATION
+      value: 400
+    - ability: WATER_NEGATION
+      value: 800
+    - ability: LIGHTNING_NEGATION
+      value: 400
+    - ability: HOLY_NEGATION
+      value: 400
+    - ability: STAGGER_ENDURANCE
+      value: 3
+    - ability: STUN_RESIST
+      value: 9
+    - ability: WOUND_RESIST
+      value: 9
+    - ability: POISON_RESIST
+      value: 9
+    - ability: FROST_RESIST
+      value: 9
+    enhanceId: 0
+    movesetId: 0
+  - index: 17
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1060
+    - ability: SLASH_NEGATION
+      value: 1060
+    - ability: THRUST_NEGATION
+      value: 1060
+    - ability: STRIKE_NEGATION
+      value: 1060
+    - ability: MAGIC_NEGATION
+      value: 1060
+    - ability: FIRE_NEGATION
+      value: 1060
+    - ability: WATER_NEGATION
+      value: 2130
+    - ability: LIGHTNING_NEGATION
+      value: 1060
+    - ability: HOLY_NEGATION
+      value: 1060
+    - ability: STAGGER_ENDURANCE
+      value: 8
+    - ability: STUN_RESIST
+      value: 24
+    - ability: WOUND_RESIST
+      value: 24
+    - ability: POISON_RESIST
+      value: 24
+    - ability: FROST_RESIST
+      value: 24
+    enhanceId: 0
+    movesetId: 0
+  - index: 18
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 400
+    - ability: SLASH_NEGATION
+      value: 400
+    - ability: THRUST_NEGATION
+      value: 400
+    - ability: STRIKE_NEGATION
+      value: 400
+    - ability: MAGIC_NEGATION
+      value: 400
+    - ability: FIRE_NEGATION
+      value: 400
+    - ability: WATER_NEGATION
+      value: 800
+    - ability: LIGHTNING_NEGATION
+      value: 400
+    - ability: HOLY_NEGATION
+      value: 400
+    - ability: STAGGER_ENDURANCE
+      value: 3
+    - ability: STUN_RESIST
+      value: 9
+    - ability: WOUND_RESIST
+      value: 9
+    - ability: POISON_RESIST
+      value: 9
+    - ability: FROST_RESIST
+      value: 9
+    enhanceId: 0
+    movesetId: 0
+  - index: 19
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 800
+    - ability: SLASH_NEGATION
+      value: 800
+    - ability: THRUST_NEGATION
+      value: 800
+    - ability: STRIKE_NEGATION
+      value: 800
+    - ability: MAGIC_NEGATION
+      value: 800
+    - ability: FIRE_NEGATION
+      value: 800
+    - ability: WATER_NEGATION
+      value: 1600
+    - ability: LIGHTNING_NEGATION
+      value: 800
+    - ability: HOLY_NEGATION
+      value: 800
+    - ability: STAGGER_ENDURANCE
+      value: 6
+    - ability: STUN_RESIST
+      value: 18
+    - ability: WOUND_RESIST
+      value: 18
+    - ability: POISON_RESIST
+      value: 18
+    - ability: FROST_RESIST
+      value: 18
+    enhanceId: 0
+    movesetId: 0
+  - index: 21
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 400
+    - ability: SLASH_NEGATION
+      value: 400
+    - ability: THRUST_NEGATION
+      value: 400
+    - ability: STRIKE_NEGATION
+      value: 400
+    - ability: MAGIC_NEGATION
+      value: 400
+    - ability: FIRE_NEGATION
+      value: 400
+    - ability: WATER_NEGATION
+      value: 400
+    - ability: LIGHTNING_NEGATION
+      value: 800
+    - ability: HOLY_NEGATION
+      value: 400
+    - ability: STAGGER_ENDURANCE
+      value: 3
+    - ability: STUN_RESIST
+      value: 9
+    - ability: WOUND_RESIST
+      value: 9
+    - ability: POISON_RESIST
+      value: 9
+    - ability: FROST_RESIST
+      value: 9
+    enhanceId: 0
+    movesetId: 0
+  - index: 22
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1060
+    - ability: SLASH_NEGATION
+      value: 1060
+    - ability: THRUST_NEGATION
+      value: 1060
+    - ability: STRIKE_NEGATION
+      value: 1060
+    - ability: MAGIC_NEGATION
+      value: 1060
+    - ability: FIRE_NEGATION
+      value: 1060
+    - ability: WATER_NEGATION
+      value: 1060
+    - ability: LIGHTNING_NEGATION
+      value: 2130
+    - ability: HOLY_NEGATION
+      value: 1060
+    - ability: STAGGER_ENDURANCE
+      value: 8
+    - ability: STUN_RESIST
+      value: 24
+    - ability: WOUND_RESIST
+      value: 24
+    - ability: POISON_RESIST
+      value: 24
+    - ability: FROST_RESIST
+      value: 24
+    enhanceId: 0
+    movesetId: 0
+  - index: 23
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 400
+    - ability: SLASH_NEGATION
+      value: 400
+    - ability: THRUST_NEGATION
+      value: 400
+    - ability: STRIKE_NEGATION
+      value: 400
+    - ability: MAGIC_NEGATION
+      value: 400
+    - ability: FIRE_NEGATION
+      value: 400
+    - ability: WATER_NEGATION
+      value: 400
+    - ability: LIGHTNING_NEGATION
+      value: 800
+    - ability: HOLY_NEGATION
+      value: 400
+    - ability: STAGGER_ENDURANCE
+      value: 3
+    - ability: STUN_RESIST
+      value: 9
+    - ability: WOUND_RESIST
+      value: 9
+    - ability: POISON_RESIST
+      value: 9
+    - ability: FROST_RESIST
+      value: 9
+    enhanceId: 0
+    movesetId: 0
+  - index: 24
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 800
+    - ability: SLASH_NEGATION
+      value: 800
+    - ability: THRUST_NEGATION
+      value: 800
+    - ability: STRIKE_NEGATION
+      value: 800
+    - ability: MAGIC_NEGATION
+      value: 800
+    - ability: FIRE_NEGATION
+      value: 800
+    - ability: WATER_NEGATION
+      value: 800
+    - ability: LIGHTNING_NEGATION
+      value: 1600
+    - ability: HOLY_NEGATION
+      value: 800
+    - ability: STAGGER_ENDURANCE
+      value: 6
+    - ability: STUN_RESIST
+      value: 18
+    - ability: WOUND_RESIST
+      value: 18
+    - ability: POISON_RESIST
+      value: 18
+    - ability: FROST_RESIST
+      value: 18
+    enhanceId: 0
+    movesetId: 0
+  - index: 26
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 400
+    - ability: SLASH_NEGATION
+      value: 400
+    - ability: THRUST_NEGATION
+      value: 400
+    - ability: STRIKE_NEGATION
+      value: 400
+    - ability: MAGIC_NEGATION
+      value: 400
+    - ability: FIRE_NEGATION
+      value: 400
+    - ability: WATER_NEGATION
+      value: 400
+    - ability: LIGHTNING_NEGATION
+      value: 400
+    - ability: HOLY_NEGATION
+      value: 800
+    - ability: STAGGER_ENDURANCE
+      value: 3
+    - ability: STUN_RESIST
+      value: 9
+    - ability: WOUND_RESIST
+      value: 9
+    - ability: POISON_RESIST
+      value: 9
+    - ability: FROST_RESIST
+      value: 9
+    enhanceId: 0
+    movesetId: 0
+  - index: 27
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1060
+    - ability: SLASH_NEGATION
+      value: 1060
+    - ability: THRUST_NEGATION
+      value: 1060
+    - ability: STRIKE_NEGATION
+      value: 1060
+    - ability: MAGIC_NEGATION
+      value: 1060
+    - ability: FIRE_NEGATION
+      value: 1060
+    - ability: WATER_NEGATION
+      value: 1060
+    - ability: LIGHTNING_NEGATION
+      value: 1060
+    - ability: HOLY_NEGATION
+      value: 2130
+    - ability: STAGGER_ENDURANCE
+      value: 8
+    - ability: STUN_RESIST
+      value: 24
+    - ability: WOUND_RESIST
+      value: 24
+    - ability: POISON_RESIST
+      value: 24
+    - ability: FROST_RESIST
+      value: 24
+    enhanceId: 0
+    movesetId: 0
+  - index: 28
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 400
+    - ability: SLASH_NEGATION
+      value: 400
+    - ability: THRUST_NEGATION
+      value: 400
+    - ability: STRIKE_NEGATION
+      value: 400
+    - ability: MAGIC_NEGATION
+      value: 400
+    - ability: FIRE_NEGATION
+      value: 400
+    - ability: WATER_NEGATION
+      value: 400
+    - ability: LIGHTNING_NEGATION
+      value: 400
+    - ability: HOLY_NEGATION
+      value: 800
+    - ability: STAGGER_ENDURANCE
+      value: 3
+    - ability: STUN_RESIST
+      value: 9
+    - ability: WOUND_RESIST
+      value: 9
+    - ability: POISON_RESIST
+      value: 9
+    - ability: FROST_RESIST
+      value: 9
+    enhanceId: 0
+    movesetId: 0
+  - index: 29
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 800
+    - ability: SLASH_NEGATION
+      value: 800
+    - ability: THRUST_NEGATION
+      value: 800
+    - ability: STRIKE_NEGATION
+      value: 800
+    - ability: MAGIC_NEGATION
+      value: 800
+    - ability: FIRE_NEGATION
+      value: 800
+    - ability: WATER_NEGATION
+      value: 800
+    - ability: LIGHTNING_NEGATION
+      value: 800
+    - ability: HOLY_NEGATION
+      value: 1600
+    - ability: STAGGER_ENDURANCE
+      value: 6
+    - ability: STUN_RESIST
+      value: 18
+    - ability: WOUND_RESIST
+      value: 18
+    - ability: POISON_RESIST
+      value: 18
+    - ability: FROST_RESIST
+      value: 18
+    enhanceId: 0
+    movesetId: 0
+  - index: 31
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2000
+    - ability: SLASH_NEGATION
+      value: 2000
+    - ability: THRUST_NEGATION
+      value: 2000
+    - ability: STRIKE_NEGATION
+      value: 2000
+    - ability: MAGIC_NEGATION
+      value: 1000
+    - ability: FIRE_NEGATION
+      value: 1000
+    - ability: WATER_NEGATION
+      value: 1000
+    - ability: LIGHTNING_NEGATION
+      value: 1000
+    - ability: HOLY_NEGATION
+      value: 1000
+    - ability: STAGGER_ENDURANCE
+      value: 8
+    - ability: STUN_RESIST
+      value: 22
+    - ability: WOUND_RESIST
+      value: 22
+    - ability: POISON_RESIST
+      value: 22
+    - ability: FROST_RESIST
+      value: 22
+    enhanceId: 0
+    movesetId: 0
+  - index: 32
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 5330
+    - ability: SLASH_NEGATION
+      value: 5330
+    - ability: THRUST_NEGATION
+      value: 5330
+    - ability: STRIKE_NEGATION
+      value: 5330
+    - ability: MAGIC_NEGATION
+      value: 2660
+    - ability: FIRE_NEGATION
+      value: 2660
+    - ability: WATER_NEGATION
+      value: 2660
+    - ability: LIGHTNING_NEGATION
+      value: 2660
+    - ability: HOLY_NEGATION
+      value: 2660
+    - ability: STAGGER_ENDURANCE
+      value: 20
+    - ability: STUN_RESIST
+      value: 60
+    - ability: WOUND_RESIST
+      value: 60
+    - ability: POISON_RESIST
+      value: 60
+    - ability: FROST_RESIST
+      value: 60
+    enhanceId: 0
+    movesetId: 0
+  - index: 33
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2000
+    - ability: SLASH_NEGATION
+      value: 2000
+    - ability: THRUST_NEGATION
+      value: 2000
+    - ability: STRIKE_NEGATION
+      value: 2000
+    - ability: MAGIC_NEGATION
+      value: 1000
+    - ability: FIRE_NEGATION
+      value: 1000
+    - ability: WATER_NEGATION
+      value: 1000
+    - ability: LIGHTNING_NEGATION
+      value: 1000
+    - ability: HOLY_NEGATION
+      value: 1000
+    - ability: STAGGER_ENDURANCE
+      value: 7
+    - ability: STUN_RESIST
+      value: 22
+    - ability: WOUND_RESIST
+      value: 22
+    - ability: POISON_RESIST
+      value: 22
+    - ability: FROST_RESIST
+      value: 22
+    enhanceId: 0
+    movesetId: 0
+  - index: 34
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 4000
+    - ability: SLASH_NEGATION
+      value: 4000
+    - ability: THRUST_NEGATION
+      value: 4000
+    - ability: STRIKE_NEGATION
+      value: 4000
+    - ability: MAGIC_NEGATION
+      value: 2000
+    - ability: FIRE_NEGATION
+      value: 2000
+    - ability: WATER_NEGATION
+      value: 2000
+    - ability: LIGHTNING_NEGATION
+      value: 2000
+    - ability: HOLY_NEGATION
+      value: 2000
+    - ability: STAGGER_ENDURANCE
+      value: 15
+    - ability: STUN_RESIST
+      value: 45
+    - ability: WOUND_RESIST
+      value: 45
+    - ability: POISON_RESIST
+      value: 45
+    - ability: FROST_RESIST
+      value: 45
+    enhanceId: 0
+    movesetId: 0
+  - index: 36
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1000
+    - ability: SLASH_NEGATION
+      value: 1000
+    - ability: THRUST_NEGATION
+      value: 1000
+    - ability: STRIKE_NEGATION
+      value: 1000
+    - ability: MAGIC_NEGATION
+      value: 2000
+    - ability: FIRE_NEGATION
+      value: 1000
+    - ability: WATER_NEGATION
+      value: 1000
+    - ability: LIGHTNING_NEGATION
+      value: 1000
+    - ability: HOLY_NEGATION
+      value: 1000
+    - ability: STAGGER_ENDURANCE
+      value: 8
+    - ability: STUN_RESIST
+      value: 22
+    - ability: WOUND_RESIST
+      value: 22
+    - ability: POISON_RESIST
+      value: 22
+    - ability: FROST_RESIST
+      value: 22
+    enhanceId: 0
+    movesetId: 0
+  - index: 37
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2660
+    - ability: SLASH_NEGATION
+      value: 2660
+    - ability: THRUST_NEGATION
+      value: 2660
+    - ability: STRIKE_NEGATION
+      value: 2660
+    - ability: MAGIC_NEGATION
+      value: 5330
+    - ability: FIRE_NEGATION
+      value: 2660
+    - ability: WATER_NEGATION
+      value: 2660
+    - ability: LIGHTNING_NEGATION
+      value: 2660
+    - ability: HOLY_NEGATION
+      value: 2660
+    - ability: STAGGER_ENDURANCE
+      value: 20
+    - ability: STUN_RESIST
+      value: 60
+    - ability: WOUND_RESIST
+      value: 60
+    - ability: POISON_RESIST
+      value: 60
+    - ability: FROST_RESIST
+      value: 60
+    enhanceId: 0
+    movesetId: 0
+  - index: 38
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1000
+    - ability: SLASH_NEGATION
+      value: 1000
+    - ability: THRUST_NEGATION
+      value: 1000
+    - ability: STRIKE_NEGATION
+      value: 1000
+    - ability: MAGIC_NEGATION
+      value: 2000
+    - ability: FIRE_NEGATION
+      value: 1000
+    - ability: WATER_NEGATION
+      value: 1000
+    - ability: LIGHTNING_NEGATION
+      value: 1000
+    - ability: HOLY_NEGATION
+      value: 1000
+    - ability: STAGGER_ENDURANCE
+      value: 7
+    - ability: STUN_RESIST
+      value: 22
+    - ability: WOUND_RESIST
+      value: 22
+    - ability: POISON_RESIST
+      value: 22
+    - ability: FROST_RESIST
+      value: 22
+    enhanceId: 0
+    movesetId: 0
+  - index: 39
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2000
+    - ability: SLASH_NEGATION
+      value: 2000
+    - ability: THRUST_NEGATION
+      value: 2000
+    - ability: STRIKE_NEGATION
+      value: 2000
+    - ability: MAGIC_NEGATION
+      value: 4000
+    - ability: FIRE_NEGATION
+      value: 2000
+    - ability: WATER_NEGATION
+      value: 2000
+    - ability: LIGHTNING_NEGATION
+      value: 2000
+    - ability: HOLY_NEGATION
+      value: 2000
+    - ability: STAGGER_ENDURANCE
+      value: 15
+    - ability: STUN_RESIST
+      value: 45
+    - ability: WOUND_RESIST
+      value: 45
+    - ability: POISON_RESIST
+      value: 45
+    - ability: FROST_RESIST
+      value: 45
+    enhanceId: 0
+    movesetId: 0
+  - index: 41
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1000
+    - ability: SLASH_NEGATION
+      value: 1000
+    - ability: THRUST_NEGATION
+      value: 1000
+    - ability: STRIKE_NEGATION
+      value: 1000
+    - ability: MAGIC_NEGATION
+      value: 1000
+    - ability: FIRE_NEGATION
+      value: 2000
+    - ability: WATER_NEGATION
+      value: 1000
+    - ability: LIGHTNING_NEGATION
+      value: 1000
+    - ability: HOLY_NEGATION
+      value: 1000
+    - ability: STAGGER_ENDURANCE
+      value: 8
+    - ability: STUN_RESIST
+      value: 22
+    - ability: WOUND_RESIST
+      value: 22
+    - ability: POISON_RESIST
+      value: 22
+    - ability: FROST_RESIST
+      value: 22
+    enhanceId: 0
+    movesetId: 0
+  - index: 42
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2660
+    - ability: SLASH_NEGATION
+      value: 2660
+    - ability: THRUST_NEGATION
+      value: 2660
+    - ability: STRIKE_NEGATION
+      value: 2660
+    - ability: MAGIC_NEGATION
+      value: 2660
+    - ability: FIRE_NEGATION
+      value: 5330
+    - ability: WATER_NEGATION
+      value: 2660
+    - ability: LIGHTNING_NEGATION
+      value: 2660
+    - ability: HOLY_NEGATION
+      value: 2660
+    - ability: STAGGER_ENDURANCE
+      value: 20
+    - ability: STUN_RESIST
+      value: 60
+    - ability: WOUND_RESIST
+      value: 60
+    - ability: POISON_RESIST
+      value: 60
+    - ability: FROST_RESIST
+      value: 60
+    enhanceId: 0
+    movesetId: 0
+  - index: 43
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1000
+    - ability: SLASH_NEGATION
+      value: 1000
+    - ability: THRUST_NEGATION
+      value: 1000
+    - ability: STRIKE_NEGATION
+      value: 1000
+    - ability: MAGIC_NEGATION
+      value: 1000
+    - ability: FIRE_NEGATION
+      value: 2000
+    - ability: WATER_NEGATION
+      value: 1000
+    - ability: LIGHTNING_NEGATION
+      value: 1000
+    - ability: HOLY_NEGATION
+      value: 1000
+    - ability: STAGGER_ENDURANCE
+      value: 7
+    - ability: STUN_RESIST
+      value: 22
+    - ability: WOUND_RESIST
+      value: 22
+    - ability: POISON_RESIST
+      value: 22
+    - ability: FROST_RESIST
+      value: 22
+    enhanceId: 0
+    movesetId: 0
+  - index: 44
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2000
+    - ability: SLASH_NEGATION
+      value: 2000
+    - ability: THRUST_NEGATION
+      value: 2000
+    - ability: STRIKE_NEGATION
+      value: 2000
+    - ability: MAGIC_NEGATION
+      value: 2000
+    - ability: FIRE_NEGATION
+      value: 4000
+    - ability: WATER_NEGATION
+      value: 2000
+    - ability: LIGHTNING_NEGATION
+      value: 2000
+    - ability: HOLY_NEGATION
+      value: 2000
+    - ability: STAGGER_ENDURANCE
+      value: 15
+    - ability: STUN_RESIST
+      value: 45
+    - ability: WOUND_RESIST
+      value: 45
+    - ability: POISON_RESIST
+      value: 45
+    - ability: FROST_RESIST
+      value: 45
+    enhanceId: 0
+    movesetId: 0
+  - index: 46
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1000
+    - ability: SLASH_NEGATION
+      value: 1000
+    - ability: THRUST_NEGATION
+      value: 1000
+    - ability: STRIKE_NEGATION
+      value: 1000
+    - ability: MAGIC_NEGATION
+      value: 1000
+    - ability: FIRE_NEGATION
+      value: 1000
+    - ability: WATER_NEGATION
+      value: 2000
+    - ability: LIGHTNING_NEGATION
+      value: 1000
+    - ability: HOLY_NEGATION
+      value: 1000
+    - ability: STAGGER_ENDURANCE
+      value: 8
+    - ability: STUN_RESIST
+      value: 22
+    - ability: WOUND_RESIST
+      value: 22
+    - ability: POISON_RESIST
+      value: 22
+    - ability: FROST_RESIST
+      value: 22
+    enhanceId: 0
+    movesetId: 0
+  - index: 47
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2660
+    - ability: SLASH_NEGATION
+      value: 2660
+    - ability: THRUST_NEGATION
+      value: 2660
+    - ability: STRIKE_NEGATION
+      value: 2660
+    - ability: MAGIC_NEGATION
+      value: 2660
+    - ability: FIRE_NEGATION
+      value: 2660
+    - ability: WATER_NEGATION
+      value: 5330
+    - ability: LIGHTNING_NEGATION
+      value: 2660
+    - ability: HOLY_NEGATION
+      value: 2660
+    - ability: STAGGER_ENDURANCE
+      value: 20
+    - ability: STUN_RESIST
+      value: 60
+    - ability: WOUND_RESIST
+      value: 60
+    - ability: POISON_RESIST
+      value: 60
+    - ability: FROST_RESIST
+      value: 60
+    enhanceId: 0
+    movesetId: 0
+  - index: 48
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1000
+    - ability: SLASH_NEGATION
+      value: 1000
+    - ability: THRUST_NEGATION
+      value: 1000
+    - ability: STRIKE_NEGATION
+      value: 1000
+    - ability: MAGIC_NEGATION
+      value: 1000
+    - ability: FIRE_NEGATION
+      value: 1000
+    - ability: WATER_NEGATION
+      value: 2000
+    - ability: LIGHTNING_NEGATION
+      value: 1000
+    - ability: HOLY_NEGATION
+      value: 1000
+    - ability: STAGGER_ENDURANCE
+      value: 7
+    - ability: STUN_RESIST
+      value: 22
+    - ability: WOUND_RESIST
+      value: 22
+    - ability: POISON_RESIST
+      value: 22
+    - ability: FROST_RESIST
+      value: 22
+    enhanceId: 0
+    movesetId: 0
+  - index: 49
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2000
+    - ability: SLASH_NEGATION
+      value: 2000
+    - ability: THRUST_NEGATION
+      value: 2000
+    - ability: STRIKE_NEGATION
+      value: 2000
+    - ability: MAGIC_NEGATION
+      value: 2000
+    - ability: FIRE_NEGATION
+      value: 2000
+    - ability: WATER_NEGATION
+      value: 4000
+    - ability: LIGHTNING_NEGATION
+      value: 2000
+    - ability: HOLY_NEGATION
+      value: 2000
+    - ability: STAGGER_ENDURANCE
+      value: 15
+    - ability: STUN_RESIST
+      value: 45
+    - ability: WOUND_RESIST
+      value: 45
+    - ability: POISON_RESIST
+      value: 45
+    - ability: FROST_RESIST
+      value: 45
+    enhanceId: 0
+    movesetId: 0
+  - index: 51
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1000
+    - ability: SLASH_NEGATION
+      value: 1000
+    - ability: THRUST_NEGATION
+      value: 1000
+    - ability: STRIKE_NEGATION
+      value: 1000
+    - ability: MAGIC_NEGATION
+      value: 1000
+    - ability: FIRE_NEGATION
+      value: 1000
+    - ability: WATER_NEGATION
+      value: 1000
+    - ability: LIGHTNING_NEGATION
+      value: 2000
+    - ability: HOLY_NEGATION
+      value: 1000
+    - ability: STAGGER_ENDURANCE
+      value: 8
+    - ability: STUN_RESIST
+      value: 22
+    - ability: WOUND_RESIST
+      value: 22
+    - ability: POISON_RESIST
+      value: 22
+    - ability: FROST_RESIST
+      value: 22
+    enhanceId: 0
+    movesetId: 0
+  - index: 52
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2660
+    - ability: SLASH_NEGATION
+      value: 2660
+    - ability: THRUST_NEGATION
+      value: 2660
+    - ability: STRIKE_NEGATION
+      value: 2660
+    - ability: MAGIC_NEGATION
+      value: 2660
+    - ability: FIRE_NEGATION
+      value: 2660
+    - ability: WATER_NEGATION
+      value: 2660
+    - ability: LIGHTNING_NEGATION
+      value: 5330
+    - ability: HOLY_NEGATION
+      value: 2660
+    - ability: STAGGER_ENDURANCE
+      value: 20
+    - ability: STUN_RESIST
+      value: 60
+    - ability: WOUND_RESIST
+      value: 60
+    - ability: POISON_RESIST
+      value: 60
+    - ability: FROST_RESIST
+      value: 60
+    enhanceId: 0
+    movesetId: 0
+  - index: 53
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1000
+    - ability: SLASH_NEGATION
+      value: 1000
+    - ability: THRUST_NEGATION
+      value: 1000
+    - ability: STRIKE_NEGATION
+      value: 1000
+    - ability: MAGIC_NEGATION
+      value: 1000
+    - ability: FIRE_NEGATION
+      value: 1000
+    - ability: WATER_NEGATION
+      value: 1000
+    - ability: LIGHTNING_NEGATION
+      value: 2000
+    - ability: HOLY_NEGATION
+      value: 1000
+    - ability: STAGGER_ENDURANCE
+      value: 7
+    - ability: STUN_RESIST
+      value: 22
+    - ability: WOUND_RESIST
+      value: 22
+    - ability: POISON_RESIST
+      value: 22
+    - ability: FROST_RESIST
+      value: 22
+    enhanceId: 0
+    movesetId: 0
+  - index: 54
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2000
+    - ability: SLASH_NEGATION
+      value: 2000
+    - ability: THRUST_NEGATION
+      value: 2000
+    - ability: STRIKE_NEGATION
+      value: 2000
+    - ability: MAGIC_NEGATION
+      value: 2000
+    - ability: FIRE_NEGATION
+      value: 2000
+    - ability: WATER_NEGATION
+      value: 2000
+    - ability: LIGHTNING_NEGATION
+      value: 4000
+    - ability: HOLY_NEGATION
+      value: 2000
+    - ability: STAGGER_ENDURANCE
+      value: 15
+    - ability: STUN_RESIST
+      value: 45
+    - ability: WOUND_RESIST
+      value: 45
+    - ability: POISON_RESIST
+      value: 45
+    - ability: FROST_RESIST
+      value: 45
+    enhanceId: 0
+    movesetId: 0
+  - index: 56
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1000
+    - ability: SLASH_NEGATION
+      value: 1000
+    - ability: THRUST_NEGATION
+      value: 1000
+    - ability: STRIKE_NEGATION
+      value: 1000
+    - ability: MAGIC_NEGATION
+      value: 1000
+    - ability: FIRE_NEGATION
+      value: 1000
+    - ability: WATER_NEGATION
+      value: 1000
+    - ability: LIGHTNING_NEGATION
+      value: 1000
+    - ability: HOLY_NEGATION
+      value: 2000
+    - ability: STAGGER_ENDURANCE
+      value: 8
+    - ability: STUN_RESIST
+      value: 22
+    - ability: WOUND_RESIST
+      value: 22
+    - ability: POISON_RESIST
+      value: 22
+    - ability: FROST_RESIST
+      value: 22
+    enhanceId: 0
+    movesetId: 0
+  - index: 57
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2660
+    - ability: SLASH_NEGATION
+      value: 2660
+    - ability: THRUST_NEGATION
+      value: 2660
+    - ability: STRIKE_NEGATION
+      value: 2660
+    - ability: MAGIC_NEGATION
+      value: 2660
+    - ability: FIRE_NEGATION
+      value: 2660
+    - ability: WATER_NEGATION
+      value: 2660
+    - ability: LIGHTNING_NEGATION
+      value: 2660
+    - ability: HOLY_NEGATION
+      value: 5330
+    - ability: STAGGER_ENDURANCE
+      value: 20
+    - ability: STUN_RESIST
+      value: 60
+    - ability: WOUND_RESIST
+      value: 60
+    - ability: POISON_RESIST
+      value: 60
+    - ability: FROST_RESIST
+      value: 60
+    enhanceId: 0
+    movesetId: 0
+  - index: 58
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1000
+    - ability: SLASH_NEGATION
+      value: 1000
+    - ability: THRUST_NEGATION
+      value: 1000
+    - ability: STRIKE_NEGATION
+      value: 1000
+    - ability: MAGIC_NEGATION
+      value: 1000
+    - ability: FIRE_NEGATION
+      value: 1000
+    - ability: WATER_NEGATION
+      value: 1000
+    - ability: LIGHTNING_NEGATION
+      value: 1000
+    - ability: HOLY_NEGATION
+      value: 2000
+    - ability: STAGGER_ENDURANCE
+      value: 7
+    - ability: STUN_RESIST
+      value: 22
+    - ability: WOUND_RESIST
+      value: 22
+    - ability: POISON_RESIST
+      value: 22
+    - ability: FROST_RESIST
+      value: 22
+    enhanceId: 0
+    movesetId: 0
+  - index: 59
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2000
+    - ability: SLASH_NEGATION
+      value: 2000
+    - ability: THRUST_NEGATION
+      value: 2000
+    - ability: STRIKE_NEGATION
+      value: 2000
+    - ability: MAGIC_NEGATION
+      value: 2000
+    - ability: FIRE_NEGATION
+      value: 2000
+    - ability: WATER_NEGATION
+      value: 2000
+    - ability: LIGHTNING_NEGATION
+      value: 2000
+    - ability: HOLY_NEGATION
+      value: 4000
+    - ability: STAGGER_ENDURANCE
+      value: 15
+    - ability: STUN_RESIST
+      value: 45
+    - ability: WOUND_RESIST
+      value: 45
+    - ability: POISON_RESIST
+      value: 45
+    - ability: FROST_RESIST
+      value: 45
+    enhanceId: 0
+    movesetId: 0
+  - index: 61
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 3200
+    - ability: SLASH_NEGATION
+      value: 3200
+    - ability: THRUST_NEGATION
+      value: 3200
+    - ability: STRIKE_NEGATION
+      value: 3200
+    - ability: MAGIC_NEGATION
+      value: 1600
+    - ability: FIRE_NEGATION
+      value: 1600
+    - ability: WATER_NEGATION
+      value: 1600
+    - ability: LIGHTNING_NEGATION
+      value: 1600
+    - ability: HOLY_NEGATION
+      value: 1600
+    - ability: STAGGER_ENDURANCE
+      value: 12
+    - ability: STUN_RESIST
+      value: 36
+    - ability: WOUND_RESIST
+      value: 36
+    - ability: POISON_RESIST
+      value: 36
+    - ability: FROST_RESIST
+      value: 36
+    enhanceId: 0
+    movesetId: 0
+  - index: 62
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 8530
+    - ability: SLASH_NEGATION
+      value: 8530
+    - ability: THRUST_NEGATION
+      value: 8530
+    - ability: STRIKE_NEGATION
+      value: 8530
+    - ability: MAGIC_NEGATION
+      value: 4260
+    - ability: FIRE_NEGATION
+      value: 4260
+    - ability: WATER_NEGATION
+      value: 4260
+    - ability: LIGHTNING_NEGATION
+      value: 4260
+    - ability: HOLY_NEGATION
+      value: 4260
+    - ability: STAGGER_ENDURANCE
+      value: 32
+    - ability: STUN_RESIST
+      value: 96
+    - ability: WOUND_RESIST
+      value: 96
+    - ability: POISON_RESIST
+      value: 96
+    - ability: FROST_RESIST
+      value: 96
+    enhanceId: 0
+    movesetId: 0
+  - index: 63
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 3200
+    - ability: SLASH_NEGATION
+      value: 3200
+    - ability: THRUST_NEGATION
+      value: 3200
+    - ability: STRIKE_NEGATION
+      value: 3200
+    - ability: MAGIC_NEGATION
+      value: 1600
+    - ability: FIRE_NEGATION
+      value: 1600
+    - ability: WATER_NEGATION
+      value: 1600
+    - ability: LIGHTNING_NEGATION
+      value: 1600
+    - ability: HOLY_NEGATION
+      value: 1600
+    - ability: STAGGER_ENDURANCE
+      value: 12
+    - ability: STUN_RESIST
+      value: 36
+    - ability: WOUND_RESIST
+      value: 36
+    - ability: POISON_RESIST
+      value: 36
+    - ability: FROST_RESIST
+      value: 36
+    enhanceId: 0
+    movesetId: 0
+  - index: 64
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 6400
+    - ability: SLASH_NEGATION
+      value: 6400
+    - ability: THRUST_NEGATION
+      value: 6400
+    - ability: STRIKE_NEGATION
+      value: 6400
+    - ability: MAGIC_NEGATION
+      value: 3200
+    - ability: FIRE_NEGATION
+      value: 3200
+    - ability: WATER_NEGATION
+      value: 3200
+    - ability: LIGHTNING_NEGATION
+      value: 3200
+    - ability: HOLY_NEGATION
+      value: 3200
+    - ability: STAGGER_ENDURANCE
+      value: 24
+    - ability: STUN_RESIST
+      value: 72
+    - ability: WOUND_RESIST
+      value: 72
+    - ability: POISON_RESIST
+      value: 72
+    - ability: FROST_RESIST
+      value: 72
+    enhanceId: 0
+    movesetId: 0
+  - index: 66
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1600
+    - ability: SLASH_NEGATION
+      value: 600
+    - ability: THRUST_NEGATION
+      value: 600
+    - ability: STRIKE_NEGATION
+      value: 600
+    - ability: MAGIC_NEGATION
+      value: 3200
+    - ability: FIRE_NEGATION
+      value: 1600
+    - ability: WATER_NEGATION
+      value: 1600
+    - ability: LIGHTNING_NEGATION
+      value: 1600
+    - ability: HOLY_NEGATION
+      value: 1600
+    - ability: STAGGER_ENDURANCE
+      value: 12
+    - ability: STUN_RESIST
+      value: 36
+    - ability: WOUND_RESIST
+      value: 36
+    - ability: POISON_RESIST
+      value: 36
+    - ability: FROST_RESIST
+      value: 36
+    enhanceId: 0
+    movesetId: 0
+  - index: 67
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 4260
+    - ability: SLASH_NEGATION
+      value: 1600
+    - ability: THRUST_NEGATION
+      value: 1600
+    - ability: STRIKE_NEGATION
+      value: 1600
+    - ability: MAGIC_NEGATION
+      value: 8530
+    - ability: FIRE_NEGATION
+      value: 4260
+    - ability: WATER_NEGATION
+      value: 4260
+    - ability: LIGHTNING_NEGATION
+      value: 4260
+    - ability: HOLY_NEGATION
+      value: 4260
+    - ability: STAGGER_ENDURANCE
+      value: 32
+    - ability: STUN_RESIST
+      value: 96
+    - ability: WOUND_RESIST
+      value: 96
+    - ability: POISON_RESIST
+      value: 96
+    - ability: FROST_RESIST
+      value: 96
+    enhanceId: 0
+    movesetId: 0
+  - index: 68
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1600
+    - ability: SLASH_NEGATION
+      value: 600
+    - ability: THRUST_NEGATION
+      value: 600
+    - ability: STRIKE_NEGATION
+      value: 600
+    - ability: MAGIC_NEGATION
+      value: 3200
+    - ability: FIRE_NEGATION
+      value: 1600
+    - ability: WATER_NEGATION
+      value: 1600
+    - ability: LIGHTNING_NEGATION
+      value: 1600
+    - ability: HOLY_NEGATION
+      value: 1600
+    - ability: STAGGER_ENDURANCE
+      value: 12
+    - ability: STUN_RESIST
+      value: 36
+    - ability: WOUND_RESIST
+      value: 36
+    - ability: POISON_RESIST
+      value: 36
+    - ability: FROST_RESIST
+      value: 36
+    enhanceId: 0
+    movesetId: 0
+  - index: 69
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 3200
+    - ability: SLASH_NEGATION
+      value: 1200
+    - ability: THRUST_NEGATION
+      value: 1200
+    - ability: STRIKE_NEGATION
+      value: 1200
+    - ability: MAGIC_NEGATION
+      value: 6400
+    - ability: FIRE_NEGATION
+      value: 3200
+    - ability: WATER_NEGATION
+      value: 3200
+    - ability: LIGHTNING_NEGATION
+      value: 3200
+    - ability: HOLY_NEGATION
+      value: 3200
+    - ability: STAGGER_ENDURANCE
+      value: 24
+    - ability: STUN_RESIST
+      value: 72
+    - ability: WOUND_RESIST
+      value: 72
+    - ability: POISON_RESIST
+      value: 72
+    - ability: FROST_RESIST
+      value: 72
+    enhanceId: 0
+    movesetId: 0
+  - index: 71
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1600
+    - ability: SLASH_NEGATION
+      value: 1600
+    - ability: THRUST_NEGATION
+      value: 1600
+    - ability: STRIKE_NEGATION
+      value: 1600
+    - ability: MAGIC_NEGATION
+      value: 1600
+    - ability: FIRE_NEGATION
+      value: 3200
+    - ability: WATER_NEGATION
+      value: 1600
+    - ability: LIGHTNING_NEGATION
+      value: 1600
+    - ability: HOLY_NEGATION
+      value: 1600
+    - ability: STAGGER_ENDURANCE
+      value: 12
+    - ability: STUN_RESIST
+      value: 36
+    - ability: WOUND_RESIST
+      value: 36
+    - ability: POISON_RESIST
+      value: 36
+    - ability: FROST_RESIST
+      value: 36
+    enhanceId: 0
+    movesetId: 0
+  - index: 72
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 4260
+    - ability: SLASH_NEGATION
+      value: 4260
+    - ability: THRUST_NEGATION
+      value: 4260
+    - ability: STRIKE_NEGATION
+      value: 4260
+    - ability: MAGIC_NEGATION
+      value: 4260
+    - ability: FIRE_NEGATION
+      value: 8530
+    - ability: WATER_NEGATION
+      value: 4260
+    - ability: LIGHTNING_NEGATION
+      value: 4260
+    - ability: HOLY_NEGATION
+      value: 4260
+    - ability: STAGGER_ENDURANCE
+      value: 32
+    - ability: STUN_RESIST
+      value: 96
+    - ability: WOUND_RESIST
+      value: 96
+    - ability: POISON_RESIST
+      value: 96
+    - ability: FROST_RESIST
+      value: 96
+    enhanceId: 0
+    movesetId: 0
+  - index: 73
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1600
+    - ability: SLASH_NEGATION
+      value: 1600
+    - ability: THRUST_NEGATION
+      value: 1600
+    - ability: STRIKE_NEGATION
+      value: 1600
+    - ability: MAGIC_NEGATION
+      value: 1600
+    - ability: FIRE_NEGATION
+      value: 3200
+    - ability: WATER_NEGATION
+      value: 1600
+    - ability: LIGHTNING_NEGATION
+      value: 1600
+    - ability: HOLY_NEGATION
+      value: 1600
+    - ability: STAGGER_ENDURANCE
+      value: 12
+    - ability: STUN_RESIST
+      value: 36
+    - ability: WOUND_RESIST
+      value: 36
+    - ability: POISON_RESIST
+      value: 36
+    - ability: FROST_RESIST
+      value: 36
+    enhanceId: 0
+    movesetId: 0
+  - index: 74
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 3200
+    - ability: SLASH_NEGATION
+      value: 3200
+    - ability: THRUST_NEGATION
+      value: 3200
+    - ability: STRIKE_NEGATION
+      value: 3200
+    - ability: MAGIC_NEGATION
+      value: 3200
+    - ability: FIRE_NEGATION
+      value: 6400
+    - ability: WATER_NEGATION
+      value: 3200
+    - ability: LIGHTNING_NEGATION
+      value: 3200
+    - ability: HOLY_NEGATION
+      value: 3200
+    - ability: STAGGER_ENDURANCE
+      value: 24
+    - ability: STUN_RESIST
+      value: 72
+    - ability: WOUND_RESIST
+      value: 72
+    - ability: POISON_RESIST
+      value: 72
+    - ability: FROST_RESIST
+      value: 72
+    enhanceId: 0
+    movesetId: 0
+  - index: 76
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1600
+    - ability: SLASH_NEGATION
+      value: 1600
+    - ability: THRUST_NEGATION
+      value: 1600
+    - ability: STRIKE_NEGATION
+      value: 1600
+    - ability: MAGIC_NEGATION
+      value: 1600
+    - ability: FIRE_NEGATION
+      value: 1600
+    - ability: WATER_NEGATION
+      value: 3200
+    - ability: LIGHTNING_NEGATION
+      value: 1600
+    - ability: HOLY_NEGATION
+      value: 1600
+    - ability: STAGGER_ENDURANCE
+      value: 12
+    - ability: STUN_RESIST
+      value: 36
+    - ability: WOUND_RESIST
+      value: 36
+    - ability: POISON_RESIST
+      value: 36
+    - ability: FROST_RESIST
+      value: 36
+    enhanceId: 0
+    movesetId: 0
+  - index: 77
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 4260
+    - ability: SLASH_NEGATION
+      value: 4260
+    - ability: THRUST_NEGATION
+      value: 4260
+    - ability: STRIKE_NEGATION
+      value: 4260
+    - ability: MAGIC_NEGATION
+      value: 4260
+    - ability: FIRE_NEGATION
+      value: 4260
+    - ability: WATER_NEGATION
+      value: 8530
+    - ability: LIGHTNING_NEGATION
+      value: 4260
+    - ability: HOLY_NEGATION
+      value: 4260
+    - ability: STAGGER_ENDURANCE
+      value: 32
+    - ability: STUN_RESIST
+      value: 96
+    - ability: WOUND_RESIST
+      value: 96
+    - ability: POISON_RESIST
+      value: 96
+    - ability: FROST_RESIST
+      value: 96
+    enhanceId: 0
+    movesetId: 0
+  - index: 78
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1600
+    - ability: SLASH_NEGATION
+      value: 1600
+    - ability: THRUST_NEGATION
+      value: 1600
+    - ability: STRIKE_NEGATION
+      value: 1600
+    - ability: MAGIC_NEGATION
+      value: 1600
+    - ability: FIRE_NEGATION
+      value: 1600
+    - ability: WATER_NEGATION
+      value: 3200
+    - ability: LIGHTNING_NEGATION
+      value: 1600
+    - ability: HOLY_NEGATION
+      value: 1600
+    - ability: STAGGER_ENDURANCE
+      value: 12
+    - ability: STUN_RESIST
+      value: 36
+    - ability: WOUND_RESIST
+      value: 36
+    - ability: POISON_RESIST
+      value: 36
+    - ability: FROST_RESIST
+      value: 36
+    enhanceId: 0
+    movesetId: 0
+  - index: 79
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 3200
+    - ability: SLASH_NEGATION
+      value: 3200
+    - ability: THRUST_NEGATION
+      value: 3200
+    - ability: STRIKE_NEGATION
+      value: 3200
+    - ability: MAGIC_NEGATION
+      value: 3200
+    - ability: FIRE_NEGATION
+      value: 3200
+    - ability: WATER_NEGATION
+      value: 6400
+    - ability: LIGHTNING_NEGATION
+      value: 3200
+    - ability: HOLY_NEGATION
+      value: 3200
+    - ability: STAGGER_ENDURANCE
+      value: 24
+    - ability: STUN_RESIST
+      value: 72
+    - ability: WOUND_RESIST
+      value: 72
+    - ability: POISON_RESIST
+      value: 72
+    - ability: FROST_RESIST
+      value: 72
+    enhanceId: 0
+    movesetId: 0
+  - index: 81
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1600
+    - ability: SLASH_NEGATION
+      value: 1600
+    - ability: THRUST_NEGATION
+      value: 1600
+    - ability: STRIKE_NEGATION
+      value: 1600
+    - ability: MAGIC_NEGATION
+      value: 1600
+    - ability: FIRE_NEGATION
+      value: 1600
+    - ability: WATER_NEGATION
+      value: 1600
+    - ability: LIGHTNING_NEGATION
+      value: 3200
+    - ability: HOLY_NEGATION
+      value: 1600
+    - ability: STAGGER_ENDURANCE
+      value: 12
+    - ability: STUN_RESIST
+      value: 36
+    - ability: WOUND_RESIST
+      value: 36
+    - ability: POISON_RESIST
+      value: 36
+    - ability: FROST_RESIST
+      value: 36
+    enhanceId: 0
+    movesetId: 0
+  - index: 82
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 4260
+    - ability: SLASH_NEGATION
+      value: 4260
+    - ability: THRUST_NEGATION
+      value: 4260
+    - ability: STRIKE_NEGATION
+      value: 4260
+    - ability: MAGIC_NEGATION
+      value: 4260
+    - ability: FIRE_NEGATION
+      value: 4260
+    - ability: WATER_NEGATION
+      value: 4260
+    - ability: LIGHTNING_NEGATION
+      value: 8530
+    - ability: HOLY_NEGATION
+      value: 4260
+    - ability: STAGGER_ENDURANCE
+      value: 32
+    - ability: STUN_RESIST
+      value: 96
+    - ability: WOUND_RESIST
+      value: 96
+    - ability: POISON_RESIST
+      value: 96
+    - ability: FROST_RESIST
+      value: 96
+    enhanceId: 0
+    movesetId: 0
+  - index: 83
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1600
+    - ability: SLASH_NEGATION
+      value: 1600
+    - ability: THRUST_NEGATION
+      value: 1600
+    - ability: STRIKE_NEGATION
+      value: 1600
+    - ability: MAGIC_NEGATION
+      value: 1600
+    - ability: FIRE_NEGATION
+      value: 1600
+    - ability: WATER_NEGATION
+      value: 1600
+    - ability: LIGHTNING_NEGATION
+      value: 3200
+    - ability: HOLY_NEGATION
+      value: 1600
+    - ability: STAGGER_ENDURANCE
+      value: 12
+    - ability: STUN_RESIST
+      value: 36
+    - ability: WOUND_RESIST
+      value: 36
+    - ability: POISON_RESIST
+      value: 36
+    - ability: FROST_RESIST
+      value: 36
+    enhanceId: 0
+    movesetId: 0
+  - index: 84
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 3200
+    - ability: SLASH_NEGATION
+      value: 3200
+    - ability: THRUST_NEGATION
+      value: 3200
+    - ability: STRIKE_NEGATION
+      value: 3200
+    - ability: MAGIC_NEGATION
+      value: 3200
+    - ability: FIRE_NEGATION
+      value: 3200
+    - ability: WATER_NEGATION
+      value: 3200
+    - ability: LIGHTNING_NEGATION
+      value: 6400
+    - ability: HOLY_NEGATION
+      value: 3200
+    - ability: STAGGER_ENDURANCE
+      value: 24
+    - ability: STUN_RESIST
+      value: 72
+    - ability: WOUND_RESIST
+      value: 72
+    - ability: POISON_RESIST
+      value: 72
+    - ability: FROST_RESIST
+      value: 72
+    enhanceId: 0
+    movesetId: 0
+  - index: 86
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1600
+    - ability: SLASH_NEGATION
+      value: 1600
+    - ability: THRUST_NEGATION
+      value: 1600
+    - ability: STRIKE_NEGATION
+      value: 1600
+    - ability: MAGIC_NEGATION
+      value: 1600
+    - ability: FIRE_NEGATION
+      value: 1600
+    - ability: WATER_NEGATION
+      value: 1600
+    - ability: LIGHTNING_NEGATION
+      value: 1600
+    - ability: HOLY_NEGATION
+      value: 3200
+    - ability: STAGGER_ENDURANCE
+      value: 12
+    - ability: STUN_RESIST
+      value: 36
+    - ability: WOUND_RESIST
+      value: 36
+    - ability: POISON_RESIST
+      value: 36
+    - ability: FROST_RESIST
+      value: 36
+    enhanceId: 0
+    movesetId: 0
+  - index: 87
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 4260
+    - ability: SLASH_NEGATION
+      value: 4260
+    - ability: THRUST_NEGATION
+      value: 4260
+    - ability: STRIKE_NEGATION
+      value: 4260
+    - ability: MAGIC_NEGATION
+      value: 4260
+    - ability: FIRE_NEGATION
+      value: 4260
+    - ability: WATER_NEGATION
+      value: 4260
+    - ability: LIGHTNING_NEGATION
+      value: 4260
+    - ability: HOLY_NEGATION
+      value: 8530
+    - ability: STAGGER_ENDURANCE
+      value: 32
+    - ability: STUN_RESIST
+      value: 96
+    - ability: WOUND_RESIST
+      value: 96
+    - ability: POISON_RESIST
+      value: 96
+    - ability: FROST_RESIST
+      value: 96
+    enhanceId: 0
+    movesetId: 0
+  - index: 88
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 1600
+    - ability: SLASH_NEGATION
+      value: 1600
+    - ability: THRUST_NEGATION
+      value: 1600
+    - ability: STRIKE_NEGATION
+      value: 1600
+    - ability: MAGIC_NEGATION
+      value: 1600
+    - ability: FIRE_NEGATION
+      value: 1600
+    - ability: WATER_NEGATION
+      value: 1600
+    - ability: LIGHTNING_NEGATION
+      value: 1600
+    - ability: HOLY_NEGATION
+      value: 3200
+    - ability: STAGGER_ENDURANCE
+      value: 12
+    - ability: STUN_RESIST
+      value: 36
+    - ability: WOUND_RESIST
+      value: 36
+    - ability: POISON_RESIST
+      value: 36
+    - ability: FROST_RESIST
+      value: 36
+    enhanceId: 0
+    movesetId: 0
+  - index: 89
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 3200
+    - ability: SLASH_NEGATION
+      value: 3200
+    - ability: THRUST_NEGATION
+      value: 3200
+    - ability: STRIKE_NEGATION
+      value: 3200
+    - ability: MAGIC_NEGATION
+      value: 3200
+    - ability: FIRE_NEGATION
+      value: 3200
+    - ability: WATER_NEGATION
+      value: 3200
+    - ability: LIGHTNING_NEGATION
+      value: 3200
+    - ability: HOLY_NEGATION
+      value: 6400
+    - ability: STAGGER_ENDURANCE
+      value: 24
+    - ability: STUN_RESIST
+      value: 72
+    - ability: WOUND_RESIST
+      value: 72
+    - ability: POISON_RESIST
+      value: 72
+    - ability: FROST_RESIST
+      value: 72
+    enhanceId: 0
+    movesetId: 0
+  - index: 91
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 5200
+    - ability: SLASH_NEGATION
+      value: 5200
+    - ability: THRUST_NEGATION
+      value: 5200
+    - ability: STRIKE_NEGATION
+      value: 5200
+    - ability: MAGIC_NEGATION
+      value: 2600
+    - ability: FIRE_NEGATION
+      value: 2600
+    - ability: WATER_NEGATION
+      value: 2600
+    - ability: LIGHTNING_NEGATION
+      value: 2600
+    - ability: HOLY_NEGATION
+      value: 2600
+    - ability: STAGGER_ENDURANCE
+      value: 20
+    - ability: STUN_RESIST
+      value: 58
+    - ability: WOUND_RESIST
+      value: 58
+    - ability: POISON_RESIST
+      value: 58
+    - ability: FROST_RESIST
+      value: 58
+    enhanceId: 0
+    movesetId: 0
+  - index: 92
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 13860
+    - ability: SLASH_NEGATION
+      value: 13860
+    - ability: THRUST_NEGATION
+      value: 13860
+    - ability: STRIKE_NEGATION
+      value: 13860
+    - ability: MAGIC_NEGATION
+      value: 6930
+    - ability: FIRE_NEGATION
+      value: 6930
+    - ability: WATER_NEGATION
+      value: 6930
+    - ability: LIGHTNING_NEGATION
+      value: 6930
+    - ability: HOLY_NEGATION
+      value: 6930
+    - ability: STAGGER_ENDURANCE
+      value: 52
+    - ability: STUN_RESIST
+      value: 156
+    - ability: WOUND_RESIST
+      value: 156
+    - ability: POISON_RESIST
+      value: 156
+    - ability: FROST_RESIST
+      value: 156
+    enhanceId: 0
+    movesetId: 0
+  - index: 93
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 5200
+    - ability: SLASH_NEGATION
+      value: 5200
+    - ability: THRUST_NEGATION
+      value: 5200
+    - ability: STRIKE_NEGATION
+      value: 5200
+    - ability: MAGIC_NEGATION
+      value: 2600
+    - ability: FIRE_NEGATION
+      value: 2600
+    - ability: WATER_NEGATION
+      value: 2600
+    - ability: LIGHTNING_NEGATION
+      value: 2600
+    - ability: HOLY_NEGATION
+      value: 2600
+    - ability: STAGGER_ENDURANCE
+      value: 19
+    - ability: STUN_RESIST
+      value: 58
+    - ability: WOUND_RESIST
+      value: 58
+    - ability: POISON_RESIST
+      value: 58
+    - ability: FROST_RESIST
+      value: 58
+    enhanceId: 0
+    movesetId: 0
+  - index: 94
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 10400
+    - ability: SLASH_NEGATION
+      value: 10400
+    - ability: THRUST_NEGATION
+      value: 10400
+    - ability: STRIKE_NEGATION
+      value: 10400
+    - ability: MAGIC_NEGATION
+      value: 5200
+    - ability: FIRE_NEGATION
+      value: 5200
+    - ability: WATER_NEGATION
+      value: 5200
+    - ability: LIGHTNING_NEGATION
+      value: 5200
+    - ability: HOLY_NEGATION
+      value: 5200
+    - ability: STAGGER_ENDURANCE
+      value: 39
+    - ability: STUN_RESIST
+      value: 117
+    - ability: WOUND_RESIST
+      value: 117
+    - ability: POISON_RESIST
+      value: 117
+    - ability: FROST_RESIST
+      value: 117
+    enhanceId: 0
+    movesetId: 0
+  - index: 96
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2600
+    - ability: SLASH_NEGATION
+      value: 2600
+    - ability: THRUST_NEGATION
+      value: 2600
+    - ability: STRIKE_NEGATION
+      value: 2600
+    - ability: MAGIC_NEGATION
+      value: 5200
+    - ability: FIRE_NEGATION
+      value: 2600
+    - ability: WATER_NEGATION
+      value: 2600
+    - ability: LIGHTNING_NEGATION
+      value: 2600
+    - ability: HOLY_NEGATION
+      value: 2600
+    - ability: STAGGER_ENDURANCE
+      value: 20
+    - ability: STUN_RESIST
+      value: 58
+    - ability: WOUND_RESIST
+      value: 58
+    - ability: POISON_RESIST
+      value: 58
+    - ability: FROST_RESIST
+      value: 58
+    enhanceId: 0
+    movesetId: 0
+  - index: 97
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 6930
+    - ability: SLASH_NEGATION
+      value: 6930
+    - ability: THRUST_NEGATION
+      value: 6930
+    - ability: STRIKE_NEGATION
+      value: 6930
+    - ability: MAGIC_NEGATION
+      value: 13860
+    - ability: FIRE_NEGATION
+      value: 6930
+    - ability: WATER_NEGATION
+      value: 6930
+    - ability: LIGHTNING_NEGATION
+      value: 6930
+    - ability: HOLY_NEGATION
+      value: 6930
+    - ability: STAGGER_ENDURANCE
+      value: 52
+    - ability: STUN_RESIST
+      value: 156
+    - ability: WOUND_RESIST
+      value: 156
+    - ability: POISON_RESIST
+      value: 156
+    - ability: FROST_RESIST
+      value: 156
+    enhanceId: 0
+    movesetId: 0
+  - index: 98
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2600
+    - ability: SLASH_NEGATION
+      value: 2600
+    - ability: THRUST_NEGATION
+      value: 2600
+    - ability: STRIKE_NEGATION
+      value: 2600
+    - ability: MAGIC_NEGATION
+      value: 5200
+    - ability: FIRE_NEGATION
+      value: 2600
+    - ability: WATER_NEGATION
+      value: 2600
+    - ability: LIGHTNING_NEGATION
+      value: 2600
+    - ability: HOLY_NEGATION
+      value: 2600
+    - ability: STAGGER_ENDURANCE
+      value: 19
+    - ability: STUN_RESIST
+      value: 58
+    - ability: WOUND_RESIST
+      value: 58
+    - ability: POISON_RESIST
+      value: 58
+    - ability: FROST_RESIST
+      value: 58
+    enhanceId: 0
+    movesetId: 0
+  - index: 99
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 5200
+    - ability: SLASH_NEGATION
+      value: 5200
+    - ability: THRUST_NEGATION
+      value: 5200
+    - ability: STRIKE_NEGATION
+      value: 5200
+    - ability: MAGIC_NEGATION
+      value: 10400
+    - ability: FIRE_NEGATION
+      value: 5200
+    - ability: WATER_NEGATION
+      value: 5200
+    - ability: LIGHTNING_NEGATION
+      value: 5200
+    - ability: HOLY_NEGATION
+      value: 5200
+    - ability: STAGGER_ENDURANCE
+      value: 39
+    - ability: STUN_RESIST
+      value: 117
+    - ability: WOUND_RESIST
+      value: 117
+    - ability: POISON_RESIST
+      value: 117
+    - ability: FROST_RESIST
+      value: 117
+    enhanceId: 0
+    movesetId: 0
+  - index: 101
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2600
+    - ability: SLASH_NEGATION
+      value: 2600
+    - ability: THRUST_NEGATION
+      value: 2600
+    - ability: STRIKE_NEGATION
+      value: 2600
+    - ability: MAGIC_NEGATION
+      value: 2600
+    - ability: FIRE_NEGATION
+      value: 5200
+    - ability: WATER_NEGATION
+      value: 2600
+    - ability: LIGHTNING_NEGATION
+      value: 2600
+    - ability: HOLY_NEGATION
+      value: 2600
+    - ability: STAGGER_ENDURANCE
+      value: 20
+    - ability: STUN_RESIST
+      value: 58
+    - ability: WOUND_RESIST
+      value: 58
+    - ability: POISON_RESIST
+      value: 58
+    - ability: FROST_RESIST
+      value: 58
+    enhanceId: 0
+    movesetId: 0
+  - index: 102
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 6930
+    - ability: SLASH_NEGATION
+      value: 6930
+    - ability: THRUST_NEGATION
+      value: 6930
+    - ability: STRIKE_NEGATION
+      value: 6930
+    - ability: MAGIC_NEGATION
+      value: 6930
+    - ability: FIRE_NEGATION
+      value: 13860
+    - ability: WATER_NEGATION
+      value: 6930
+    - ability: LIGHTNING_NEGATION
+      value: 6930
+    - ability: HOLY_NEGATION
+      value: 6930
+    - ability: STAGGER_ENDURANCE
+      value: 52
+    - ability: STUN_RESIST
+      value: 156
+    - ability: WOUND_RESIST
+      value: 156
+    - ability: POISON_RESIST
+      value: 156
+    - ability: FROST_RESIST
+      value: 156
+    enhanceId: 0
+    movesetId: 0
+  - index: 103
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2600
+    - ability: SLASH_NEGATION
+      value: 2600
+    - ability: THRUST_NEGATION
+      value: 2600
+    - ability: STRIKE_NEGATION
+      value: 2600
+    - ability: MAGIC_NEGATION
+      value: 2600
+    - ability: FIRE_NEGATION
+      value: 5200
+    - ability: WATER_NEGATION
+      value: 2600
+    - ability: LIGHTNING_NEGATION
+      value: 2600
+    - ability: HOLY_NEGATION
+      value: 2600
+    - ability: STAGGER_ENDURANCE
+      value: 19
+    - ability: STUN_RESIST
+      value: 58
+    - ability: WOUND_RESIST
+      value: 58
+    - ability: POISON_RESIST
+      value: 58
+    - ability: FROST_RESIST
+      value: 58
+    enhanceId: 0
+    movesetId: 0
+  - index: 104
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 5200
+    - ability: SLASH_NEGATION
+      value: 5200
+    - ability: THRUST_NEGATION
+      value: 5200
+    - ability: STRIKE_NEGATION
+      value: 5200
+    - ability: MAGIC_NEGATION
+      value: 5200
+    - ability: FIRE_NEGATION
+      value: 10400
+    - ability: WATER_NEGATION
+      value: 5200
+    - ability: LIGHTNING_NEGATION
+      value: 5200
+    - ability: HOLY_NEGATION
+      value: 5200
+    - ability: STAGGER_ENDURANCE
+      value: 39
+    - ability: STUN_RESIST
+      value: 117
+    - ability: WOUND_RESIST
+      value: 117
+    - ability: POISON_RESIST
+      value: 117
+    - ability: FROST_RESIST
+      value: 117
+    enhanceId: 0
+    movesetId: 0
+  - index: 106
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2600
+    - ability: SLASH_NEGATION
+      value: 2600
+    - ability: THRUST_NEGATION
+      value: 2600
+    - ability: STRIKE_NEGATION
+      value: 2600
+    - ability: MAGIC_NEGATION
+      value: 2600
+    - ability: FIRE_NEGATION
+      value: 2600
+    - ability: WATER_NEGATION
+      value: 5200
+    - ability: LIGHTNING_NEGATION
+      value: 2600
+    - ability: HOLY_NEGATION
+      value: 2600
+    - ability: STAGGER_ENDURANCE
+      value: 20
+    - ability: STUN_RESIST
+      value: 58
+    - ability: WOUND_RESIST
+      value: 58
+    - ability: POISON_RESIST
+      value: 58
+    - ability: FROST_RESIST
+      value: 58
+    enhanceId: 0
+    movesetId: 0
+  - index: 107
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 6930
+    - ability: SLASH_NEGATION
+      value: 6930
+    - ability: THRUST_NEGATION
+      value: 6930
+    - ability: STRIKE_NEGATION
+      value: 6930
+    - ability: MAGIC_NEGATION
+      value: 6930
+    - ability: FIRE_NEGATION
+      value: 6930
+    - ability: WATER_NEGATION
+      value: 13860
+    - ability: LIGHTNING_NEGATION
+      value: 6930
+    - ability: HOLY_NEGATION
+      value: 6930
+    - ability: STAGGER_ENDURANCE
+      value: 52
+    - ability: STUN_RESIST
+      value: 156
+    - ability: WOUND_RESIST
+      value: 156
+    - ability: POISON_RESIST
+      value: 156
+    - ability: FROST_RESIST
+      value: 156
+    enhanceId: 0
+    movesetId: 0
+  - index: 108
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2600
+    - ability: SLASH_NEGATION
+      value: 2600
+    - ability: THRUST_NEGATION
+      value: 2600
+    - ability: STRIKE_NEGATION
+      value: 2600
+    - ability: MAGIC_NEGATION
+      value: 2600
+    - ability: FIRE_NEGATION
+      value: 2600
+    - ability: WATER_NEGATION
+      value: 5200
+    - ability: LIGHTNING_NEGATION
+      value: 2600
+    - ability: HOLY_NEGATION
+      value: 2600
+    - ability: STAGGER_ENDURANCE
+      value: 19
+    - ability: STUN_RESIST
+      value: 58
+    - ability: WOUND_RESIST
+      value: 58
+    - ability: POISON_RESIST
+      value: 58
+    - ability: FROST_RESIST
+      value: 58
+    enhanceId: 0
+    movesetId: 0
+  - index: 109
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 5200
+    - ability: SLASH_NEGATION
+      value: 5200
+    - ability: THRUST_NEGATION
+      value: 5200
+    - ability: STRIKE_NEGATION
+      value: 5200
+    - ability: MAGIC_NEGATION
+      value: 5200
+    - ability: FIRE_NEGATION
+      value: 5200
+    - ability: WATER_NEGATION
+      value: 10400
+    - ability: LIGHTNING_NEGATION
+      value: 5200
+    - ability: HOLY_NEGATION
+      value: 5200
+    - ability: STAGGER_ENDURANCE
+      value: 39
+    - ability: STUN_RESIST
+      value: 117
+    - ability: WOUND_RESIST
+      value: 117
+    - ability: POISON_RESIST
+      value: 117
+    - ability: FROST_RESIST
+      value: 117
+    enhanceId: 0
+    movesetId: 0
+  - index: 111
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2600
+    - ability: SLASH_NEGATION
+      value: 2600
+    - ability: THRUST_NEGATION
+      value: 2600
+    - ability: STRIKE_NEGATION
+      value: 2600
+    - ability: MAGIC_NEGATION
+      value: 2600
+    - ability: FIRE_NEGATION
+      value: 2600
+    - ability: WATER_NEGATION
+      value: 2600
+    - ability: LIGHTNING_NEGATION
+      value: 5200
+    - ability: HOLY_NEGATION
+      value: 2600
+    - ability: STAGGER_ENDURANCE
+      value: 20
+    - ability: STUN_RESIST
+      value: 58
+    - ability: WOUND_RESIST
+      value: 58
+    - ability: POISON_RESIST
+      value: 58
+    - ability: FROST_RESIST
+      value: 58
+    enhanceId: 0
+    movesetId: 0
+  - index: 112
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 6930
+    - ability: SLASH_NEGATION
+      value: 6930
+    - ability: THRUST_NEGATION
+      value: 6930
+    - ability: STRIKE_NEGATION
+      value: 6930
+    - ability: MAGIC_NEGATION
+      value: 6930
+    - ability: FIRE_NEGATION
+      value: 6930
+    - ability: WATER_NEGATION
+      value: 6930
+    - ability: LIGHTNING_NEGATION
+      value: 13860
+    - ability: HOLY_NEGATION
+      value: 6930
+    - ability: STAGGER_ENDURANCE
+      value: 52
+    - ability: STUN_RESIST
+      value: 156
+    - ability: WOUND_RESIST
+      value: 156
+    - ability: POISON_RESIST
+      value: 156
+    - ability: FROST_RESIST
+      value: 156
+    enhanceId: 0
+    movesetId: 0
+  - index: 113
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2600
+    - ability: SLASH_NEGATION
+      value: 2600
+    - ability: THRUST_NEGATION
+      value: 2600
+    - ability: STRIKE_NEGATION
+      value: 2600
+    - ability: MAGIC_NEGATION
+      value: 2600
+    - ability: FIRE_NEGATION
+      value: 2600
+    - ability: WATER_NEGATION
+      value: 2600
+    - ability: LIGHTNING_NEGATION
+      value: 5200
+    - ability: HOLY_NEGATION
+      value: 2600
+    - ability: STAGGER_ENDURANCE
+      value: 19
+    - ability: STUN_RESIST
+      value: 58
+    - ability: WOUND_RESIST
+      value: 58
+    - ability: POISON_RESIST
+      value: 58
+    - ability: FROST_RESIST
+      value: 58
+    enhanceId: 0
+    movesetId: 0
+  - index: 114
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 5200
+    - ability: SLASH_NEGATION
+      value: 5200
+    - ability: THRUST_NEGATION
+      value: 5200
+    - ability: STRIKE_NEGATION
+      value: 5200
+    - ability: MAGIC_NEGATION
+      value: 5200
+    - ability: FIRE_NEGATION
+      value: 5200
+    - ability: WATER_NEGATION
+      value: 5200
+    - ability: LIGHTNING_NEGATION
+      value: 10400
+    - ability: HOLY_NEGATION
+      value: 5200
+    - ability: STAGGER_ENDURANCE
+      value: 39
+    - ability: STUN_RESIST
+      value: 117
+    - ability: WOUND_RESIST
+      value: 117
+    - ability: POISON_RESIST
+      value: 117
+    - ability: FROST_RESIST
+      value: 117
+    enhanceId: 0
+    movesetId: 0
+  - index: 116
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2600
+    - ability: SLASH_NEGATION
+      value: 2600
+    - ability: THRUST_NEGATION
+      value: 2600
+    - ability: STRIKE_NEGATION
+      value: 2600
+    - ability: MAGIC_NEGATION
+      value: 2600
+    - ability: FIRE_NEGATION
+      value: 2600
+    - ability: WATER_NEGATION
+      value: 2600
+    - ability: LIGHTNING_NEGATION
+      value: 2600
+    - ability: HOLY_NEGATION
+      value: 5200
+    - ability: STAGGER_ENDURANCE
+      value: 20
+    - ability: STUN_RESIST
+      value: 58
+    - ability: WOUND_RESIST
+      value: 58
+    - ability: POISON_RESIST
+      value: 58
+    - ability: FROST_RESIST
+      value: 58
+    enhanceId: 0
+    movesetId: 0
+  - index: 117
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 6930
+    - ability: SLASH_NEGATION
+      value: 6930
+    - ability: THRUST_NEGATION
+      value: 6930
+    - ability: STRIKE_NEGATION
+      value: 6930
+    - ability: MAGIC_NEGATION
+      value: 6930
+    - ability: FIRE_NEGATION
+      value: 6930
+    - ability: WATER_NEGATION
+      value: 6930
+    - ability: LIGHTNING_NEGATION
+      value: 6930
+    - ability: HOLY_NEGATION
+      value: 13860
+    - ability: STAGGER_ENDURANCE
+      value: 52
+    - ability: STUN_RESIST
+      value: 156
+    - ability: WOUND_RESIST
+      value: 156
+    - ability: POISON_RESIST
+      value: 156
+    - ability: FROST_RESIST
+      value: 156
+    enhanceId: 0
+    movesetId: 0
+  - index: 118
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 2600
+    - ability: SLASH_NEGATION
+      value: 2600
+    - ability: THRUST_NEGATION
+      value: 2600
+    - ability: STRIKE_NEGATION
+      value: 2600
+    - ability: MAGIC_NEGATION
+      value: 2600
+    - ability: FIRE_NEGATION
+      value: 2600
+    - ability: WATER_NEGATION
+      value: 2600
+    - ability: LIGHTNING_NEGATION
+      value: 2600
+    - ability: HOLY_NEGATION
+      value: 5200
+    - ability: STAGGER_ENDURANCE
+      value: 19
+    - ability: STUN_RESIST
+      value: 58
+    - ability: WOUND_RESIST
+      value: 58
+    - ability: POISON_RESIST
+      value: 58
+    - ability: FROST_RESIST
+      value: 58
+    enhanceId: 0
+    movesetId: 0
+  - index: 119
+    equipmentType: ARMOR
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 5200
+    - ability: SLASH_NEGATION
+      value: 5200
+    - ability: THRUST_NEGATION
+      value: 5200
+    - ability: STRIKE_NEGATION
+      value: 5200
+    - ability: MAGIC_NEGATION
+      value: 5200
+    - ability: FIRE_NEGATION
+      value: 5200
+    - ability: WATER_NEGATION
+      value: 5200
+    - ability: LIGHTNING_NEGATION
+      value: 5200
+    - ability: HOLY_NEGATION
+      value: 10400
+    - ability: STAGGER_ENDURANCE
+      value: 39
+    - ability: STUN_RESIST
+      value: 117
+    - ability: WOUND_RESIST
+      value: 117
+    - ability: POISON_RESIST
+      value: 117
+    - ability: FROST_RESIST
+      value: 117
+    enhanceId: 0
+    movesetId: 0
+  - index: 121
+    equipmentType: WEAPON
+    strScaling: C
+    dexScaling: B
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 52
+    - ability: SLASH_ATTACK
+      value: 65
+    - ability: THRUST_ATTACK
+      value: 52
+    - ability: STRIKE_ATTACK
+      value: 52
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 25
+    - ability: WOUND_BUILDUP
+      value: 46
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 32000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 32000
+    - ability: GUARD_FIRE_NEGATION
+      value: 32000
+    - ability: GUARD_WATER_NEGATION
+      value: 32000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 32000
+    - ability: GUARD_HOLY_NEGATION
+      value: 32000
+    - ability: GUARD_STRENGTH
+      value: 64
+    enhanceId: SWORD_001
+    movesetId: SWORD_001
+  - index: 122
+    equipmentType: WEAPON
+    strScaling: C
+    dexScaling: B
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 26
+    - ability: SLASH_ATTACK
+      value: 32
+    - ability: THRUST_ATTACK
+      value: 26
+    - ability: STRIKE_ATTACK
+      value: 26
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 32
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 25
+    - ability: WOUND_BUILDUP
+      value: 46
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 32000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 32000
+    - ability: GUARD_FIRE_NEGATION
+      value: 32000
+    - ability: GUARD_WATER_NEGATION
+      value: 32000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 32000
+    - ability: GUARD_HOLY_NEGATION
+      value: 32000
+    - ability: GUARD_STRENGTH
+      value: 64
+    enhanceId: SWORD_002
+    movesetId: SWORD_002
+  - index: 123
+    equipmentType: WEAPON
+    strScaling: S
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 126
+    - ability: SLASH_ATTACK
+      value: 126
+    - ability: THRUST_ATTACK
+      value: 126
+    - ability: STRIKE_ATTACK
+      value: 158
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 78
+    - ability: WOUND_BUILDUP
+      value: 0
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 9
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 60000
+    - ability: GUARD_SLASH_NEGATION
+      value: 60000
+    - ability: GUARD_THRUST_NEGATION
+      value: 60000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 60000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 60000
+    - ability: GUARD_FIRE_NEGATION
+      value: 60000
+    - ability: GUARD_WATER_NEGATION
+      value: 60000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 60000
+    - ability: GUARD_HOLY_NEGATION
+      value: 60000
+    - ability: GUARD_STRENGTH
+      value: 120
+    enhanceId: HAMMER_001
+    movesetId: HAMMER_001
+  - index: 124
+    equipmentType: WEAPON
+    strScaling: B
+    dexScaling: S
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 96
+    - ability: SLASH_ATTACK
+      value: 96
+    - ability: THRUST_ATTACK
+      value: 120
+    - ability: STRIKE_ATTACK
+      value: 96
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 41
+    - ability: WOUND_BUILDUP
+      value: 133
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 40000
+    - ability: GUARD_SLASH_NEGATION
+      value: 40000
+    - ability: GUARD_THRUST_NEGATION
+      value: 40000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 40000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 40000
+    - ability: GUARD_FIRE_NEGATION
+      value: 40000
+    - ability: GUARD_WATER_NEGATION
+      value: 40000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 40000
+    - ability: GUARD_HOLY_NEGATION
+      value: 40000
+    - ability: GUARD_STRENGTH
+      value: 80
+    enhanceId: SPEAR_001
+    movesetId: SPEAR_001
+  - index: 125
+    equipmentType: WEAPON
+    strScaling: NONE
+    dexScaling: S
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 34
+    - ability: SLASH_ATTACK
+      value: 34
+    - ability: THRUST_ATTACK
+      value: 43
+    - ability: STRIKE_ATTACK
+      value: 34
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 13
+    - ability: WOUND_BUILDUP
+      value: 0
+    - ability: POISON_BUILDUP
+      value: 12
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 20000
+    - ability: GUARD_SLASH_NEGATION
+      value: 20000
+    - ability: GUARD_THRUST_NEGATION
+      value: 20000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 20000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 20000
+    - ability: GUARD_FIRE_NEGATION
+      value: 20000
+    - ability: GUARD_WATER_NEGATION
+      value: 20000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 20000
+    - ability: GUARD_HOLY_NEGATION
+      value: 20000
+    - ability: GUARD_STRENGTH
+      value: 48
+    enhanceId: BOW_001
+    movesetId: BOW_001
+  - index: 126
+    equipmentType: WEAPON
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 0
+    - ability: SLASH_ATTACK
+      value: 0
+    - ability: THRUST_ATTACK
+      value: 0
+    - ability: STRIKE_ATTACK
+      value: 0
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 190
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 190
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 0
+    - ability: STAGGER_BUILDUP
+      value: 56
+    - ability: WOUND_BUILDUP
+      value: 0
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 130
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 20000
+    - ability: GUARD_SLASH_NEGATION
+      value: 20000
+    - ability: GUARD_THRUST_NEGATION
+      value: 20000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 20000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 20000
+    - ability: GUARD_FIRE_NEGATION
+      value: 20000
+    - ability: GUARD_WATER_NEGATION
+      value: 20000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 20000
+    - ability: GUARD_HOLY_NEGATION
+      value: 20000
+    - ability: GUARD_STRENGTH
+      value: 48
+    enhanceId: STAFF_001
+    movesetId: STAFF_001
+  - index: 127
+    equipmentType: WEAPON
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 0
+    - ability: SLASH_ATTACK
+      value: 0
+    - ability: THRUST_ATTACK
+      value: 0
+    - ability: STRIKE_ATTACK
+      value: 0
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 130
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 130
+    - ability: CRITICAL_ATTACK
+      value: 0
+    - ability: STAGGER_BUILDUP
+      value: 38
+    - ability: WOUND_BUILDUP
+      value: 0
+    - ability: POISON_BUILDUP
+      value: 51
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 20000
+    - ability: GUARD_SLASH_NEGATION
+      value: 20000
+    - ability: GUARD_THRUST_NEGATION
+      value: 20000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 20000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 20000
+    - ability: GUARD_FIRE_NEGATION
+      value: 20000
+    - ability: GUARD_WATER_NEGATION
+      value: 20000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 20000
+    - ability: GUARD_HOLY_NEGATION
+      value: 20000
+    - ability: GUARD_STRENGTH
+      value: 24
+    enhanceId: TALISMAN_001
+    movesetId: TALISMAN_001
+  - index: 128
+    equipmentType: WEAPON
+    strScaling: C
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 59
+    - ability: SLASH_ATTACK
+      value: 59
+    - ability: THRUST_ATTACK
+      value: 59
+    - ability: STRIKE_ATTACK
+      value: 74
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 0
+    - ability: STAGGER_BUILDUP
+      value: 30
+    - ability: WOUND_BUILDUP
+      value: 0
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 100000
+    - ability: GUARD_SLASH_NEGATION
+      value: 100000
+    - ability: GUARD_THRUST_NEGATION
+      value: 100000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 100000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 100000
+    - ability: GUARD_FIRE_NEGATION
+      value: 100000
+    - ability: GUARD_WATER_NEGATION
+      value: 100000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 100000
+    - ability: GUARD_HOLY_NEGATION
+      value: 100000
+    - ability: GUARD_STRENGTH
+      value: 100
+    enhanceId: SHIELD_001
+    movesetId: SHIELD_001
+  - index: 129
+    equipmentType: WEAPON
+    strScaling: C
+    dexScaling: B
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 26
+    - ability: SLASH_ATTACK
+      value: 32
+    - ability: THRUST_ATTACK
+      value: 26
+    - ability: STRIKE_ATTACK
+      value: 26
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 32
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 25
+    - ability: WOUND_BUILDUP
+      value: 46
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 32000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 32000
+    - ability: GUARD_FIRE_NEGATION
+      value: 32000
+    - ability: GUARD_WATER_NEGATION
+      value: 32000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 32000
+    - ability: GUARD_HOLY_NEGATION
+      value: 32000
+    - ability: GUARD_STRENGTH
+      value: 64
+    enhanceId: SWORD_003
+    movesetId: SWORD_001
+  - index: 130
+    equipmentType: WEAPON
+    strScaling: C
+    dexScaling: B
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 26
+    - ability: SLASH_ATTACK
+      value: 32
+    - ability: THRUST_ATTACK
+      value: 26
+    - ability: STRIKE_ATTACK
+      value: 26
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 32
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 25
+    - ability: WOUND_BUILDUP
+      value: 46
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 32000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 32000
+    - ability: GUARD_FIRE_NEGATION
+      value: 32000
+    - ability: GUARD_WATER_NEGATION
+      value: 32000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 32000
+    - ability: GUARD_HOLY_NEGATION
+      value: 32000
+    - ability: GUARD_STRENGTH
+      value: 64
+    enhanceId: SWORD_004
+    movesetId: SWORD_001
+  - index: 131
+    equipmentType: WEAPON
+    strScaling: C
+    dexScaling: B
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 26
+    - ability: SLASH_ATTACK
+      value: 32
+    - ability: THRUST_ATTACK
+      value: 26
+    - ability: STRIKE_ATTACK
+      value: 26
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 32
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 25
+    - ability: WOUND_BUILDUP
+      value: 46
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 32000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 32000
+    - ability: GUARD_FIRE_NEGATION
+      value: 32000
+    - ability: GUARD_WATER_NEGATION
+      value: 32000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 32000
+    - ability: GUARD_HOLY_NEGATION
+      value: 32000
+    - ability: GUARD_STRENGTH
+      value: 64
+    enhanceId: SWORD_005
+    movesetId: SWORD_001
+  - index: 132
+    equipmentType: WEAPON
+    strScaling: C
+    dexScaling: B
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 26
+    - ability: SLASH_ATTACK
+      value: 32
+    - ability: THRUST_ATTACK
+      value: 26
+    - ability: STRIKE_ATTACK
+      value: 26
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 25
+    - ability: WOUND_BUILDUP
+      value: 46
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 32000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 32000
+    - ability: GUARD_FIRE_NEGATION
+      value: 32000
+    - ability: GUARD_WATER_NEGATION
+      value: 32000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 32000
+    - ability: GUARD_HOLY_NEGATION
+      value: 32000
+    - ability: GUARD_STRENGTH
+      value: 64
+    enhanceId: SWORD_006
+    movesetId: SWORD_001
+  - index: 133
+    equipmentType: WEAPON
+    strScaling: S
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 63
+    - ability: SLASH_ATTACK
+      value: 63
+    - ability: THRUST_ATTACK
+      value: 63
+    - ability: STRIKE_ATTACK
+      value: 79
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 79
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 78
+    - ability: WOUND_BUILDUP
+      value: 0
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 9
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 60000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 60000
+    - ability: GUARD_FIRE_NEGATION
+      value: 60000
+    - ability: GUARD_WATER_NEGATION
+      value: 60000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 60000
+    - ability: GUARD_HOLY_NEGATION
+      value: 60000
+    - ability: GUARD_STRENGTH
+      value: 120
+    enhanceId: HAMMER_002
+    movesetId: HAMMER_001
+  - index: 134
+    equipmentType: WEAPON
+    strScaling: S
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 63
+    - ability: SLASH_ATTACK
+      value: 63
+    - ability: THRUST_ATTACK
+      value: 63
+    - ability: STRIKE_ATTACK
+      value: 79
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 79
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 78
+    - ability: WOUND_BUILDUP
+      value: 0
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 9
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 60000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 60000
+    - ability: GUARD_FIRE_NEGATION
+      value: 60000
+    - ability: GUARD_WATER_NEGATION
+      value: 60000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 60000
+    - ability: GUARD_HOLY_NEGATION
+      value: 60000
+    - ability: GUARD_STRENGTH
+      value: 120
+    enhanceId: HAMMER_003
+    movesetId: HAMMER_001
+  - index: 135
+    equipmentType: WEAPON
+    strScaling: S
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 63
+    - ability: SLASH_ATTACK
+      value: 63
+    - ability: THRUST_ATTACK
+      value: 63
+    - ability: STRIKE_ATTACK
+      value: 79
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 79
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 78
+    - ability: WOUND_BUILDUP
+      value: 0
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 9
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 60000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 60000
+    - ability: GUARD_FIRE_NEGATION
+      value: 60000
+    - ability: GUARD_WATER_NEGATION
+      value: 60000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 60000
+    - ability: GUARD_HOLY_NEGATION
+      value: 60000
+    - ability: GUARD_STRENGTH
+      value: 120
+    enhanceId: HAMMER_004
+    movesetId: HAMMER_001
+  - index: 136
+    equipmentType: WEAPON
+    strScaling: S
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 63
+    - ability: SLASH_ATTACK
+      value: 63
+    - ability: THRUST_ATTACK
+      value: 63
+    - ability: STRIKE_ATTACK
+      value: 79
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 78
+    - ability: WOUND_BUILDUP
+      value: 0
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 9
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 60000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 60000
+    - ability: GUARD_FIRE_NEGATION
+      value: 60000
+    - ability: GUARD_WATER_NEGATION
+      value: 60000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 60000
+    - ability: GUARD_HOLY_NEGATION
+      value: 60000
+    - ability: GUARD_STRENGTH
+      value: 120
+    enhanceId: HAMMER_005
+    movesetId: HAMMER_001
+  - index: 137
+    equipmentType: WEAPON
+    strScaling: B
+    dexScaling: S
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 48
+    - ability: SLASH_ATTACK
+      value: 48
+    - ability: THRUST_ATTACK
+      value: 60
+    - ability: STRIKE_ATTACK
+      value: 48
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 60
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 41
+    - ability: WOUND_BUILDUP
+      value: 133
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 40000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 40000
+    - ability: GUARD_FIRE_NEGATION
+      value: 40000
+    - ability: GUARD_WATER_NEGATION
+      value: 40000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 40000
+    - ability: GUARD_HOLY_NEGATION
+      value: 40000
+    - ability: GUARD_STRENGTH
+      value: 80
+    enhanceId: SPEAR_002
+    movesetId: SPEAR_001
+  - index: 138
+    equipmentType: WEAPON
+    strScaling: B
+    dexScaling: S
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 48
+    - ability: SLASH_ATTACK
+      value: 48
+    - ability: THRUST_ATTACK
+      value: 60
+    - ability: STRIKE_ATTACK
+      value: 48
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 60
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 41
+    - ability: WOUND_BUILDUP
+      value: 133
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 40000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 40000
+    - ability: GUARD_FIRE_NEGATION
+      value: 40000
+    - ability: GUARD_WATER_NEGATION
+      value: 40000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 40000
+    - ability: GUARD_HOLY_NEGATION
+      value: 40000
+    - ability: GUARD_STRENGTH
+      value: 80
+    enhanceId: SPEAR_003
+    movesetId: SPEAR_001
+  - index: 139
+    equipmentType: WEAPON
+    strScaling: B
+    dexScaling: S
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 48
+    - ability: SLASH_ATTACK
+      value: 48
+    - ability: THRUST_ATTACK
+      value: 60
+    - ability: STRIKE_ATTACK
+      value: 48
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 60
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 41
+    - ability: WOUND_BUILDUP
+      value: 133
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 40000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 40000
+    - ability: GUARD_FIRE_NEGATION
+      value: 40000
+    - ability: GUARD_WATER_NEGATION
+      value: 40000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 40000
+    - ability: GUARD_HOLY_NEGATION
+      value: 40000
+    - ability: GUARD_STRENGTH
+      value: 80
+    enhanceId: SPEAR_004
+    movesetId: SPEAR_001
+  - index: 140
+    equipmentType: WEAPON
+    strScaling: B
+    dexScaling: S
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 48
+    - ability: SLASH_ATTACK
+      value: 48
+    - ability: THRUST_ATTACK
+      value: 60
+    - ability: STRIKE_ATTACK
+      value: 48
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 41
+    - ability: WOUND_BUILDUP
+      value: 133
+    - ability: POISON_BUILDUP
+      value: 0
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 40000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 40000
+    - ability: GUARD_FIRE_NEGATION
+      value: 40000
+    - ability: GUARD_WATER_NEGATION
+      value: 40000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 40000
+    - ability: GUARD_HOLY_NEGATION
+      value: 40000
+    - ability: GUARD_STRENGTH
+      value: 80
+    enhanceId: SPEAR_005
+    movesetId: SPEAR_001
+  - index: 141
+    equipmentType: WEAPON
+    strScaling: NONE
+    dexScaling: S
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 17
+    - ability: SLASH_ATTACK
+      value: 17
+    - ability: THRUST_ATTACK
+      value: 21
+    - ability: STRIKE_ATTACK
+      value: 17
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 21
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 13
+    - ability: WOUND_BUILDUP
+      value: 0
+    - ability: POISON_BUILDUP
+      value: 12
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 20000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 20000
+    - ability: GUARD_FIRE_NEGATION
+      value: 20000
+    - ability: GUARD_WATER_NEGATION
+      value: 20000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 20000
+    - ability: GUARD_HOLY_NEGATION
+      value: 20000
+    - ability: GUARD_STRENGTH
+      value: 48
+    enhanceId: BOW_002
+    movesetId: BOW_001
+  - index: 142
+    equipmentType: WEAPON
+    strScaling: NONE
+    dexScaling: S
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 17
+    - ability: SLASH_ATTACK
+      value: 17
+    - ability: THRUST_ATTACK
+      value: 21
+    - ability: STRIKE_ATTACK
+      value: 17
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 21
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 13
+    - ability: WOUND_BUILDUP
+      value: 0
+    - ability: POISON_BUILDUP
+      value: 12
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 20000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 20000
+    - ability: GUARD_FIRE_NEGATION
+      value: 20000
+    - ability: GUARD_WATER_NEGATION
+      value: 20000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 20000
+    - ability: GUARD_HOLY_NEGATION
+      value: 20000
+    - ability: GUARD_STRENGTH
+      value: 48
+    enhanceId: BOW_003
+    movesetId: BOW_001
+  - index: 143
+    equipmentType: WEAPON
+    strScaling: NONE
+    dexScaling: S
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 17
+    - ability: SLASH_ATTACK
+      value: 17
+    - ability: THRUST_ATTACK
+      value: 21
+    - ability: STRIKE_ATTACK
+      value: 17
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 21
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 13
+    - ability: WOUND_BUILDUP
+      value: 0
+    - ability: POISON_BUILDUP
+      value: 12
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 20000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 20000
+    - ability: GUARD_FIRE_NEGATION
+      value: 20000
+    - ability: GUARD_WATER_NEGATION
+      value: 20000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 20000
+    - ability: GUARD_HOLY_NEGATION
+      value: 20000
+    - ability: GUARD_STRENGTH
+      value: 48
+    enhanceId: BOW_004
+    movesetId: BOW_001
+  - index: 144
+    equipmentType: WEAPON
+    strScaling: NONE
+    dexScaling: S
+    abilities:
+    - ability: PHYSICAL_ATTACK
+      value: 17
+    - ability: SLASH_ATTACK
+      value: 17
+    - ability: THRUST_ATTACK
+      value: 21
+    - ability: STRIKE_ATTACK
+      value: 17
+    - ability: RANGED_ATTACK
+      value: 0
+    - ability: MAGIC_ATTACK
+      value: 0
+    - ability: FIRE_ATTACK
+      value: 0
+    - ability: WATER_ATTACK
+      value: 0
+    - ability: LIGHTNING_ATTACK
+      value: 0
+    - ability: HOLY_ATTACK
+      value: 0
+    - ability: SORCERY_SCALING
+      value: 0
+    - ability: MIRACLE_SCALING
+      value: 0
+    - ability: CRITICAL_ATTACK
+      value: 100
+    - ability: STAGGER_BUILDUP
+      value: 13
+    - ability: WOUND_BUILDUP
+      value: 0
+    - ability: POISON_BUILDUP
+      value: 12
+    - ability: FROST_BUILDUP
+      value: 0
+    - ability: GUARD_PHYSICAL_NEGATION
+      value: 32000
+    - ability: GUARD_SLASH_NEGATION
+      value: 32000
+    - ability: GUARD_THRUST_NEGATION
+      value: 32000
+    - ability: GUARD_STRIKE_NEGATION
+      value: 20000
+    - ability: GUARD_MAGIC_NEGATION
+      value: 20000
+    - ability: GUARD_FIRE_NEGATION
+      value: 20000
+    - ability: GUARD_WATER_NEGATION
+      value: 20000
+    - ability: GUARD_LIGHTNING_NEGATION
+      value: 20000
+    - ability: GUARD_HOLY_NEGATION
+      value: 20000
+    - ability: GUARD_STRENGTH
+      value: 48
+    enhanceId: BOW_005
+    movesetId: BOW_001
+  - index: 145
+    equipmentType: ACCESSORY
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: EQUIP_LOAD_PCT
+      value: 10000
+    enhanceId: 0
+    movesetId: 0
+  - index: 146
+    equipmentType: ACCESSORY
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: HP_PCT
+      value: 10000
+    - ability: FP_PCT
+      value: 10000
+    - ability: STAMINA_PCT
+      value: 10000
+    enhanceId: 0
+    movesetId: 0
+  - index: 147
+    equipmentType: ACCESSORY
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_NEGATION
+      value: 10000
+    - ability: SLASH_NEGATION
+      value: 10000
+    - ability: THRUST_NEGATION
+      value: 10000
+    - ability: STRIKE_NEGATION
+      value: 10000
+    enhanceId: 0
+    movesetId: 0
+  - index: 148
+    equipmentType: ACCESSORY
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: MAGIC_NEGATION
+      value: 10000
+    - ability: FIRE_NEGATION
+      value: 10000
+    - ability: WATER_NEGATION
+      value: 10000
+    - ability: LIGHTNING_NEGATION
+      value: 10000
+    - ability: HOLY_NEGATION
+      value: 10000
+    enhanceId: 0
+    movesetId: 0
+  - index: 149
+    equipmentType: ACCESSORY
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: POISON_RESIST
+      value: 160
+    - ability: WOUND_RESIST
+      value: 160
+    - ability: FROST_RESIST
+      value: 160
+    enhanceId: 0
+    movesetId: 0
+  - index: 150
+    equipmentType: ACCESSORY
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: PHYSICAL_ATTACK_PCT
+      value: 10000
+    - ability: SLASH_ATTACK_PCT
+      value: 10000
+    - ability: THRUST_ATTACK_PCT
+      value: 10000
+    - ability: STRIKE_ATTACK_PCT
+      value: 10000
+    enhanceId: 0
+    movesetId: 0
+  - index: 151
+    equipmentType: ACCESSORY
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: MAGIC_ATTACK_PCT
+      value: 10000
+    - ability: SORCERY_SCALING
+      value: 10
+    enhanceId: 0
+    movesetId: 0
+  - index: 152
+    equipmentType: ACCESSORY
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: HOLY_ATTACK_PCT
+      value: 10000
+    - ability: MIRACLE_SCALING
+      value: 10
+    enhanceId: 0
+    movesetId: 0
+  - index: 153
+    equipmentType: ACCESSORY
+    strScaling: NONE
+    dexScaling: NONE
+    abilities:
+    - ability: FIRE_ATTACK_PCT
+      value: 10000
+    - ability: WATER_ATTACK_PCT
+      value: 10000
+    - ability: LIGHTNING_ATTACK_PCT
+      value: 10000
+    enhanceId: 0
+    movesetId: 0

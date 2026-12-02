@@ -128,9 +128,9 @@ namespace Exiled
         void Update()
         {
             if (input == null || stats == null || controller == null) return;
-            if (!input.GameplayEnabled)
+            if (!input.GameplayEnabled || input.WalkOnly)
             {
-                // 환경설정 메뉴가 열리면 차지는 발동 없이 취소
+                // 일시정지 · 키 배치 창이 열리거나 퀵맵을 누르는 동안(걷기만 가능)은 공격 · 스킬 없음, 차지는 발동 없이 취소
                 IsCharging = false;
                 UpdateVisuals();
                 return;

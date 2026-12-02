@@ -1,0 +1,3549 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 221733088577c854fb525ca72c9ac3e3, type: 3}
+  m_Name: LocalizeTable
+  m_EditorClassIdentifier: Assembly-CSharp::Exiled.LocalizeTable
+  rows:
+  - index: 19010011
+    korean: "\uCCB4\uB825 \uD68C\uBCF5\uC57D"
+    english: Health Potion
+    japanese: "\u4F53\u529B\u56DE\u5FA9\u85AC"
+    chineseT: "\u9AD4\u529B\u56DE\u5FA9\u85E5"
+    chineseS: "\u4F53\u529B\u56DE\u590D\u836F"
+  - index: 19010021
+    korean: "\uC9D1\uC911\uB825 \uD68C\uBCF5\uC57D"
+    english: Focus Potion
+    japanese: "\u96C6\u4E2D\u529B\u56DE\u5FA9\u85AC"
+    chineseT: "\u96C6\u4E2D\u529B\u56DE\u5FA9\u85E5"
+    chineseS: "\u96C6\u4E2D\u529B\u56DE\u590D\u836F"
+  - index: 19010031
+    korean: "\uC57D\uBCD1"
+    english: Empty Vial
+    japanese: "\u85AC\u74F6"
+    chineseT: "\u85E5\u74F6"
+    chineseS: "\u836F\u74F6"
+  - index: 19040011
+    korean: "\uC57D \uAC15\uD654\uC81C"
+    english: Potion Enhancer
+    japanese: "\u85AC\u5F37\u5316\u5264"
+    chineseT: "\u85E5\u5F37\u5316\u5291"
+    chineseS: "\u836F\u5F3A\u5316\u5242"
+  - index: 19030011
+    korean: "\uB9C8\uB825 \uAE30\uB984"
+    english: Magic Oil
+    japanese: "\u9B54\u529B\u306E\u6CB9"
+    chineseT: "\u9B54\u529B\u4E4B\u6CB9"
+    chineseS: "\u9B54\u529B\u4E4B\u6CB9"
+  - index: 19030021
+    korean: "\uD654\uC5FC \uAE30\uB984"
+    english: Fire Oil
+    japanese: "\u706B\u708E\u306E\u6CB9"
+    chineseT: "\u706B\u7130\u4E4B\u6CB9"
+    chineseS: "\u706B\u7130\u4E4B\u6CB9"
+  - index: 19030031
+    korean: "\uBB3C \uAE30\uB984"
+    english: Water Oil
+    japanese: "\u6C34\u306E\u6CB9"
+    chineseT: "\u6C34\u4E4B\u6CB9"
+    chineseS: "\u6C34\u4E4B\u6CB9"
+  - index: 19030041
+    korean: "\uBCBC\uB77D \uAE30\uB984"
+    english: Lightning Oil
+    japanese: "\u96F7\u306E\u6CB9"
+    chineseT: "\u96F7\u96FB\u4E4B\u6CB9"
+    chineseS: "\u96F7\u7535\u4E4B\u6CB9"
+  - index: 19030051
+    korean: "\uC2E0\uC131 \uAE30\uB984"
+    english: Holy Oil
+    japanese: "\u795E\u8056\u306E\u6CB9"
+    chineseT: "\u795E\u8056\u4E4B\u6CB9"
+    chineseS: "\u795E\u5723\u4E4B\u6CB9"
+  - index: 12010011
+    korean: "\uACAC\uC2B5 \uB9C8\uC220\uC0AC \uB450\uAC74"
+    english: Apprentice Sorcerer Hood
+    japanese: "\u898B\u7FD2\u3044\u9B54\u8853\u5E2B\u306E\u982D\u5DFE"
+    chineseT: "\u898B\u7FD2\u9B54\u8853\u5E2B\u982D\u5DFE"
+    chineseS: "\u89C1\u4E60\u9B54\u672F\u5E08\u5934\u5DFE"
+  - index: 12020011
+    korean: "\uACAC\uC2B5 \uB9C8\uC220\uC0AC \uB85C\uBE0C"
+    english: Apprentice Sorcerer Robe
+    japanese: "\u898B\u7FD2\u3044\u9B54\u8853\u5E2B\u306E\u30ED\u30FC\u30D6"
+    chineseT: "\u898B\u7FD2\u9B54\u8853\u5E2B\u9577\u888D"
+    chineseS: "\u89C1\u4E60\u9B54\u672F\u5E08\u957F\u888D"
+  - index: 12030011
+    korean: "\uACAC\uC2B5 \uB9C8\uC220\uC0AC \uC7A5\uAC11"
+    english: Apprentice Sorcerer Gloves
+    japanese: "\u898B\u7FD2\u3044\u9B54\u8853\u5E2B\u306E\u624B\u888B"
+    chineseT: "\u898B\u7FD2\u9B54\u8853\u5E2B\u624B\u5957"
+    chineseS: "\u89C1\u4E60\u9B54\u672F\u5E08\u624B\u5957"
+  - index: 12040011
+    korean: "\uACAC\uC2B5 \uB9C8\uC220\uC0AC \uBC14\uC9C0"
+    english: Apprentice Sorcerer Trousers
+    japanese: "\u898B\u7FD2\u3044\u9B54\u8853\u5E2B\u306E\u30BA\u30DC\u30F3"
+    chineseT: "\u898B\u7FD2\u9B54\u8853\u5E2B\u9577\u8932"
+    chineseS: "\u89C1\u4E60\u9B54\u672F\u5E08\u957F\u88E4"
+  - index: 12010021
+    korean: "\uC810\uC131\uC220\uC0AC \uB450\uAC74"
+    english: Astrologer Hood
+    japanese: "\u5360\u661F\u8853\u5E2B\u306E\u982D\u5DFE"
+    chineseT: "\u5360\u661F\u8853\u5E2B\u982D\u5DFE"
+    chineseS: "\u5360\u661F\u672F\u5E08\u5934\u5DFE"
+  - index: 12020021
+    korean: "\uC810\uC131\uC220\uC0AC \uB85C\uBE0C"
+    english: Astrologer Robe
+    japanese: "\u5360\u661F\u8853\u5E2B\u306E\u30ED\u30FC\u30D6"
+    chineseT: "\u5360\u661F\u8853\u5E2B\u9577\u888D"
+    chineseS: "\u5360\u661F\u672F\u5E08\u957F\u888D"
+  - index: 12030021
+    korean: "\uC810\uC131\uC220\uC0AC \uC7A5\uAC11"
+    english: Astrologer Gloves
+    japanese: "\u5360\u661F\u8853\u5E2B\u306E\u624B\u888B"
+    chineseT: "\u5360\u661F\u8853\u5E2B\u624B\u5957"
+    chineseS: "\u5360\u661F\u672F\u5E08\u624B\u5957"
+  - index: 12040021
+    korean: "\uC810\uC131\uC220\uC0AC \uBC14\uC9C0"
+    english: Astrologer Trousers
+    japanese: "\u5360\u661F\u8853\u5E2B\u306E\u30BA\u30DC\u30F3"
+    chineseT: "\u5360\u661F\u8853\u5E2B\u9577\u8932"
+    chineseS: "\u5360\u661F\u672F\u5E08\u957F\u88E4"
+  - index: 12010031
+    korean: "\uBB34\uB140 \uB450\uAC74"
+    english: Shrine Maiden Hood
+    japanese: "\u5DEB\u5973\u306E\u982D\u5DFE"
+    chineseT: "\u5DEB\u5973\u982D\u5DFE"
+    chineseS: "\u5DEB\u5973\u5934\u5DFE"
+  - index: 12020031
+    korean: "\uBB34\uB140 \uB85C\uBE0C"
+    english: Shrine Maiden Robe
+    japanese: "\u5DEB\u5973\u306E\u30ED\u30FC\u30D6"
+    chineseT: "\u5DEB\u5973\u9577\u888D"
+    chineseS: "\u5DEB\u5973\u957F\u888D"
+  - index: 12030031
+    korean: "\uBB34\uB140 \uC7A5\uAC11"
+    english: Shrine Maiden Gloves
+    japanese: "\u5DEB\u5973\u306E\u624B\u888B"
+    chineseT: "\u5DEB\u5973\u624B\u5957"
+    chineseS: "\u5DEB\u5973\u624B\u5957"
+  - index: 12040031
+    korean: "\uBB34\uB140 \uBC14\uC9C0"
+    english: Shrine Maiden Trousers
+    japanese: "\u5DEB\u5973\u306E\u30BA\u30DC\u30F3"
+    chineseT: "\u5DEB\u5973\u9577\u8932"
+    chineseS: "\u5DEB\u5973\u957F\u88E4"
+  - index: 12010041
+    korean: "\uBC29\uB791 \uD604\uC790 \uB450\uAC74"
+    english: Wandering Sage Hood
+    japanese: "\u653E\u6D6A\u8CE2\u8005\u306E\u982D\u5DFE"
+    chineseT: "\u6D41\u6D6A\u8CE2\u8005\u982D\u5DFE"
+    chineseS: "\u6D41\u6D6A\u8D24\u8005\u5934\u5DFE"
+  - index: 12020041
+    korean: "\uBC29\uB791 \uD604\uC790 \uB85C\uBE0C"
+    english: Wandering Sage Robe
+    japanese: "\u653E\u6D6A\u8CE2\u8005\u306E\u30ED\u30FC\u30D6"
+    chineseT: "\u6D41\u6D6A\u8CE2\u8005\u9577\u888D"
+    chineseS: "\u6D41\u6D6A\u8D24\u8005\u957F\u888D"
+  - index: 12030041
+    korean: "\uBC29\uB791 \uD604\uC790 \uC7A5\uAC11"
+    english: Wandering Sage Gloves
+    japanese: "\u653E\u6D6A\u8CE2\u8005\u306E\u624B\u888B"
+    chineseT: "\u6D41\u6D6A\u8CE2\u8005\u624B\u5957"
+    chineseS: "\u6D41\u6D6A\u8D24\u8005\u624B\u5957"
+  - index: 12040041
+    korean: "\uBC29\uB791 \uD604\uC790 \uBC14\uC9C0"
+    english: Wandering Sage Trousers
+    japanese: "\u653E\u6D6A\u8CE2\u8005\u306E\u30BA\u30DC\u30F3"
+    chineseT: "\u6D41\u6D6A\u8CE2\u8005\u9577\u8932"
+    chineseS: "\u6D41\u6D6A\u8D24\u8005\u957F\u88E4"
+  - index: 12010051
+    korean: "\uC740\uB454 \uC218\uB3C4\uC0AC \uB450\uAC74"
+    english: Hermit Monk Hood
+    japanese: "\u96A0\u9041\u4FEE\u9053\u58EB\u306E\u982D\u5DFE"
+    chineseT: "\u96B1\u9041\u4FEE\u9053\u58EB\u982D\u5DFE"
+    chineseS: "\u9690\u9041\u4FEE\u9053\u58EB\u5934\u5DFE"
+  - index: 12020051
+    korean: "\uC740\uB454 \uC218\uB3C4\uC0AC \uB85C\uBE0C"
+    english: Hermit Monk Robe
+    japanese: "\u96A0\u9041\u4FEE\u9053\u58EB\u306E\u30ED\u30FC\u30D6"
+    chineseT: "\u96B1\u9041\u4FEE\u9053\u58EB\u9577\u888D"
+    chineseS: "\u9690\u9041\u4FEE\u9053\u58EB\u957F\u888D"
+  - index: 12030051
+    korean: "\uC740\uB454 \uC218\uB3C4\uC0AC \uC7A5\uAC11"
+    english: Hermit Monk Gloves
+    japanese: "\u96A0\u9041\u4FEE\u9053\u58EB\u306E\u624B\u888B"
+    chineseT: "\u96B1\u9041\u4FEE\u9053\u58EB\u624B\u5957"
+    chineseS: "\u9690\u9041\u4FEE\u9053\u58EB\u624B\u5957"
+  - index: 12040051
+    korean: "\uC740\uB454 \uC218\uB3C4\uC0AC \uBC14\uC9C0"
+    english: Hermit Monk Trousers
+    japanese: "\u96A0\u9041\u4FEE\u9053\u58EB\u306E\u30BA\u30DC\u30F3"
+    chineseT: "\u96B1\u9041\u4FEE\u9053\u58EB\u9577\u8932"
+    chineseS: "\u9690\u9041\u4FEE\u9053\u58EB\u957F\u88E4"
+  - index: 12010061
+    korean: "\uB9DD\uB839 \uB450\uAC74"
+    english: Wraith Hood
+    japanese: "\u4EA1\u970A\u306E\u982D\u5DFE"
+    chineseT: "\u4EA1\u9748\u982D\u5DFE"
+    chineseS: "\u4EA1\u7075\u5934\u5DFE"
+  - index: 12020061
+    korean: "\uB9DD\uB839 \uB85C\uBE0C"
+    english: Wraith Robe
+    japanese: "\u4EA1\u970A\u306E\u30ED\u30FC\u30D6"
+    chineseT: "\u4EA1\u9748\u9577\u888D"
+    chineseS: "\u4EA1\u7075\u957F\u888D"
+  - index: 12030061
+    korean: "\uB9DD\uB839 \uC7A5\uAC11"
+    english: Wraith Gloves
+    japanese: "\u4EA1\u970A\u306E\u624B\u888B"
+    chineseT: "\u4EA1\u9748\u624B\u5957"
+    chineseS: "\u4EA1\u7075\u624B\u5957"
+  - index: 12040061
+    korean: "\uB9DD\uB839 \uBC14\uC9C0"
+    english: Wraith Trousers
+    japanese: "\u4EA1\u970A\u306E\u30BA\u30DC\u30F3"
+    chineseT: "\u4EA1\u9748\u9577\u8932"
+    chineseS: "\u4EA1\u7075\u957F\u88E4"
+  - index: 12010071
+    korean: "\uBC29\uB791\uC790 \uAC00\uC8FD \uD22C\uAD6C"
+    english: Wanderer Leather Helm
+    japanese: "\u653E\u6D6A\u8005\u306E\u9769\u515C"
+    chineseT: "\u6D41\u6D6A\u8005\u76AE\u9769\u982D\u76D4"
+    chineseS: "\u6D41\u6D6A\u8005\u76AE\u9769\u5934\u76D4"
+  - index: 12020071
+    korean: "\uBC29\uB791\uC790 \uAC00\uC8FD \uAC11\uC637"
+    english: Wanderer Leather Armor
+    japanese: "\u653E\u6D6A\u8005\u306E\u9769\u93A7"
+    chineseT: "\u6D41\u6D6A\u8005\u76AE\u9769\u93A7\u7532"
+    chineseS: "\u6D41\u6D6A\u8005\u76AE\u9769\u94E0\u7532"
+  - index: 12030071
+    korean: "\uBC29\uB791\uC790 \uAC00\uC8FD \uC7A5\uAC11"
+    english: Wanderer Leather Gloves
+    japanese: "\u653E\u6D6A\u8005\u306E\u9769\u624B\u888B"
+    chineseT: "\u6D41\u6D6A\u8005\u76AE\u9769\u624B\u5957"
+    chineseS: "\u6D41\u6D6A\u8005\u76AE\u9769\u624B\u5957"
+  - index: 12040071
+    korean: "\uBC29\uB791\uC790 \uAC00\uC8FD \uAC01\uBC18"
+    english: Wanderer Leather Greaves
+    japanese: "\u653E\u6D6A\u8005\u306E\u9769\u811B\u5F53\u3066"
+    chineseT: "\u6D41\u6D6A\u8005\u76AE\u9769\u8B77\u811B"
+    chineseS: "\u6D41\u6D6A\u8005\u76AE\u9769\u62A4\u80EB"
+  - index: 12010081
+    korean: "\uB3C4\uC801 \uAC00\uC8FD \uD22C\uAD6C"
+    english: Bandit Leather Helm
+    japanese: "\u76D7\u8CCA\u306E\u9769\u515C"
+    chineseT: "\u76DC\u8CCA\u76AE\u9769\u982D\u76D4"
+    chineseS: "\u76D7\u8D3C\u76AE\u9769\u5934\u76D4"
+  - index: 12020081
+    korean: "\uB3C4\uC801 \uAC00\uC8FD \uAC11\uC637"
+    english: Bandit Leather Armor
+    japanese: "\u76D7\u8CCA\u306E\u9769\u93A7"
+    chineseT: "\u76DC\u8CCA\u76AE\u9769\u93A7\u7532"
+    chineseS: "\u76D7\u8D3C\u76AE\u9769\u94E0\u7532"
+  - index: 12030081
+    korean: "\uB3C4\uC801 \uAC00\uC8FD \uC7A5\uAC11"
+    english: Bandit Leather Gloves
+    japanese: "\u76D7\u8CCA\u306E\u9769\u624B\u888B"
+    chineseT: "\u76DC\u8CCA\u76AE\u9769\u624B\u5957"
+    chineseS: "\u76D7\u8D3C\u76AE\u9769\u624B\u5957"
+  - index: 12040081
+    korean: "\uB3C4\uC801 \uAC00\uC8FD \uAC01\uBC18"
+    english: Bandit Leather Greaves
+    japanese: "\u76D7\u8CCA\u306E\u9769\u811B\u5F53\u3066"
+    chineseT: "\u76DC\u8CCA\u76AE\u9769\u8B77\u811B"
+    chineseS: "\u76D7\u8D3C\u76AE\u9769\u62A4\u80EB"
+  - index: 12010091
+    korean: "\uC0AC\uB0E5\uAFBC \uAC00\uC8FD \uD22C\uAD6C"
+    english: Hunter Leather Helm
+    japanese: "\u72E9\u4EBA\u306E\u9769\u515C"
+    chineseT: "\u7375\u4EBA\u76AE\u9769\u982D\u76D4"
+    chineseS: "\u730E\u4EBA\u76AE\u9769\u5934\u76D4"
+  - index: 12020091
+    korean: "\uC0AC\uB0E5\uAFBC \uAC00\uC8FD \uAC11\uC637"
+    english: Hunter Leather Armor
+    japanese: "\u72E9\u4EBA\u306E\u9769\u93A7"
+    chineseT: "\u7375\u4EBA\u76AE\u9769\u93A7\u7532"
+    chineseS: "\u730E\u4EBA\u76AE\u9769\u94E0\u7532"
+  - index: 12030091
+    korean: "\uC0AC\uB0E5\uAFBC \uAC00\uC8FD \uC7A5\uAC11"
+    english: Hunter Leather Gloves
+    japanese: "\u72E9\u4EBA\u306E\u9769\u624B\u888B"
+    chineseT: "\u7375\u4EBA\u76AE\u9769\u624B\u5957"
+    chineseS: "\u730E\u4EBA\u76AE\u9769\u624B\u5957"
+  - index: 12040091
+    korean: "\uC0AC\uB0E5\uAFBC \uAC00\uC8FD \uAC01\uBC18"
+    english: Hunter Leather Greaves
+    japanese: "\u72E9\u4EBA\u306E\u9769\u811B\u5F53\u3066"
+    chineseT: "\u7375\u4EBA\u76AE\u9769\u8B77\u811B"
+    chineseS: "\u730E\u4EBA\u76AE\u9769\u62A4\u80EB"
+  - index: 12010101
+    korean: "\uB9DD\uBA85 \uAE30\uC0AC \uAC00\uC8FD \uD22C\uAD6C"
+    english: Exile Knight Leather Helm
+    japanese: "\u4EA1\u547D\u9A0E\u58EB\u306E\u9769\u515C"
+    chineseT: "\u6D41\u4EA1\u9A0E\u58EB\u76AE\u9769\u982D\u76D4"
+    chineseS: "\u6D41\u4EA1\u9A91\u58EB\u76AE\u9769\u5934\u76D4"
+  - index: 12020101
+    korean: "\uB9DD\uBA85 \uAE30\uC0AC \uAC00\uC8FD \uAC11\uC637"
+    english: Exile Knight Leather Armor
+    japanese: "\u4EA1\u547D\u9A0E\u58EB\u306E\u9769\u93A7"
+    chineseT: "\u6D41\u4EA1\u9A0E\u58EB\u76AE\u9769\u93A7\u7532"
+    chineseS: "\u6D41\u4EA1\u9A91\u58EB\u76AE\u9769\u94E0\u7532"
+  - index: 12030101
+    korean: "\uB9DD\uBA85 \uAE30\uC0AC \uAC00\uC8FD \uC7A5\uAC11"
+    english: Exile Knight Leather Gloves
+    japanese: "\u4EA1\u547D\u9A0E\u58EB\u306E\u9769\u624B\u888B"
+    chineseT: "\u6D41\u4EA1\u9A0E\u58EB\u76AE\u9769\u624B\u5957"
+    chineseS: "\u6D41\u4EA1\u9A91\u58EB\u76AE\u9769\u624B\u5957"
+  - index: 12040101
+    korean: "\uB9DD\uBA85 \uAE30\uC0AC \uAC00\uC8FD \uAC01\uBC18"
+    english: Exile Knight Leather Greaves
+    japanese: "\u4EA1\u547D\u9A0E\u58EB\u306E\u9769\u811B\u5F53\u3066"
+    chineseT: "\u6D41\u4EA1\u9A0E\u58EB\u76AE\u9769\u8B77\u811B"
+    chineseS: "\u6D41\u4EA1\u9A91\u58EB\u76AE\u9769\u62A4\u80EB"
+  - index: 12010111
+    korean: "\uBB34\uB8B0\uD55C \uAC00\uC8FD \uD22C\uAD6C"
+    english: Ruffian Leather Helm
+    japanese: "\u7121\u983C\u6F22\u306E\u9769\u515C"
+    chineseT: "\u7121\u8CF4\u6F22\u76AE\u9769\u982D\u76D4"
+    chineseS: "\u65E0\u8D56\u6C49\u76AE\u9769\u5934\u76D4"
+  - index: 12020111
+    korean: "\uBB34\uB8B0\uD55C \uAC00\uC8FD \uAC11\uC637"
+    english: Ruffian Leather Armor
+    japanese: "\u7121\u983C\u6F22\u306E\u9769\u93A7"
+    chineseT: "\u7121\u8CF4\u6F22\u76AE\u9769\u93A7\u7532"
+    chineseS: "\u65E0\u8D56\u6C49\u76AE\u9769\u94E0\u7532"
+  - index: 12030111
+    korean: "\uBB34\uB8B0\uD55C \uAC00\uC8FD \uC7A5\uAC11"
+    english: Ruffian Leather Gloves
+    japanese: "\u7121\u983C\u6F22\u306E\u9769\u624B\u888B"
+    chineseT: "\u7121\u8CF4\u6F22\u76AE\u9769\u624B\u5957"
+    chineseS: "\u65E0\u8D56\u6C49\u76AE\u9769\u624B\u5957"
+  - index: 12040111
+    korean: "\uBB34\uB8B0\uD55C \uAC00\uC8FD \uAC01\uBC18"
+    english: Ruffian Leather Greaves
+    japanese: "\u7121\u983C\u6F22\u306E\u9769\u811B\u5F53\u3066"
+    chineseT: "\u7121\u8CF4\u6F22\u76AE\u9769\u8B77\u811B"
+    chineseS: "\u65E0\u8D56\u6C49\u76AE\u9769\u62A4\u80EB"
+  - index: 12010121
+    korean: "\uC21C\uB840\uC790 \uAC00\uC8FD \uD22C\uAD6C"
+    english: Pilgrim Leather Helm
+    japanese: "\u5DE1\u793C\u8005\u306E\u9769\u515C"
+    chineseT: "\u671D\u8056\u8005\u76AE\u9769\u982D\u76D4"
+    chineseS: "\u671D\u5723\u8005\u76AE\u9769\u5934\u76D4"
+  - index: 12020121
+    korean: "\uC21C\uB840\uC790 \uAC00\uC8FD \uAC11\uC637"
+    english: Pilgrim Leather Armor
+    japanese: "\u5DE1\u793C\u8005\u306E\u9769\u93A7"
+    chineseT: "\u671D\u8056\u8005\u76AE\u9769\u93A7\u7532"
+    chineseS: "\u671D\u5723\u8005\u76AE\u9769\u94E0\u7532"
+  - index: 12030121
+    korean: "\uC21C\uB840\uC790 \uAC00\uC8FD \uC7A5\uAC11"
+    english: Pilgrim Leather Gloves
+    japanese: "\u5DE1\u793C\u8005\u306E\u9769\u624B\u888B"
+    chineseT: "\u671D\u8056\u8005\u76AE\u9769\u624B\u5957"
+    chineseS: "\u671D\u5723\u8005\u76AE\u9769\u624B\u5957"
+  - index: 12040121
+    korean: "\uC21C\uB840\uC790 \uAC00\uC8FD \uAC01\uBC18"
+    english: Pilgrim Leather Greaves
+    japanese: "\u5DE1\u793C\u8005\u306E\u9769\u811B\u5F53\u3066"
+    chineseT: "\u671D\u8056\u8005\u76AE\u9769\u8B77\u811B"
+    chineseS: "\u671D\u5723\u8005\u76AE\u9769\u62A4\u80EB"
+  - index: 12010131
+    korean: "\uBCD1\uC0AC \uD22C\uAD6C"
+    english: Soldier Helm
+    japanese: "\u5175\u58EB\u306E\u515C"
+    chineseT: "\u58EB\u5175\u982D\u76D4"
+    chineseS: "\u58EB\u5175\u5934\u76D4"
+  - index: 12020131
+    korean: "\uBCD1\uC0AC \uAC11\uC637"
+    english: Soldier Armor
+    japanese: "\u5175\u58EB\u306E\u93A7"
+    chineseT: "\u58EB\u5175\u93A7\u7532"
+    chineseS: "\u58EB\u5175\u94E0\u7532"
+  - index: 12030131
+    korean: "\uBCD1\uC0AC \uAC74\uD2C0\uB9BF"
+    english: Soldier Gauntlets
+    japanese: "\u5175\u58EB\u306E\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8"
+    chineseT: "\u58EB\u5175\u8B77\u624B"
+    chineseS: "\u58EB\u5175\u62A4\u624B"
+  - index: 12040131
+    korean: "\uBCD1\uC0AC \uADF8\uB9AC\uBE0C"
+    english: Soldier Greaves
+    japanese: "\u5175\u58EB\u306E\u30B0\u30EA\u30FC\u30D6"
+    chineseT: "\u58EB\u5175\u8B77\u811B"
+    chineseS: "\u58EB\u5175\u62A4\u80EB"
+  - index: 12010141
+    korean: "\uC6A9\uBCD1 \uD22C\uAD6C"
+    english: Mercenary Helm
+    japanese: "\u50AD\u5175\u306E\u515C"
+    chineseT: "\u50AD\u5175\u982D\u76D4"
+    chineseS: "\u4F63\u5175\u5934\u76D4"
+  - index: 12020141
+    korean: "\uC6A9\uBCD1 \uAC11\uC637"
+    english: Mercenary Armor
+    japanese: "\u50AD\u5175\u306E\u93A7"
+    chineseT: "\u50AD\u5175\u93A7\u7532"
+    chineseS: "\u4F63\u5175\u94E0\u7532"
+  - index: 12030141
+    korean: "\uC6A9\uBCD1 \uAC74\uD2C0\uB9BF"
+    english: Mercenary Gauntlets
+    japanese: "\u50AD\u5175\u306E\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8"
+    chineseT: "\u50AD\u5175\u8B77\u624B"
+    chineseS: "\u4F63\u5175\u62A4\u624B"
+  - index: 12040141
+    korean: "\uC6A9\uBCD1 \uADF8\uB9AC\uBE0C"
+    english: Mercenary Greaves
+    japanese: "\u50AD\u5175\u306E\u30B0\u30EA\u30FC\u30D6"
+    chineseT: "\u50AD\u5175\u8B77\u811B"
+    chineseS: "\u4F63\u5175\u62A4\u80EB"
+  - index: 12010151
+    korean: "\uACB0\uD22C\uC790 \uD22C\uAD6C"
+    english: Duelist Helm
+    japanese: "\u6C7A\u95D8\u8005\u306E\u515C"
+    chineseT: "\u6C7A\u9B25\u8005\u982D\u76D4"
+    chineseS: "\u51B3\u6597\u8005\u5934\u76D4"
+  - index: 12020151
+    korean: "\uACB0\uD22C\uC790 \uAC11\uC637"
+    english: Duelist Armor
+    japanese: "\u6C7A\u95D8\u8005\u306E\u93A7"
+    chineseT: "\u6C7A\u9B25\u8005\u93A7\u7532"
+    chineseS: "\u51B3\u6597\u8005\u94E0\u7532"
+  - index: 12030151
+    korean: "\uACB0\uD22C\uC790 \uAC74\uD2C0\uB9BF"
+    english: Duelist Gauntlets
+    japanese: "\u6C7A\u95D8\u8005\u306E\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8"
+    chineseT: "\u6C7A\u9B25\u8005\u8B77\u624B"
+    chineseS: "\u51B3\u6597\u8005\u62A4\u624B"
+  - index: 12040151
+    korean: "\uACB0\uD22C\uC790 \uADF8\uB9AC\uBE0C"
+    english: Duelist Greaves
+    japanese: "\u6C7A\u95D8\u8005\u306E\u30B0\u30EA\u30FC\u30D6"
+    chineseT: "\u6C7A\u9B25\u8005\u8B77\u811B"
+    chineseS: "\u51B3\u6597\u8005\u62A4\u80EB"
+  - index: 12010161
+    korean: "\uCE5C\uC704\uBCD1 \uD22C\uAD6C"
+    english: Honor Guard Helm
+    japanese: "\u89AA\u885B\u5175\u306E\u515C"
+    chineseT: "\u89AA\u885B\u5175\u982D\u76D4"
+    chineseS: "\u4EB2\u536B\u5175\u5934\u76D4"
+  - index: 12020161
+    korean: "\uCE5C\uC704\uBCD1 \uAC11\uC637"
+    english: Honor Guard Armor
+    japanese: "\u89AA\u885B\u5175\u306E\u93A7"
+    chineseT: "\u89AA\u885B\u5175\u93A7\u7532"
+    chineseS: "\u4EB2\u536B\u5175\u94E0\u7532"
+  - index: 12030161
+    korean: "\uCE5C\uC704\uBCD1 \uAC74\uD2C0\uB9BF"
+    english: Honor Guard Gauntlets
+    japanese: "\u89AA\u885B\u5175\u306E\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8"
+    chineseT: "\u89AA\u885B\u5175\u8B77\u624B"
+    chineseS: "\u4EB2\u536B\u5175\u62A4\u624B"
+  - index: 12040161
+    korean: "\uCE5C\uC704\uBCD1 \uADF8\uB9AC\uBE0C"
+    english: Honor Guard Greaves
+    japanese: "\u89AA\u885B\u5175\u306E\u30B0\u30EA\u30FC\u30D6"
+    chineseT: "\u89AA\u885B\u5175\u8B77\u811B"
+    chineseS: "\u4EB2\u536B\u5175\u62A4\u80EB"
+  - index: 12010171
+    korean: "\uBC29\uD328\uBCD1 \uD22C\uAD6C"
+    english: Shield Soldier Helm
+    japanese: "\u76FE\u5175\u306E\u515C"
+    chineseT: "\u76FE\u5175\u982D\u76D4"
+    chineseS: "\u76FE\u5175\u5934\u76D4"
+  - index: 12020171
+    korean: "\uBC29\uD328\uBCD1 \uAC11\uC637"
+    english: Shield Soldier Armor
+    japanese: "\u76FE\u5175\u306E\u93A7"
+    chineseT: "\u76FE\u5175\u93A7\u7532"
+    chineseS: "\u76FE\u5175\u94E0\u7532"
+  - index: 12030171
+    korean: "\uBC29\uD328\uBCD1 \uAC74\uD2C0\uB9BF"
+    english: Shield Soldier Gauntlets
+    japanese: "\u76FE\u5175\u306E\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8"
+    chineseT: "\u76FE\u5175\u8B77\u624B"
+    chineseS: "\u76FE\u5175\u62A4\u624B"
+  - index: 12040171
+    korean: "\uBC29\uD328\uBCD1 \uADF8\uB9AC\uBE0C"
+    english: Shield Soldier Greaves
+    japanese: "\u76FE\u5175\u306E\u30B0\u30EA\u30FC\u30D6"
+    chineseT: "\u76FE\u5175\u8B77\u811B"
+    chineseS: "\u76FE\u5175\u62A4\u80EB"
+  - index: 12010181
+    korean: "\uC57C\uC778 \uD22C\uAD6C"
+    english: Wildling Helm
+    japanese: "\u91CE\u4EBA\u306E\u515C"
+    chineseT: "\u91CE\u4EBA\u982D\u76D4"
+    chineseS: "\u91CE\u4EBA\u5934\u76D4"
+  - index: 12020181
+    korean: "\uC57C\uC778 \uAC11\uC637"
+    english: Wildling Armor
+    japanese: "\u91CE\u4EBA\u306E\u93A7"
+    chineseT: "\u91CE\u4EBA\u93A7\u7532"
+    chineseS: "\u91CE\u4EBA\u94E0\u7532"
+  - index: 12030181
+    korean: "\uC57C\uC778 \uAC74\uD2C0\uB9BF"
+    english: Wildling Gauntlets
+    japanese: "\u91CE\u4EBA\u306E\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8"
+    chineseT: "\u91CE\u4EBA\u8B77\u624B"
+    chineseS: "\u91CE\u4EBA\u62A4\u624B"
+  - index: 12040181
+    korean: "\uC57C\uC778 \uADF8\uB9AC\uBE0C"
+    english: Wildling Greaves
+    japanese: "\u91CE\u4EBA\u306E\u30B0\u30EA\u30FC\u30D6"
+    chineseT: "\u91CE\u4EBA\u8B77\u811B"
+    chineseS: "\u91CE\u4EBA\u62A4\u80EB"
+  - index: 12010191
+    korean: "\uAC15\uCCA0 \uAE30\uC0AC \uB300\uD22C\uAD6C"
+    english: Steel Knight Great Helm
+    japanese: "\u92FC\u9244\u9A0E\u58EB\u306E\u5927\u515C"
+    chineseT: "\u92FC\u9435\u9A0E\u58EB\u5927\u982D\u76D4"
+    chineseS: "\u94A2\u94C1\u9A91\u58EB\u5927\u5934\u76D4"
+  - index: 12020191
+    korean: "\uAC15\uCCA0 \uAE30\uC0AC \uC911\uAC11\uC637"
+    english: Steel Knight Heavy Armor
+    japanese: "\u92FC\u9244\u9A0E\u58EB\u306E\u91CD\u93A7"
+    chineseT: "\u92FC\u9435\u9A0E\u58EB\u91CD\u93A7"
+    chineseS: "\u94A2\u94C1\u9A91\u58EB\u91CD\u94E0"
+  - index: 12030191
+    korean: "\uAC15\uCCA0 \uAE30\uC0AC \uB300\uAC74\uD2C0\uB9BF"
+    english: Steel Knight Great Gauntlets
+    japanese: "\u92FC\u9244\u9A0E\u58EB\u306E\u5927\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8"
+    chineseT: "\u92FC\u9435\u9A0E\u58EB\u5927\u8B77\u624B"
+    chineseS: "\u94A2\u94C1\u9A91\u58EB\u5927\u62A4\u624B"
+  - index: 12040191
+    korean: "\uAC15\uCCA0 \uAE30\uC0AC \uB300\uADF8\uB9AC\uBE0C"
+    english: Steel Knight Great Greaves
+    japanese: "\u92FC\u9244\u9A0E\u58EB\u306E\u5927\u30B0\u30EA\u30FC\u30D6"
+    chineseT: "\u92FC\u9435\u9A0E\u58EB\u5927\u8B77\u811B"
+    chineseS: "\u94A2\u94C1\u9A91\u58EB\u5927\u62A4\u80EB"
+  - index: 12010201
+    korean: "\uC218\uD638 \uAE30\uC0AC \uB300\uD22C\uAD6C"
+    english: Guardian Knight Great Helm
+    japanese: "\u5B88\u8B77\u9A0E\u58EB\u306E\u5927\u515C"
+    chineseT: "\u5B88\u8B77\u9A0E\u58EB\u5927\u982D\u76D4"
+    chineseS: "\u5B88\u62A4\u9A91\u58EB\u5927\u5934\u76D4"
+  - index: 12020201
+    korean: "\uC218\uD638 \uAE30\uC0AC \uC911\uAC11\uC637"
+    english: Guardian Knight Heavy Armor
+    japanese: "\u5B88\u8B77\u9A0E\u58EB\u306E\u91CD\u93A7"
+    chineseT: "\u5B88\u8B77\u9A0E\u58EB\u91CD\u93A7"
+    chineseS: "\u5B88\u62A4\u9A91\u58EB\u91CD\u94E0"
+  - index: 12030201
+    korean: "\uC218\uD638 \uAE30\uC0AC \uB300\uAC74\uD2C0\uB9BF"
+    english: Guardian Knight Great Gauntlets
+    japanese: "\u5B88\u8B77\u9A0E\u58EB\u306E\u5927\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8"
+    chineseT: "\u5B88\u8B77\u9A0E\u58EB\u5927\u8B77\u624B"
+    chineseS: "\u5B88\u62A4\u9A91\u58EB\u5927\u62A4\u624B"
+  - index: 12040201
+    korean: "\uC218\uD638 \uAE30\uC0AC \uB300\uADF8\uB9AC\uBE0C"
+    english: Guardian Knight Great Greaves
+    japanese: "\u5B88\u8B77\u9A0E\u58EB\u306E\u5927\u30B0\u30EA\u30FC\u30D6"
+    chineseT: "\u5B88\u8B77\u9A0E\u58EB\u5927\u8B77\u811B"
+    chineseS: "\u5B88\u62A4\u9A91\u58EB\u5927\u62A4\u80EB"
+  - index: 12010211
+    korean: "\uC911\uC7A5 \uAE30\uC0AC \uB300\uD22C\uAD6C"
+    english: Heavy Knight Great Helm
+    japanese: "\u91CD\u88C5\u9A0E\u58EB\u306E\u5927\u515C"
+    chineseT: "\u91CD\u88DD\u9A0E\u58EB\u5927\u982D\u76D4"
+    chineseS: "\u91CD\u88C5\u9A91\u58EB\u5927\u5934\u76D4"
+  - index: 12020211
+    korean: "\uC911\uC7A5 \uAE30\uC0AC \uC911\uAC11\uC637"
+    english: Heavy Knight Heavy Armor
+    japanese: "\u91CD\u88C5\u9A0E\u58EB\u306E\u91CD\u93A7"
+    chineseT: "\u91CD\u88DD\u9A0E\u58EB\u91CD\u93A7"
+    chineseS: "\u91CD\u88C5\u9A91\u58EB\u91CD\u94E0"
+  - index: 12030211
+    korean: "\uC911\uC7A5 \uAE30\uC0AC \uB300\uAC74\uD2C0\uB9BF"
+    english: Heavy Knight Great Gauntlets
+    japanese: "\u91CD\u88C5\u9A0E\u58EB\u306E\u5927\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8"
+    chineseT: "\u91CD\u88DD\u9A0E\u58EB\u5927\u8B77\u624B"
+    chineseS: "\u91CD\u88C5\u9A91\u58EB\u5927\u62A4\u624B"
+  - index: 12040211
+    korean: "\uC911\uC7A5 \uAE30\uC0AC \uB300\uADF8\uB9AC\uBE0C"
+    english: Heavy Knight Great Greaves
+    japanese: "\u91CD\u88C5\u9A0E\u58EB\u306E\u5927\u30B0\u30EA\u30FC\u30D6"
+    chineseT: "\u91CD\u88DD\u9A0E\u58EB\u5927\u8B77\u811B"
+    chineseS: "\u91CD\u88C5\u9A91\u58EB\u5927\u62A4\u80EB"
+  - index: 12010221
+    korean: "\uAC70\uC778 \uBCD1\uC0AC \uB300\uD22C\uAD6C"
+    english: Giant Soldier Great Helm
+    japanese: "\u5DE8\u4EBA\u5175\u58EB\u306E\u5927\u515C"
+    chineseT: "\u5DE8\u4EBA\u58EB\u5175\u5927\u982D\u76D4"
+    chineseS: "\u5DE8\u4EBA\u58EB\u5175\u5927\u5934\u76D4"
+  - index: 12020221
+    korean: "\uAC70\uC778 \uBCD1\uC0AC \uC911\uAC11\uC637"
+    english: Giant Soldier Heavy Armor
+    japanese: "\u5DE8\u4EBA\u5175\u58EB\u306E\u91CD\u93A7"
+    chineseT: "\u5DE8\u4EBA\u58EB\u5175\u91CD\u93A7"
+    chineseS: "\u5DE8\u4EBA\u58EB\u5175\u91CD\u94E0"
+  - index: 12030221
+    korean: "\uAC70\uC778 \uBCD1\uC0AC \uB300\uAC74\uD2C0\uB9BF"
+    english: Giant Soldier Great Gauntlets
+    japanese: "\u5DE8\u4EBA\u5175\u58EB\u306E\u5927\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8"
+    chineseT: "\u5DE8\u4EBA\u58EB\u5175\u5927\u8B77\u624B"
+    chineseS: "\u5DE8\u4EBA\u58EB\u5175\u5927\u62A4\u624B"
+  - index: 12040221
+    korean: "\uAC70\uC778 \uBCD1\uC0AC \uB300\uADF8\uB9AC\uBE0C"
+    english: Giant Soldier Great Greaves
+    japanese: "\u5DE8\u4EBA\u5175\u58EB\u306E\u5927\u30B0\u30EA\u30FC\u30D6"
+    chineseT: "\u5DE8\u4EBA\u58EB\u5175\u5927\u8B77\u811B"
+    chineseS: "\u5DE8\u4EBA\u58EB\u5175\u5927\u62A4\u80EB"
+  - index: 12010231
+    korean: "\uD669\uAE08 \uC815\uC608 \uB300\uD22C\uAD6C"
+    english: Golden Elite Great Helm
+    japanese: "\u9EC4\u91D1\u7CBE\u92ED\u306E\u5927\u515C"
+    chineseT: "\u9EC3\u91D1\u7CBE\u92B3\u5927\u982D\u76D4"
+    chineseS: "\u9EC4\u91D1\u7CBE\u9510\u5927\u5934\u76D4"
+  - index: 12020231
+    korean: "\uD669\uAE08 \uC815\uC608 \uC911\uAC11\uC637"
+    english: Golden Elite Heavy Armor
+    japanese: "\u9EC4\u91D1\u7CBE\u92ED\u306E\u91CD\u93A7"
+    chineseT: "\u9EC3\u91D1\u7CBE\u92B3\u91CD\u93A7"
+    chineseS: "\u9EC4\u91D1\u7CBE\u9510\u91CD\u94E0"
+  - index: 12030231
+    korean: "\uD669\uAE08 \uC815\uC608 \uB300\uAC74\uD2C0\uB9BF"
+    english: Golden Elite Great Gauntlets
+    japanese: "\u9EC4\u91D1\u7CBE\u92ED\u306E\u5927\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8"
+    chineseT: "\u9EC3\u91D1\u7CBE\u92B3\u5927\u8B77\u624B"
+    chineseS: "\u9EC4\u91D1\u7CBE\u9510\u5927\u62A4\u624B"
+  - index: 12040231
+    korean: "\uD669\uAE08 \uC815\uC608 \uB300\uADF8\uB9AC\uBE0C"
+    english: Golden Elite Great Greaves
+    japanese: "\u9EC4\u91D1\u7CBE\u92ED\u306E\u5927\u30B0\u30EA\u30FC\u30D6"
+    chineseT: "\u9EC3\u91D1\u7CBE\u92B3\u5927\u8B77\u811B"
+    chineseS: "\u9EC4\u91D1\u7CBE\u9510\u5927\u62A4\u80EB"
+  - index: 12010241
+    korean: "\uD751\uAE30\uC0AC \uB300\uD22C\uAD6C"
+    english: Black Knight Great Helm
+    japanese: "\u9ED2\u9A0E\u58EB\u306E\u5927\u515C"
+    chineseT: "\u9ED1\u9A0E\u58EB\u5927\u982D\u76D4"
+    chineseS: "\u9ED1\u9A91\u58EB\u5927\u5934\u76D4"
+  - index: 12020241
+    korean: "\uD751\uAE30\uC0AC \uC911\uAC11\uC637"
+    english: Black Knight Heavy Armor
+    japanese: "\u9ED2\u9A0E\u58EB\u306E\u91CD\u93A7"
+    chineseT: "\u9ED1\u9A0E\u58EB\u91CD\u93A7"
+    chineseS: "\u9ED1\u9A91\u58EB\u91CD\u94E0"
+  - index: 12030241
+    korean: "\uD751\uAE30\uC0AC \uB300\uAC74\uD2C0\uB9BF"
+    english: Black Knight Great Gauntlets
+    japanese: "\u9ED2\u9A0E\u58EB\u306E\u5927\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8"
+    chineseT: "\u9ED1\u9A0E\u58EB\u5927\u8B77\u624B"
+    chineseS: "\u9ED1\u9A91\u58EB\u5927\u62A4\u624B"
+  - index: 12040241
+    korean: "\uD751\uAE30\uC0AC \uB300\uADF8\uB9AC\uBE0C"
+    english: Black Knight Great Greaves
+    japanese: "\u9ED2\u9A0E\u58EB\u306E\u5927\u30B0\u30EA\u30FC\u30D6"
+    chineseT: "\u9ED1\u9A0E\u58EB\u5927\u8B77\u811B"
+    chineseS: "\u9ED1\u9A91\u58EB\u5927\u62A4\u80EB"
+  - index: 11010011
+    korean: "\uAC15\uCCA0 \uC9C1\uAC80"
+    english: Steel Straight Sword
+    japanese: "\u92FC\u306E\u76F4\u5263"
+    chineseT: "\u92FC\u9435\u76F4\u528D"
+    chineseS: "\u94A2\u94C1\u76F4\u5251"
+  - index: 11010021
+    korean: "\uB9C8\uB825 \uC9C1\uAC80"
+    english: Magic Straight Sword
+    japanese: "\u9B54\u529B\u306E\u76F4\u5263"
+    chineseT: "\u9B54\u529B\u76F4\u528D"
+    chineseS: "\u9B54\u529B\u76F4\u5251"
+  - index: 11020011
+    korean: "\uAC15\uCCA0 \uC804\uC7C1 \uB9DD\uCE58"
+    english: Steel War Hammer
+    japanese: "\u92FC\u306E\u6226\u939A"
+    chineseT: "\u92FC\u9435\u6230\u939A"
+    chineseS: "\u94A2\u94C1\u6218\u9524"
+  - index: 11030011
+    korean: "\uAC15\uCCA0 \uCC3D"
+    english: Steel Spear
+    japanese: "\u92FC\u306E\u69CD"
+    chineseT: "\u92FC\u9435\u9577\u69CD"
+    chineseS: "\u94A2\u94C1\u957F\u67AA"
+  - index: 11040011
+    korean: "\uC0AC\uB0E5\uAFBC\uC758 \uD65C"
+    english: Hunter's Bow
+    japanese: "\u72E9\u4EBA\u306E\u5F13"
+    chineseT: "\u7375\u4EBA\u4E4B\u5F13"
+    chineseS: "\u730E\u4EBA\u4E4B\u5F13"
+  - index: 11050011
+    korean: "\uB9C8\uC220\uC0AC\uC758 \uC9C0\uD321\uC774"
+    english: Sorcerer's Staff
+    japanese: "\u9B54\u8853\u5E2B\u306E\u6756"
+    chineseT: "\u9B54\u8853\u5E2B\u4E4B\u6756"
+    chineseS: "\u9B54\u672F\u5E08\u4E4B\u6756"
+  - index: 11060011
+    korean: "\uC2E0\uC131 \uC131\uC778"
+    english: Sacred Seal
+    japanese: "\u795E\u8056\u306E\u8056\u5370"
+    chineseT: "\u795E\u8056\u8056\u5370"
+    chineseS: "\u795E\u5723\u5723\u5370"
+  - index: 11080011
+    korean: "\uAC15\uCCA0 \uCE74\uC774\uD2B8 \uC2E4\uB4DC"
+    english: Steel Kite Shield
+    japanese: "\u92FC\u306E\u30AB\u30A4\u30C8\u30B7\u30FC\u30EB\u30C9"
+    chineseT: "\u92FC\u9435\u9CF6\u76FE"
+    chineseS: "\u94A2\u94C1\u9E22\u76FE"
+  - index: 11010031
+    korean: "\uD654\uC5FC \uC9C1\uAC80"
+    english: Flame Straight Sword
+    japanese: "\u706B\u708E\u306E\u76F4\u5263"
+    chineseT: "\u706B\u7130\u76F4\u528D"
+    chineseS: "\u706B\u7130\u76F4\u5251"
+  - index: 11010041
+    korean: "\uB0C9\uAE30 \uC9C1\uAC80"
+    english: Frost Straight Sword
+    japanese: "\u51B7\u6C17\u306E\u76F4\u5263"
+    chineseT: "\u51B7\u6C23\u76F4\u528D"
+    chineseS: "\u51B7\u6C14\u76F4\u5251"
+  - index: 11010051
+    korean: "\uB1CC\uAD11 \uC9C1\uAC80"
+    english: Lightning Straight Sword
+    japanese: "\u96F7\u5149\u306E\u76F4\u5263"
+    chineseT: "\u96F7\u5149\u76F4\u528D"
+    chineseS: "\u96F7\u5149\u76F4\u5251"
+  - index: 11010061
+    korean: "\uC2E0\uC131 \uC9C1\uAC80"
+    english: Holy Straight Sword
+    japanese: "\u795E\u8056\u306E\u76F4\u5263"
+    chineseT: "\u795E\u8056\u76F4\u528D"
+    chineseS: "\u795E\u5723\u76F4\u5251"
+  - index: 11020021
+    korean: "\uD654\uC5FC \uC804\uC7C1 \uB9DD\uCE58"
+    english: Flame War Hammer
+    japanese: "\u706B\u708E\u306E\u6226\u939A"
+    chineseT: "\u706B\u7130\u6230\u939A"
+    chineseS: "\u706B\u7130\u6218\u9524"
+  - index: 11020031
+    korean: "\uB0C9\uAE30 \uC804\uC7C1 \uB9DD\uCE58"
+    english: Frost War Hammer
+    japanese: "\u51B7\u6C17\u306E\u6226\u939A"
+    chineseT: "\u51B7\u6C23\u6230\u939A"
+    chineseS: "\u51B7\u6C14\u6218\u9524"
+  - index: 11020041
+    korean: "\uB1CC\uAD11 \uC804\uC7C1 \uB9DD\uCE58"
+    english: Lightning War Hammer
+    japanese: "\u96F7\u5149\u306E\u6226\u939A"
+    chineseT: "\u96F7\u5149\u6230\u939A"
+    chineseS: "\u96F7\u5149\u6218\u9524"
+  - index: 11020051
+    korean: "\uC2E0\uC131 \uC804\uC7C1 \uB9DD\uCE58"
+    english: Holy War Hammer
+    japanese: "\u795E\u8056\u306E\u6226\u939A"
+    chineseT: "\u795E\u8056\u6230\u939A"
+    chineseS: "\u795E\u5723\u6218\u9524"
+  - index: 11030021
+    korean: "\uD654\uC5FC \uCC3D"
+    english: Flame Spear
+    japanese: "\u706B\u708E\u306E\u69CD"
+    chineseT: "\u706B\u7130\u9577\u69CD"
+    chineseS: "\u706B\u7130\u957F\u67AA"
+  - index: 11030031
+    korean: "\uB0C9\uAE30 \uCC3D"
+    english: Frost Spear
+    japanese: "\u51B7\u6C17\u306E\u69CD"
+    chineseT: "\u51B7\u6C23\u9577\u69CD"
+    chineseS: "\u51B7\u6C14\u957F\u67AA"
+  - index: 11030041
+    korean: "\uB1CC\uAD11 \uCC3D"
+    english: Lightning Spear
+    japanese: "\u96F7\u5149\u306E\u69CD"
+    chineseT: "\u96F7\u5149\u9577\u69CD"
+    chineseS: "\u96F7\u5149\u957F\u67AA"
+  - index: 11030051
+    korean: "\uC2E0\uC131 \uCC3D"
+    english: Holy Spear
+    japanese: "\u795E\u8056\u306E\u69CD"
+    chineseT: "\u795E\u8056\u9577\u69CD"
+    chineseS: "\u795E\u5723\u957F\u67AA"
+  - index: 11040021
+    korean: "\uD654\uC5FC \uD65C"
+    english: Flame Bow
+    japanese: "\u706B\u708E\u306E\u5F13"
+    chineseT: "\u706B\u7130\u4E4B\u5F13"
+    chineseS: "\u706B\u7130\u4E4B\u5F13"
+  - index: 11040031
+    korean: "\uB0C9\uAE30 \uD65C"
+    english: Frost Bow
+    japanese: "\u51B7\u6C17\u306E\u5F13"
+    chineseT: "\u51B7\u6C23\u4E4B\u5F13"
+    chineseS: "\u51B7\u6C14\u4E4B\u5F13"
+  - index: 11040041
+    korean: "\uB1CC\uAD11 \uD65C"
+    english: Lightning Bow
+    japanese: "\u96F7\u5149\u306E\u5F13"
+    chineseT: "\u96F7\u5149\u4E4B\u5F13"
+    chineseS: "\u96F7\u5149\u4E4B\u5F13"
+  - index: 11040051
+    korean: "\uC2E0\uC131 \uD65C"
+    english: Holy Bow
+    japanese: "\u795E\u8056\u306E\u5F13"
+    chineseT: "\u795E\u8056\u4E4B\u5F13"
+    chineseS: "\u795E\u5723\u4E4B\u5F13"
+  - index: 19010012
+    korean: "\uCCB4\uB825\uC744 \uD68C\uBCF5\uC2DC\uCF1C \uC8FC\uB294 \uBB3C\uC57D. "
+    english: A potion that restores HP.
+    japanese: "\u4F53\u529B\u3092\u56DE\u5FA9\u3055\u305B\u308B\u85AC\u3002"
+    chineseT: "\u6062\u5FA9\u9AD4\u529B\u7684\u85E5\u6C34\u3002"
+    chineseS: "\u6062\u590D\u4F53\u529B\u7684\u836F\u6C34\u3002"
+  - index: 19010022
+    korean: "\uC9D1\uC911\uB825\uC744 \uD68C\uBCF5\uC2DC\uCF1C \uC8FC\uB294 \uBB3C\uC57D. "
+    english: A potion that restores Focus.
+    japanese: "\u96C6\u4E2D\u529B\u3092\u56DE\u5FA9\u3055\u305B\u308B\u85AC\u3002"
+    chineseT: "\u6062\u5FA9\u96C6\u4E2D\u529B\u7684\u85E5\u6C34\u3002"
+    chineseS: "\u6062\u590D\u96C6\u4E2D\u529B\u7684\u836F\u6C34\u3002"
+  - index: 19010032
+    korean: "\uBB3C\uC57D\uC744 \uB2F4\uB294 \uBE48 \uC57D\uBCD1. \uC81C\uC870\uC5D0 \uC0AC\uC6A9\uB41C\uB2E4."
+    english: An empty vial for holding potions. Used in crafting.
+    japanese: "\u85AC\u3092\u5165\u308C\u308B\u7A7A\u304D\u74F6\u3002\u88FD\u9020\u306B\u4F7F\u7528\u3055\u308C\u308B\u3002"
+    chineseT: "\u76DB\u88DD\u85E5\u6C34\u7684\u7A7A\u85E5\u74F6\u3002\u53EF\u7528\u65BC\u88FD\u9020\u3002"
+    chineseS: "\u76DB\u88C5\u836F\u6C34\u7684\u7A7A\u836F\u74F6\u3002\u53EF\u7528\u4E8E\u5236\u9020\u3002"
+  - index: 19040012
+    korean: "\uBB3C\uC57D\uC758 \uD6A8\uACFC\uB97C \uAC15\uD654\uD558\uB294 \uC81C\uC791 \uC7AC\uB8CC."
+    english: A crafting material that enhances potion effects.
+    japanese: "\u85AC\u306E\u52B9\u679C\u3092\u5F37\u5316\u3059\u308B\u88FD\u4F5C\u7D20\u6750\u3002"
+    chineseT: "\u5F37\u5316\u85E5\u6C34\u6548\u679C\u7684\u88FD\u4F5C\u7D20\u6750\u3002"
+    chineseS: "\u5F3A\u5316\u836F\u6C34\u6548\u679C\u7684\u5236\u4F5C\u7D20\u6750\u3002"
+  - index: 19030012
+    korean: "\uBB34\uAE30\uC5D0 \uBC1C\uB77C \uB9C8\uB825 \uC18D\uC131\uC744 \uBD80\uC5EC\uD558\uB294 \uAE30\uB984."
+    english: Oil applied to weapons to grant Magic affinity.
+    japanese: "\u6B66\u5668\u306B\u5857\u3063\u3066\u9B54\u529B\u5C5E\u6027\u3092\u4ED8\u4E0E\u3059\u308B\u6CB9\u3002"
+    chineseT: "\u5857\u62B9\u65BC\u6B66\u5668\u4EE5\u8CE6\u4E88\u9B54\u529B\u5C6C\u6027\u7684\u6CB9\u3002"
+    chineseS: "\u6D82\u62B9\u4E8E\u6B66\u5668\u4EE5\u8D4B\u4E88\u9B54\u529B\u5C5E\u6027\u7684\u6CB9\u3002"
+  - index: 19030022
+    korean: "\uBB34\uAE30\uC5D0 \uBC1C\uB77C \uD654\uC5FC \uC18D\uC131\uC744 \uBD80\uC5EC\uD558\uB294 \uAE30\uB984."
+    english: Oil applied to weapons to grant Fire affinity.
+    japanese: "\u6B66\u5668\u306B\u5857\u3063\u3066\u706B\u708E\u5C5E\u6027\u3092\u4ED8\u4E0E\u3059\u308B\u6CB9\u3002"
+    chineseT: "\u5857\u62B9\u65BC\u6B66\u5668\u4EE5\u8CE6\u4E88\u706B\u7130\u5C6C\u6027\u7684\u6CB9\u3002"
+    chineseS: "\u6D82\u62B9\u4E8E\u6B66\u5668\u4EE5\u8D4B\u4E88\u706B\u7130\u5C5E\u6027\u7684\u6CB9\u3002"
+  - index: 19030032
+    korean: "\uBB34\uAE30\uC5D0 \uBC1C\uB77C \uBB3C \uC18D\uC131\uC744 \uBD80\uC5EC\uD558\uB294 \uAE30\uB984."
+    english: Oil applied to weapons to grant Water affinity.
+    japanese: "\u6B66\u5668\u306B\u5857\u3063\u3066\u6C34\u5C5E\u6027\u3092\u4ED8\u4E0E\u3059\u308B\u6CB9\u3002"
+    chineseT: "\u5857\u62B9\u65BC\u6B66\u5668\u4EE5\u8CE6\u4E88\u6C34\u5C6C\u6027\u7684\u6CB9\u3002"
+    chineseS: "\u6D82\u62B9\u4E8E\u6B66\u5668\u4EE5\u8D4B\u4E88\u6C34\u5C5E\u6027\u7684\u6CB9\u3002"
+  - index: 19030042
+    korean: "\uBB34\uAE30\uC5D0 \uBC1C\uB77C \uBCBC\uB77D \uC18D\uC131\uC744 \uBD80\uC5EC\uD558\uB294 \uAE30\uB984."
+    english: Oil applied to weapons to grant Lightning affinity.
+    japanese: "\u6B66\u5668\u306B\u5857\u3063\u3066\u96F7\u5C5E\u6027\u3092\u4ED8\u4E0E\u3059\u308B\u6CB9\u3002"
+    chineseT: "\u5857\u62B9\u65BC\u6B66\u5668\u4EE5\u8CE6\u4E88\u96F7\u96FB\u5C6C\u6027\u7684\u6CB9\u3002"
+    chineseS: "\u6D82\u62B9\u4E8E\u6B66\u5668\u4EE5\u8D4B\u4E88\u96F7\u7535\u5C5E\u6027\u7684\u6CB9\u3002"
+  - index: 19030052
+    korean: "\uBB34\uAE30\uC5D0 \uBC1C\uB77C \uC2E0\uC131 \uC18D\uC131\uC744 \uBD80\uC5EC\uD558\uB294 \uAE30\uB984."
+    english: Oil applied to weapons to grant Holy affinity.
+    japanese: "\u6B66\u5668\u306B\u5857\u3063\u3066\u795E\u8056\u5C5E\u6027\u3092\u4ED8\u4E0E\u3059\u308B\u6CB9\u3002"
+    chineseT: "\u5857\u62B9\u65BC\u6B66\u5668\u4EE5\u8CE6\u4E88\u795E\u8056\u5C6C\u6027\u7684\u6CB9\u3002"
+    chineseS: "\u6D82\u62B9\u4E8E\u6B66\u5668\u4EE5\u8D4B\u4E88\u795E\u5723\u5C5E\u6027\u7684\u6CB9\u3002"
+  - index: 12010012
+    korean: "\uACAC\uC2B5 \uB9C8\uC220\uC0AC \uB450\uAC74. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Apprentice Sorcerer Hood. Cloth armor for mages protecting the head.
+    japanese: "\u898B\u7FD2\u3044\u9B54\u8853\u5E2B\u306E\u982D\u5DFE\u3002\u982D\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u898B\u7FD2\u9B54\u8853\u5E2B\u982D\u5DFE\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u89C1\u4E60\u9B54\u672F\u5E08\u5934\u5DFE\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12020012
+    korean: "\uACAC\uC2B5 \uB9C8\uC220\uC0AC \uB85C\uBE0C. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Apprentice Sorcerer Robe. Cloth armor for mages protecting the body.
+    japanese: "\u898B\u7FD2\u3044\u9B54\u8853\u5E2B\u306E\u30ED\u30FC\u30D6\u3002\u80F4\u4F53\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u898B\u7FD2\u9B54\u8853\u5E2B\u9577\u888D\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u89C1\u4E60\u9B54\u672F\u5E08\u957F\u888D\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12030012
+    korean: "\uACAC\uC2B5 \uB9C8\uC220\uC0AC \uC7A5\uAC11. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Apprentice Sorcerer Gloves. Cloth armor for mages protecting the hands.
+    japanese: "\u898B\u7FD2\u3044\u9B54\u8853\u5E2B\u306E\u624B\u888B\u3002\u624B\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u898B\u7FD2\u9B54\u8853\u5E2B\u624B\u5957\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u89C1\u4E60\u9B54\u672F\u5E08\u624B\u5957\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12040012
+    korean: "\uACAC\uC2B5 \uB9C8\uC220\uC0AC \uBC14\uC9C0. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Apprentice Sorcerer Trousers. Cloth armor for mages protecting the legs.
+    japanese: "\u898B\u7FD2\u3044\u9B54\u8853\u5E2B\u306E\u30BA\u30DC\u30F3\u3002\u811A\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u898B\u7FD2\u9B54\u8853\u5E2B\u9577\u8932\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u89C1\u4E60\u9B54\u672F\u5E08\u957F\u88E4\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12010022
+    korean: "\uC810\uC131\uC220\uC0AC \uB450\uAC74. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Astrologer Hood. Cloth armor for mages protecting the head.
+    japanese: "\u5360\u661F\u8853\u5E2B\u306E\u982D\u5DFE\u3002\u982D\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u5360\u661F\u8853\u5E2B\u982D\u5DFE\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u5360\u661F\u672F\u5E08\u5934\u5DFE\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12020022
+    korean: "\uC810\uC131\uC220\uC0AC \uB85C\uBE0C. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Astrologer Robe. Cloth armor for mages protecting the body.
+    japanese: "\u5360\u661F\u8853\u5E2B\u306E\u30ED\u30FC\u30D6\u3002\u80F4\u4F53\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u5360\u661F\u8853\u5E2B\u9577\u888D\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u5360\u661F\u672F\u5E08\u957F\u888D\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12030022
+    korean: "\uC810\uC131\uC220\uC0AC \uC7A5\uAC11. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Astrologer Gloves. Cloth armor for mages protecting the hands.
+    japanese: "\u5360\u661F\u8853\u5E2B\u306E\u624B\u888B\u3002\u624B\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u5360\u661F\u8853\u5E2B\u624B\u5957\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u5360\u661F\u672F\u5E08\u624B\u5957\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12040022
+    korean: "\uC810\uC131\uC220\uC0AC \uBC14\uC9C0. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Astrologer Trousers. Cloth armor for mages protecting the legs.
+    japanese: "\u5360\u661F\u8853\u5E2B\u306E\u30BA\u30DC\u30F3\u3002\u811A\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u5360\u661F\u8853\u5E2B\u9577\u8932\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u5360\u661F\u672F\u5E08\u957F\u88E4\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12010032
+    korean: "\uBB34\uB140 \uB450\uAC74. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Shrine Maiden Hood. Cloth armor for mages protecting the head.
+    japanese: "\u5DEB\u5973\u306E\u982D\u5DFE\u3002\u982D\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u5DEB\u5973\u982D\u5DFE\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u5DEB\u5973\u5934\u5DFE\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12020032
+    korean: "\uBB34\uB140 \uB85C\uBE0C. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Shrine Maiden Robe. Cloth armor for mages protecting the body.
+    japanese: "\u5DEB\u5973\u306E\u30ED\u30FC\u30D6\u3002\u80F4\u4F53\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u5DEB\u5973\u9577\u888D\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u5DEB\u5973\u957F\u888D\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12030032
+    korean: "\uBB34\uB140 \uC7A5\uAC11. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Shrine Maiden Gloves. Cloth armor for mages protecting the hands.
+    japanese: "\u5DEB\u5973\u306E\u624B\u888B\u3002\u624B\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u5DEB\u5973\u624B\u5957\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u5DEB\u5973\u624B\u5957\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12040032
+    korean: "\uBB34\uB140 \uBC14\uC9C0. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Shrine Maiden Trousers. Cloth armor for mages protecting the legs.
+    japanese: "\u5DEB\u5973\u306E\u30BA\u30DC\u30F3\u3002\u811A\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u5DEB\u5973\u9577\u8932\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u5DEB\u5973\u957F\u88E4\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12010042
+    korean: "\uBC29\uB791 \uD604\uC790 \uB450\uAC74. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Wandering Sage Hood. Cloth armor for mages protecting the head.
+    japanese: "\u653E\u6D6A\u8CE2\u8005\u306E\u982D\u5DFE\u3002\u982D\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u6D41\u6D6A\u8CE2\u8005\u982D\u5DFE\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u6D41\u6D6A\u8D24\u8005\u5934\u5DFE\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12020042
+    korean: "\uBC29\uB791 \uD604\uC790 \uB85C\uBE0C. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Wandering Sage Robe. Cloth armor for mages protecting the body.
+    japanese: "\u653E\u6D6A\u8CE2\u8005\u306E\u30ED\u30FC\u30D6\u3002\u80F4\u4F53\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u6D41\u6D6A\u8CE2\u8005\u9577\u888D\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u6D41\u6D6A\u8D24\u8005\u957F\u888D\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12030042
+    korean: "\uBC29\uB791 \uD604\uC790 \uC7A5\uAC11. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Wandering Sage Gloves. Cloth armor for mages protecting the hands.
+    japanese: "\u653E\u6D6A\u8CE2\u8005\u306E\u624B\u888B\u3002\u624B\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u6D41\u6D6A\u8CE2\u8005\u624B\u5957\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u6D41\u6D6A\u8D24\u8005\u624B\u5957\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12040042
+    korean: "\uBC29\uB791 \uD604\uC790 \uBC14\uC9C0. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Wandering Sage Trousers. Cloth armor for mages protecting the legs.
+    japanese: "\u653E\u6D6A\u8CE2\u8005\u306E\u30BA\u30DC\u30F3\u3002\u811A\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u6D41\u6D6A\u8CE2\u8005\u9577\u8932\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u6D41\u6D6A\u8D24\u8005\u957F\u88E4\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12010052
+    korean: "\uC740\uB454 \uC218\uB3C4\uC0AC \uB450\uAC74. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Hermit Monk Hood. Cloth armor for mages protecting the head.
+    japanese: "\u96A0\u9041\u4FEE\u9053\u58EB\u306E\u982D\u5DFE\u3002\u982D\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u96B1\u9041\u4FEE\u9053\u58EB\u982D\u5DFE\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u9690\u9041\u4FEE\u9053\u58EB\u5934\u5DFE\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12020052
+    korean: "\uC740\uB454 \uC218\uB3C4\uC0AC \uB85C\uBE0C. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Hermit Monk Robe. Cloth armor for mages protecting the body.
+    japanese: "\u96A0\u9041\u4FEE\u9053\u58EB\u306E\u30ED\u30FC\u30D6\u3002\u80F4\u4F53\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u96B1\u9041\u4FEE\u9053\u58EB\u9577\u888D\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u9690\u9041\u4FEE\u9053\u58EB\u957F\u888D\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12030052
+    korean: "\uC740\uB454 \uC218\uB3C4\uC0AC \uC7A5\uAC11. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Hermit Monk Gloves. Cloth armor for mages protecting the hands.
+    japanese: "\u96A0\u9041\u4FEE\u9053\u58EB\u306E\u624B\u888B\u3002\u624B\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u96B1\u9041\u4FEE\u9053\u58EB\u624B\u5957\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u9690\u9041\u4FEE\u9053\u58EB\u624B\u5957\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12040052
+    korean: "\uC740\uB454 \uC218\uB3C4\uC0AC \uBC14\uC9C0. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Hermit Monk Trousers. Cloth armor for mages protecting the legs.
+    japanese: "\u96A0\u9041\u4FEE\u9053\u58EB\u306E\u30BA\u30DC\u30F3\u3002\u811A\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u96B1\u9041\u4FEE\u9053\u58EB\u9577\u8932\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u9690\u9041\u4FEE\u9053\u58EB\u957F\u88E4\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12010062
+    korean: "\uB9DD\uB839 \uB450\uAC74. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Wraith Hood. Cloth armor for mages protecting the head.
+    japanese: "\u4EA1\u970A\u306E\u982D\u5DFE\u3002\u982D\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u4EA1\u9748\u982D\u5DFE\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u4EA1\u7075\u5934\u5DFE\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12020062
+    korean: "\uB9DD\uB839 \uB85C\uBE0C. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Wraith Robe. Cloth armor for mages protecting the body.
+    japanese: "\u4EA1\u970A\u306E\u30ED\u30FC\u30D6\u3002\u80F4\u4F53\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u4EA1\u9748\u9577\u888D\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u4EA1\u7075\u957F\u888D\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12030062
+    korean: "\uB9DD\uB839 \uC7A5\uAC11. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Wraith Gloves. Cloth armor for mages protecting the hands.
+    japanese: "\u4EA1\u970A\u306E\u624B\u888B\u3002\u624B\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u4EA1\u9748\u624B\u5957\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u4EA1\u7075\u624B\u5957\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12040062
+    korean: "\uB9DD\uB839 \uBC14\uC9C0. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uB9C8\uBC95\uC0AC\uC6A9 \uCC9C \uBC29\uC5B4\uAD6C."
+    english: Wraith Trousers. Cloth armor for mages protecting the legs.
+    japanese: "\u4EA1\u970A\u306E\u30BA\u30DC\u30F3\u3002\u811A\u3092\u5B88\u308B\u9B54\u6CD5\u4F7F\u3044\u7528\u306E\u5E03\u9632\u5177\u3002"
+    chineseT: "\u4EA1\u9748\u9577\u8932\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u6CD5\u5E2B\u5E03\u7532\u3002"
+    chineseS: "\u4EA1\u7075\u957F\u88E4\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u6CD5\u5E08\u5E03\u7532\u3002"
+  - index: 12010072
+    korean: "\uBC29\uB791\uC790 \uAC00\uC8FD \uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Wanderer Leather Helm. Light leather armor protecting the head.
+    japanese: "\u653E\u6D6A\u8005\u306E\u9769\u515C\u3002\u982D\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u6D41\u6D6A\u8005\u76AE\u9769\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u6D41\u6D6A\u8005\u76AE\u9769\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12020072
+    korean: "\uBC29\uB791\uC790 \uAC00\uC8FD \uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Wanderer Leather Armor. Light leather armor protecting the body.
+    japanese: "\u653E\u6D6A\u8005\u306E\u9769\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u6D41\u6D6A\u8005\u76AE\u9769\u93A7\u7532\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u6D41\u6D6A\u8005\u76AE\u9769\u94E0\u7532\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12030072
+    korean: "\uBC29\uB791\uC790 \uAC00\uC8FD \uC7A5\uAC11. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Wanderer Leather Gloves. Light leather armor protecting the hands.
+    japanese: "\u653E\u6D6A\u8005\u306E\u9769\u624B\u888B\u3002\u624B\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u6D41\u6D6A\u8005\u76AE\u9769\u624B\u5957\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u6D41\u6D6A\u8005\u76AE\u9769\u624B\u5957\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12040072
+    korean: "\uBC29\uB791\uC790 \uAC00\uC8FD \uAC01\uBC18. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Wanderer Leather Greaves. Light leather armor protecting the legs.
+    japanese: "\u653E\u6D6A\u8005\u306E\u9769\u811B\u5F53\u3066\u3002\u811A\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u6D41\u6D6A\u8005\u76AE\u9769\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u6D41\u6D6A\u8005\u76AE\u9769\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12010082
+    korean: "\uB3C4\uC801 \uAC00\uC8FD \uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Bandit Leather Helm. Light leather armor protecting the head.
+    japanese: "\u76D7\u8CCA\u306E\u9769\u515C\u3002\u982D\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u76DC\u8CCA\u76AE\u9769\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u76D7\u8D3C\u76AE\u9769\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12020082
+    korean: "\uB3C4\uC801 \uAC00\uC8FD \uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Bandit Leather Armor. Light leather armor protecting the body.
+    japanese: "\u76D7\u8CCA\u306E\u9769\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u76DC\u8CCA\u76AE\u9769\u93A7\u7532\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u76D7\u8D3C\u76AE\u9769\u94E0\u7532\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12030082
+    korean: "\uB3C4\uC801 \uAC00\uC8FD \uC7A5\uAC11. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Bandit Leather Gloves. Light leather armor protecting the hands.
+    japanese: "\u76D7\u8CCA\u306E\u9769\u624B\u888B\u3002\u624B\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u76DC\u8CCA\u76AE\u9769\u624B\u5957\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u76D7\u8D3C\u76AE\u9769\u624B\u5957\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12040082
+    korean: "\uB3C4\uC801 \uAC00\uC8FD \uAC01\uBC18. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Bandit Leather Greaves. Light leather armor protecting the legs.
+    japanese: "\u76D7\u8CCA\u306E\u9769\u811B\u5F53\u3066\u3002\u811A\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u76DC\u8CCA\u76AE\u9769\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u76D7\u8D3C\u76AE\u9769\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12010092
+    korean: "\uC0AC\uB0E5\uAFBC \uAC00\uC8FD \uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Hunter Leather Helm. Light leather armor protecting the head.
+    japanese: "\u72E9\u4EBA\u306E\u9769\u515C\u3002\u982D\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u7375\u4EBA\u76AE\u9769\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u730E\u4EBA\u76AE\u9769\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12020092
+    korean: "\uC0AC\uB0E5\uAFBC \uAC00\uC8FD \uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Hunter Leather Armor. Light leather armor protecting the body.
+    japanese: "\u72E9\u4EBA\u306E\u9769\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u7375\u4EBA\u76AE\u9769\u93A7\u7532\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u730E\u4EBA\u76AE\u9769\u94E0\u7532\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12030092
+    korean: "\uC0AC\uB0E5\uAFBC \uAC00\uC8FD \uC7A5\uAC11. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Hunter Leather Gloves. Light leather armor protecting the hands.
+    japanese: "\u72E9\u4EBA\u306E\u9769\u624B\u888B\u3002\u624B\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u7375\u4EBA\u76AE\u9769\u624B\u5957\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u730E\u4EBA\u76AE\u9769\u624B\u5957\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12040092
+    korean: "\uC0AC\uB0E5\uAFBC \uAC00\uC8FD \uAC01\uBC18. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Hunter Leather Greaves. Light leather armor protecting the legs.
+    japanese: "\u72E9\u4EBA\u306E\u9769\u811B\u5F53\u3066\u3002\u811A\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u7375\u4EBA\u76AE\u9769\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u730E\u4EBA\u76AE\u9769\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12010102
+    korean: "\uB9DD\uBA85 \uAE30\uC0AC \uAC00\uC8FD \uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Exile Knight Leather Helm. Light leather armor protecting the head.
+    japanese: "\u4EA1\u547D\u9A0E\u58EB\u306E\u9769\u515C\u3002\u982D\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u6D41\u4EA1\u9A0E\u58EB\u76AE\u9769\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u6D41\u4EA1\u9A91\u58EB\u76AE\u9769\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12020102
+    korean: "\uB9DD\uBA85 \uAE30\uC0AC \uAC00\uC8FD \uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Exile Knight Leather Armor. Light leather armor protecting the body.
+    japanese: "\u4EA1\u547D\u9A0E\u58EB\u306E\u9769\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u6D41\u4EA1\u9A0E\u58EB\u76AE\u9769\u93A7\u7532\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u6D41\u4EA1\u9A91\u58EB\u76AE\u9769\u94E0\u7532\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12030102
+    korean: "\uB9DD\uBA85 \uAE30\uC0AC \uAC00\uC8FD \uC7A5\uAC11. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Exile Knight Leather Gloves. Light leather armor protecting the hands.
+    japanese: "\u4EA1\u547D\u9A0E\u58EB\u306E\u9769\u624B\u888B\u3002\u624B\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u6D41\u4EA1\u9A0E\u58EB\u76AE\u9769\u624B\u5957\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u6D41\u4EA1\u9A91\u58EB\u76AE\u9769\u624B\u5957\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12040102
+    korean: "\uB9DD\uBA85 \uAE30\uC0AC \uAC00\uC8FD \uAC01\uBC18. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Exile Knight Leather Greaves. Light leather armor protecting the legs.
+    japanese: "\u4EA1\u547D\u9A0E\u58EB\u306E\u9769\u811B\u5F53\u3066\u3002\u811A\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u6D41\u4EA1\u9A0E\u58EB\u76AE\u9769\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u6D41\u4EA1\u9A91\u58EB\u76AE\u9769\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12010112
+    korean: "\uBB34\uB8B0\uD55C \uAC00\uC8FD \uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Ruffian Leather Helm. Light leather armor protecting the head.
+    japanese: "\u7121\u983C\u6F22\u306E\u9769\u515C\u3002\u982D\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u7121\u8CF4\u6F22\u76AE\u9769\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u65E0\u8D56\u6C49\u76AE\u9769\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12020112
+    korean: "\uBB34\uB8B0\uD55C \uAC00\uC8FD \uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Ruffian Leather Armor. Light leather armor protecting the body.
+    japanese: "\u7121\u983C\u6F22\u306E\u9769\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u7121\u8CF4\u6F22\u76AE\u9769\u93A7\u7532\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u65E0\u8D56\u6C49\u76AE\u9769\u94E0\u7532\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12030112
+    korean: "\uBB34\uB8B0\uD55C \uAC00\uC8FD \uC7A5\uAC11. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Ruffian Leather Gloves. Light leather armor protecting the hands.
+    japanese: "\u7121\u983C\u6F22\u306E\u9769\u624B\u888B\u3002\u624B\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u7121\u8CF4\u6F22\u76AE\u9769\u624B\u5957\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u65E0\u8D56\u6C49\u76AE\u9769\u624B\u5957\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12040112
+    korean: "\uBB34\uB8B0\uD55C \uAC00\uC8FD \uAC01\uBC18. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Ruffian Leather Greaves. Light leather armor protecting the legs.
+    japanese: "\u7121\u983C\u6F22\u306E\u9769\u811B\u5F53\u3066\u3002\u811A\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u7121\u8CF4\u6F22\u76AE\u9769\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u65E0\u8D56\u6C49\u76AE\u9769\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12010122
+    korean: "\uC21C\uB840\uC790 \uAC00\uC8FD \uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Pilgrim Leather Helm. Light leather armor protecting the head.
+    japanese: "\u5DE1\u793C\u8005\u306E\u9769\u515C\u3002\u982D\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u671D\u8056\u8005\u76AE\u9769\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u671D\u5723\u8005\u76AE\u9769\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12020122
+    korean: "\uC21C\uB840\uC790 \uAC00\uC8FD \uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Pilgrim Leather Armor. Light leather armor protecting the body.
+    japanese: "\u5DE1\u793C\u8005\u306E\u9769\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u671D\u8056\u8005\u76AE\u9769\u93A7\u7532\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u671D\u5723\u8005\u76AE\u9769\u94E0\u7532\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12030122
+    korean: "\uC21C\uB840\uC790 \uAC00\uC8FD \uC7A5\uAC11. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Pilgrim Leather Gloves. Light leather armor protecting the hands.
+    japanese: "\u5DE1\u793C\u8005\u306E\u9769\u624B\u888B\u3002\u624B\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u671D\u8056\u8005\u76AE\u9769\u624B\u5957\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u671D\u5723\u8005\u76AE\u9769\u624B\u5957\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12040122
+    korean: "\uC21C\uB840\uC790 \uAC00\uC8FD \uAC01\uBC18. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uAC00\uBCBC\uC6B4 \uAC00\uC8FD \uBC29\uC5B4\uAD6C."
+    english: Pilgrim Leather Greaves. Light leather armor protecting the legs.
+    japanese: "\u5DE1\u793C\u8005\u306E\u9769\u811B\u5F53\u3066\u3002\u811A\u3092\u5B88\u308B\u8EFD\u3044\u9769\u9632\u5177\u3002"
+    chineseT: "\u671D\u8056\u8005\u76AE\u9769\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u8F15\u4FBF\u76AE\u7532\u3002"
+    chineseS: "\u671D\u5723\u8005\u76AE\u9769\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u8F7B\u4FBF\u76AE\u7532\u3002"
+  - index: 12010132
+    korean: "\uBCD1\uC0AC \uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Soldier Helm. Sturdy metal armor protecting the head.
+    japanese: "\u5175\u58EB\u306E\u515C\u3002\u982D\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u58EB\u5175\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u58EB\u5175\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12020132
+    korean: "\uBCD1\uC0AC \uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Soldier Armor. Sturdy metal armor protecting the body.
+    japanese: "\u5175\u58EB\u306E\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u58EB\u5175\u93A7\u7532\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u58EB\u5175\u94E0\u7532\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12030132
+    korean: "\uBCD1\uC0AC \uAC74\uD2C0\uB9BF. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Soldier Gauntlets. Sturdy metal armor protecting the hands.
+    japanese: "\u5175\u58EB\u306E\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8\u3002\u624B\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u58EB\u5175\u8B77\u624B\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u58EB\u5175\u62A4\u624B\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12040132
+    korean: "\uBCD1\uC0AC \uADF8\uB9AC\uBE0C. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Soldier Greaves. Sturdy metal armor protecting the legs.
+    japanese: "\u5175\u58EB\u306E\u30B0\u30EA\u30FC\u30D6\u3002\u811A\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u58EB\u5175\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u58EB\u5175\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12010142
+    korean: "\uC6A9\uBCD1 \uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Mercenary Helm. Sturdy metal armor protecting the head.
+    japanese: "\u50AD\u5175\u306E\u515C\u3002\u982D\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u50AD\u5175\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u4F63\u5175\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12020142
+    korean: "\uC6A9\uBCD1 \uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Mercenary Armor. Sturdy metal armor protecting the body.
+    japanese: "\u50AD\u5175\u306E\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u50AD\u5175\u93A7\u7532\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u4F63\u5175\u94E0\u7532\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12030142
+    korean: "\uC6A9\uBCD1 \uAC74\uD2C0\uB9BF. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Mercenary Gauntlets. Sturdy metal armor protecting the hands.
+    japanese: "\u50AD\u5175\u306E\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8\u3002\u624B\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u50AD\u5175\u8B77\u624B\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u4F63\u5175\u62A4\u624B\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12040142
+    korean: "\uC6A9\uBCD1 \uADF8\uB9AC\uBE0C. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Mercenary Greaves. Sturdy metal armor protecting the legs.
+    japanese: "\u50AD\u5175\u306E\u30B0\u30EA\u30FC\u30D6\u3002\u811A\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u50AD\u5175\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u4F63\u5175\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12010152
+    korean: "\uACB0\uD22C\uC790 \uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Duelist Helm. Sturdy metal armor protecting the head.
+    japanese: "\u6C7A\u95D8\u8005\u306E\u515C\u3002\u982D\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u6C7A\u9B25\u8005\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u51B3\u6597\u8005\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12020152
+    korean: "\uACB0\uD22C\uC790 \uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Duelist Armor. Sturdy metal armor protecting the body.
+    japanese: "\u6C7A\u95D8\u8005\u306E\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u6C7A\u9B25\u8005\u93A7\u7532\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u51B3\u6597\u8005\u94E0\u7532\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12030152
+    korean: "\uACB0\uD22C\uC790 \uAC74\uD2C0\uB9BF. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Duelist Gauntlets. Sturdy metal armor protecting the hands.
+    japanese: "\u6C7A\u95D8\u8005\u306E\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8\u3002\u624B\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u6C7A\u9B25\u8005\u8B77\u624B\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u51B3\u6597\u8005\u62A4\u624B\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12040152
+    korean: "\uACB0\uD22C\uC790 \uADF8\uB9AC\uBE0C. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Duelist Greaves. Sturdy metal armor protecting the legs.
+    japanese: "\u6C7A\u95D8\u8005\u306E\u30B0\u30EA\u30FC\u30D6\u3002\u811A\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u6C7A\u9B25\u8005\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u51B3\u6597\u8005\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12010162
+    korean: "\uCE5C\uC704\uBCD1 \uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Honor Guard Helm. Sturdy metal armor protecting the head.
+    japanese: "\u89AA\u885B\u5175\u306E\u515C\u3002\u982D\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u89AA\u885B\u5175\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u4EB2\u536B\u5175\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12020162
+    korean: "\uCE5C\uC704\uBCD1 \uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Honor Guard Armor. Sturdy metal armor protecting the body.
+    japanese: "\u89AA\u885B\u5175\u306E\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u89AA\u885B\u5175\u93A7\u7532\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u4EB2\u536B\u5175\u94E0\u7532\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12030162
+    korean: "\uCE5C\uC704\uBCD1 \uAC74\uD2C0\uB9BF. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Honor Guard Gauntlets. Sturdy metal armor protecting the hands.
+    japanese: "\u89AA\u885B\u5175\u306E\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8\u3002\u624B\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u89AA\u885B\u5175\u8B77\u624B\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u4EB2\u536B\u5175\u62A4\u624B\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12040162
+    korean: "\uCE5C\uC704\uBCD1 \uADF8\uB9AC\uBE0C. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Honor Guard Greaves. Sturdy metal armor protecting the legs.
+    japanese: "\u89AA\u885B\u5175\u306E\u30B0\u30EA\u30FC\u30D6\u3002\u811A\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u89AA\u885B\u5175\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u4EB2\u536B\u5175\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12010172
+    korean: "\uBC29\uD328\uBCD1 \uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Shield Soldier Helm. Sturdy metal armor protecting the head.
+    japanese: "\u76FE\u5175\u306E\u515C\u3002\u982D\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u76FE\u5175\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u76FE\u5175\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12020172
+    korean: "\uBC29\uD328\uBCD1 \uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Shield Soldier Armor. Sturdy metal armor protecting the body.
+    japanese: "\u76FE\u5175\u306E\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u76FE\u5175\u93A7\u7532\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u76FE\u5175\u94E0\u7532\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12030172
+    korean: "\uBC29\uD328\uBCD1 \uAC74\uD2C0\uB9BF. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Shield Soldier Gauntlets. Sturdy metal armor protecting the hands.
+    japanese: "\u76FE\u5175\u306E\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8\u3002\u624B\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u76FE\u5175\u8B77\u624B\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u76FE\u5175\u62A4\u624B\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12040172
+    korean: "\uBC29\uD328\uBCD1 \uADF8\uB9AC\uBE0C. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Shield Soldier Greaves. Sturdy metal armor protecting the legs.
+    japanese: "\u76FE\u5175\u306E\u30B0\u30EA\u30FC\u30D6\u3002\u811A\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u76FE\u5175\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u76FE\u5175\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12010182
+    korean: "\uC57C\uC778 \uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Wildling Helm. Sturdy metal armor protecting the head.
+    japanese: "\u91CE\u4EBA\u306E\u515C\u3002\u982D\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u91CE\u4EBA\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u91CE\u4EBA\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12020182
+    korean: "\uC57C\uC778 \uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Wildling Armor. Sturdy metal armor protecting the body.
+    japanese: "\u91CE\u4EBA\u306E\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u91CE\u4EBA\u93A7\u7532\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u91CE\u4EBA\u94E0\u7532\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12030182
+    korean: "\uC57C\uC778 \uAC74\uD2C0\uB9BF. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Wildling Gauntlets. Sturdy metal armor protecting the hands.
+    japanese: "\u91CE\u4EBA\u306E\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8\u3002\u624B\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u91CE\u4EBA\u8B77\u624B\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u91CE\u4EBA\u62A4\u624B\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12040182
+    korean: "\uC57C\uC778 \uADF8\uB9AC\uBE0C. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uACAC\uACE0\uD55C \uAE08\uC18D \uBC29\uC5B4\uAD6C."
+    english: Wildling Greaves. Sturdy metal armor protecting the legs.
+    japanese: "\u91CE\u4EBA\u306E\u30B0\u30EA\u30FC\u30D6\u3002\u811A\u3092\u5B88\u308B\u9811\u4E08\u306A\u91D1\u5C5E\u9632\u5177\u3002"
+    chineseT: "\u91CE\u4EBA\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u5805\u56FA\u91D1\u5C6C\u7532\u3002"
+    chineseS: "\u91CE\u4EBA\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u575A\u56FA\u91D1\u5C5E\u7532\u3002"
+  - index: 12010192
+    korean: "\uAC15\uCCA0 \uAE30\uC0AC \uB300\uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Steel Knight Great Helm. Heavy plate armor protecting the head.
+    japanese: "\u92FC\u9244\u9A0E\u58EB\u306E\u5927\u515C\u3002\u982D\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u92FC\u9435\u9A0E\u58EB\u5927\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u94A2\u94C1\u9A91\u58EB\u5927\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12020192
+    korean: "\uAC15\uCCA0 \uAE30\uC0AC \uC911\uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Steel Knight Heavy Armor. Heavy plate armor protecting the body.
+    japanese: "\u92FC\u9244\u9A0E\u58EB\u306E\u91CD\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u92FC\u9435\u9A0E\u58EB\u91CD\u93A7\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u94A2\u94C1\u9A91\u58EB\u91CD\u94E0\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12030192
+    korean: "\uAC15\uCCA0 \uAE30\uC0AC \uB300\uAC74\uD2C0\uB9BF. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Steel Knight Great Gauntlets. Heavy plate armor protecting the hands.
+    japanese: "\u92FC\u9244\u9A0E\u58EB\u306E\u5927\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8\u3002\u624B\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u92FC\u9435\u9A0E\u58EB\u5927\u8B77\u624B\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u94A2\u94C1\u9A91\u58EB\u5927\u62A4\u624B\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12040192
+    korean: "\uAC15\uCCA0 \uAE30\uC0AC \uB300\uADF8\uB9AC\uBE0C. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Steel Knight Great Greaves. Heavy plate armor protecting the legs.
+    japanese: "\u92FC\u9244\u9A0E\u58EB\u306E\u5927\u30B0\u30EA\u30FC\u30D6\u3002\u811A\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u92FC\u9435\u9A0E\u58EB\u5927\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u94A2\u94C1\u9A91\u58EB\u5927\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12010202
+    korean: "\uC218\uD638 \uAE30\uC0AC \uB300\uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Guardian Knight Great Helm. Heavy plate armor protecting the head.
+    japanese: "\u5B88\u8B77\u9A0E\u58EB\u306E\u5927\u515C\u3002\u982D\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u5B88\u8B77\u9A0E\u58EB\u5927\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u5B88\u62A4\u9A91\u58EB\u5927\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12020202
+    korean: "\uC218\uD638 \uAE30\uC0AC \uC911\uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Guardian Knight Heavy Armor. Heavy plate armor protecting the body.
+    japanese: "\u5B88\u8B77\u9A0E\u58EB\u306E\u91CD\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u5B88\u8B77\u9A0E\u58EB\u91CD\u93A7\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u5B88\u62A4\u9A91\u58EB\u91CD\u94E0\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12030202
+    korean: "\uC218\uD638 \uAE30\uC0AC \uB300\uAC74\uD2C0\uB9BF. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Guardian Knight Great Gauntlets. Heavy plate armor protecting the hands.
+    japanese: "\u5B88\u8B77\u9A0E\u58EB\u306E\u5927\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8\u3002\u624B\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u5B88\u8B77\u9A0E\u58EB\u5927\u8B77\u624B\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u5B88\u62A4\u9A91\u58EB\u5927\u62A4\u624B\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12040202
+    korean: "\uC218\uD638 \uAE30\uC0AC \uB300\uADF8\uB9AC\uBE0C. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Guardian Knight Great Greaves. Heavy plate armor protecting the legs.
+    japanese: "\u5B88\u8B77\u9A0E\u58EB\u306E\u5927\u30B0\u30EA\u30FC\u30D6\u3002\u811A\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u5B88\u8B77\u9A0E\u58EB\u5927\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u5B88\u62A4\u9A91\u58EB\u5927\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12010212
+    korean: "\uC911\uC7A5 \uAE30\uC0AC \uB300\uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Heavy Knight Great Helm. Heavy plate armor protecting the head.
+    japanese: "\u91CD\u88C5\u9A0E\u58EB\u306E\u5927\u515C\u3002\u982D\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u91CD\u88DD\u9A0E\u58EB\u5927\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u91CD\u88C5\u9A91\u58EB\u5927\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12020212
+    korean: "\uC911\uC7A5 \uAE30\uC0AC \uC911\uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Heavy Knight Heavy Armor. Heavy plate armor protecting the body.
+    japanese: "\u91CD\u88C5\u9A0E\u58EB\u306E\u91CD\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u91CD\u88DD\u9A0E\u58EB\u91CD\u93A7\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u91CD\u88C5\u9A91\u58EB\u91CD\u94E0\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12030212
+    korean: "\uC911\uC7A5 \uAE30\uC0AC \uB300\uAC74\uD2C0\uB9BF. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Heavy Knight Great Gauntlets. Heavy plate armor protecting the hands.
+    japanese: "\u91CD\u88C5\u9A0E\u58EB\u306E\u5927\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8\u3002\u624B\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u91CD\u88DD\u9A0E\u58EB\u5927\u8B77\u624B\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u91CD\u88C5\u9A91\u58EB\u5927\u62A4\u624B\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12040212
+    korean: "\uC911\uC7A5 \uAE30\uC0AC \uB300\uADF8\uB9AC\uBE0C. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Heavy Knight Great Greaves. Heavy plate armor protecting the legs.
+    japanese: "\u91CD\u88C5\u9A0E\u58EB\u306E\u5927\u30B0\u30EA\u30FC\u30D6\u3002\u811A\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u91CD\u88DD\u9A0E\u58EB\u5927\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u91CD\u88C5\u9A91\u58EB\u5927\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12010222
+    korean: "\uAC70\uC778 \uBCD1\uC0AC \uB300\uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Giant Soldier Great Helm. Heavy plate armor protecting the head.
+    japanese: "\u5DE8\u4EBA\u5175\u58EB\u306E\u5927\u515C\u3002\u982D\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u5DE8\u4EBA\u58EB\u5175\u5927\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u5DE8\u4EBA\u58EB\u5175\u5927\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12020222
+    korean: "\uAC70\uC778 \uBCD1\uC0AC \uC911\uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Giant Soldier Heavy Armor. Heavy plate armor protecting the body.
+    japanese: "\u5DE8\u4EBA\u5175\u58EB\u306E\u91CD\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u5DE8\u4EBA\u58EB\u5175\u91CD\u93A7\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u5DE8\u4EBA\u58EB\u5175\u91CD\u94E0\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12030222
+    korean: "\uAC70\uC778 \uBCD1\uC0AC \uB300\uAC74\uD2C0\uB9BF. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Giant Soldier Great Gauntlets. Heavy plate armor protecting the hands.
+    japanese: "\u5DE8\u4EBA\u5175\u58EB\u306E\u5927\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8\u3002\u624B\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u5DE8\u4EBA\u58EB\u5175\u5927\u8B77\u624B\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u5DE8\u4EBA\u58EB\u5175\u5927\u62A4\u624B\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12040222
+    korean: "\uAC70\uC778 \uBCD1\uC0AC \uB300\uADF8\uB9AC\uBE0C. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Giant Soldier Great Greaves. Heavy plate armor protecting the legs.
+    japanese: "\u5DE8\u4EBA\u5175\u58EB\u306E\u5927\u30B0\u30EA\u30FC\u30D6\u3002\u811A\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u5DE8\u4EBA\u58EB\u5175\u5927\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u5DE8\u4EBA\u58EB\u5175\u5927\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12010232
+    korean: "\uD669\uAE08 \uC815\uC608 \uB300\uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Golden Elite Great Helm. Heavy plate armor protecting the head.
+    japanese: "\u9EC4\u91D1\u7CBE\u92ED\u306E\u5927\u515C\u3002\u982D\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u9EC3\u91D1\u7CBE\u92B3\u5927\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u9EC4\u91D1\u7CBE\u9510\u5927\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12020232
+    korean: "\uD669\uAE08 \uC815\uC608 \uC911\uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Golden Elite Heavy Armor. Heavy plate armor protecting the body.
+    japanese: "\u9EC4\u91D1\u7CBE\u92ED\u306E\u91CD\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u9EC3\u91D1\u7CBE\u92B3\u91CD\u93A7\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u9EC4\u91D1\u7CBE\u9510\u91CD\u94E0\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12030232
+    korean: "\uD669\uAE08 \uC815\uC608 \uB300\uAC74\uD2C0\uB9BF. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Golden Elite Great Gauntlets. Heavy plate armor protecting the hands.
+    japanese: "\u9EC4\u91D1\u7CBE\u92ED\u306E\u5927\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8\u3002\u624B\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u9EC3\u91D1\u7CBE\u92B3\u5927\u8B77\u624B\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u9EC4\u91D1\u7CBE\u9510\u5927\u62A4\u624B\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12040232
+    korean: "\uD669\uAE08 \uC815\uC608 \uB300\uADF8\uB9AC\uBE0C. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Golden Elite Great Greaves. Heavy plate armor protecting the legs.
+    japanese: "\u9EC4\u91D1\u7CBE\u92ED\u306E\u5927\u30B0\u30EA\u30FC\u30D6\u3002\u811A\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u9EC3\u91D1\u7CBE\u92B3\u5927\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u9EC4\u91D1\u7CBE\u9510\u5927\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12010242
+    korean: "\uD751\uAE30\uC0AC \uB300\uD22C\uAD6C. \uBA38\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Black Knight Great Helm. Heavy plate armor protecting the head.
+    japanese: "\u9ED2\u9A0E\u58EB\u306E\u5927\u515C\u3002\u982D\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u9ED1\u9A0E\u58EB\u5927\u982D\u76D4\u3002\u4FDD\u8B77\u982D\u90E8\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u9ED1\u9A91\u58EB\u5927\u5934\u76D4\u3002\u4FDD\u62A4\u5934\u90E8\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12020242
+    korean: "\uD751\uAE30\uC0AC \uC911\uAC11\uC637. \uBAB8\uD1B5\uC744 \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Black Knight Heavy Armor. Heavy plate armor protecting the body.
+    japanese: "\u9ED2\u9A0E\u58EB\u306E\u91CD\u93A7\u3002\u80F4\u4F53\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u9ED1\u9A0E\u58EB\u91CD\u93A7\u3002\u4FDD\u8B77\u8EAB\u9AD4\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u9ED1\u9A91\u58EB\u91CD\u94E0\u3002\u4FDD\u62A4\u8EAB\u4F53\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12030242
+    korean: "\uD751\uAE30\uC0AC \uB300\uAC74\uD2C0\uB9BF. \uC190\uC744 \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Black Knight Great Gauntlets. Heavy plate armor protecting the hands.
+    japanese: "\u9ED2\u9A0E\u58EB\u306E\u5927\u30AC\u30F3\u30C8\u30EC\u30C3\u30C8\u3002\u624B\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u9ED1\u9A0E\u58EB\u5927\u8B77\u624B\u3002\u4FDD\u8B77\u96D9\u624B\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u9ED1\u9A91\u58EB\u5927\u62A4\u624B\u3002\u4FDD\u62A4\u53CC\u624B\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 12040242
+    korean: "\uD751\uAE30\uC0AC \uB300\uADF8\uB9AC\uBE0C. \uB2E4\uB9AC\uB97C \uBCF4\uD638\uD558\uB294 \uBB35\uC9C1\uD55C \uC911\uC7A5 \uBC29\uC5B4\uAD6C."
+    english: Black Knight Great Greaves. Heavy plate armor protecting the legs.
+    japanese: "\u9ED2\u9A0E\u58EB\u306E\u5927\u30B0\u30EA\u30FC\u30D6\u3002\u811A\u3092\u5B88\u308B\u91CD\u539A\u306A\u91CD\u88C5\u9632\u5177\u3002"
+    chineseT: "\u9ED1\u9A0E\u58EB\u5927\u8B77\u811B\u3002\u4FDD\u8B77\u96D9\u817F\u7684\u539A\u91CD\u91CD\u88DD\u7532\u3002"
+    chineseS: "\u9ED1\u9A91\u58EB\u5927\u62A4\u80EB\u3002\u4FDD\u62A4\u53CC\u817F\u7684\u539A\u91CD\u91CD\u88C5\u7532\u3002"
+  - index: 11010012
+    korean: "\uADE0\uD615 \uC7A1\uD78C \uAC15\uCCA0 \uD55C\uC190\uAC80. \uAE30\uBCF8\uC5D0 \uCDA9\uC2E4\uD55C \uADFC\uC811 \uBB34\uAE30."
+    english: A well-balanced steel one-handed sword. A reliable melee weapon.
+    japanese: "\u5747\u8861\u306E\u53D6\u308C\u305F\u92FC\u306E\u7247\u624B\u5263\u3002\u57FA\u672C\u306B\u5FE0\u5B9F\u306A\u8FD1\u63A5\u6B66\u5668\u3002"
+    chineseT: "\u5E73\u8861\u826F\u597D\u7684\u92FC\u9435\u55AE\u624B\u528D\u3002\u57FA\u672C\u7D2E\u5BE6\u7684\u8FD1\u6230\u6B66\u5668\u3002"
+    chineseS: "\u5E73\u8861\u826F\u597D\u7684\u94A2\u94C1\u5355\u624B\u5251\u3002\u57FA\u672C\u624E\u5B9E\u7684\u8FD1\u6218\u6B66\u5668\u3002"
+  - index: 11010022
+    korean: "\uB9C8\uB825\uC774 \uAE43\uB4E0 \uC9C1\uAC80. \uB9C8\uBC95 \uD53C\uD574\uB97C \uB354\uD55C\uB2E4."
+    english: A straight sword imbued with magic. Adds magic damage.
+    japanese: "\u9B54\u529B\u304C\u5BBF\u3063\u305F\u76F4\u5263\u3002\u9B54\u6CD5\u30C0\u30E1\u30FC\u30B8\u3092\u8FFD\u52A0\u3059\u308B\u3002"
+    chineseT: "\u860A\u542B\u9B54\u529B\u7684\u76F4\u528D\u3002\u9644\u52A0\u9B54\u6CD5\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u9B54\u529B\u7684\u76F4\u5251\u3002\u9644\u52A0\u9B54\u6CD5\u4F24\u5BB3\u3002"
+  - index: 11020012
+    korean: "\uBB35\uC9C1\uD55C \uAC15\uCCA0 \uB9DD\uCE58. \uAC15\uB825\uD55C \uB454\uAE30 \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A heavy steel hammer. Deals powerful blunt damage.
+    japanese: "\u91CD\u539A\u306A\u92FC\u306E\u6226\u939A\u3002\u5F37\u529B\u306A\u6253\u6483\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u539A\u91CD\u7684\u92FC\u9435\u6230\u9318\u3002\u9020\u6210\u5F37\u5927\u7684\u920D\u64CA\u50B7\u5BB3\u3002"
+    chineseS: "\u539A\u91CD\u7684\u94A2\u94C1\u6218\u9524\u3002\u9020\u6210\u5F3A\u5927\u7684\u949D\u51FB\u4F24\u5BB3\u3002"
+  - index: 11030012
+    korean: "\uAE34 \uC0AC\uAC70\uB9AC\uB97C \uAC00\uC9C4 \uAC15\uCCA0 \uCC3D. \uAC70\uB9AC\uB97C \uB450\uACE0 \uACF5\uACA9\uD55C\uB2E4."
+    english: A long-reach steel spear. Attacks from a distance.
+    japanese: "\u9577\u3044\u30EA\u30FC\u30C1\u3092\u6301\u3064\u92FC\u306E\u69CD\u3002\u8DDD\u96E2\u3092\u3068\u3063\u3066\u653B\u6483\u3059\u308B\u3002"
+    chineseT: "\u5C04\u7A0B\u8F03\u9060\u7684\u92FC\u9435\u9577\u69CD\u3002\u53EF\u4FDD\u6301\u8DDD\u96E2\u653B\u64CA\u3002"
+    chineseS: "\u5C04\u7A0B\u8F83\u8FDC\u7684\u94A2\u94C1\u957F\u67AA\u3002\u53EF\u4FDD\u6301\u8DDD\u79BB\u653B\u51FB\u3002"
+  - index: 11040012
+    korean: "\uC0AC\uB0E5\uC5D0 \uC4F0\uC774\uB294 \uD65C. \uC6D0\uAC70\uB9AC\uC5D0\uC11C \uC801\uC744 \uB178\uB9B0\uB2E4."
+    english: A bow used for hunting. Strikes enemies from afar.
+    japanese: "\u72E9\u308A\u306B\u7528\u3044\u308B\u5F13\u3002\u9060\u8DDD\u96E2\u304B\u3089\u6575\u3092\u72D9\u3046\u3002"
+    chineseT: "\u72E9\u7375\u6240\u7528\u4E4B\u5F13\u3002\u53EF\u5F9E\u9060\u8655\u72D9\u64CA\u6575\u4EBA\u3002"
+    chineseS: "\u72E9\u730E\u6240\u7528\u4E4B\u5F13\u3002\u53EF\u4ECE\u8FDC\u5904\u72D9\u51FB\u654C\u4EBA\u3002"
+  - index: 11050012
+    korean: "\uB9C8\uBC95\uC744 \uC2DC\uC804\uD558\uB294 \uC9C0\uD321\uC774. \uB9C8\uB825 \uACF5\uACA9\uC744 \uAC15\uD654\uD55C\uB2E4."
+    english: A staff for casting spells. Enhances magic attacks.
+    japanese: "\u9B54\u6CD5\u3092\u5531\u3048\u308B\u6756\u3002\u9B54\u529B\u653B\u6483\u3092\u5F37\u5316\u3059\u308B\u3002"
+    chineseT: "\u7528\u65BC\u65BD\u5C55\u9B54\u6CD5\u7684\u6CD5\u6756\u3002\u5F37\u5316\u9B54\u529B\u653B\u64CA\u3002"
+    chineseS: "\u7528\u4E8E\u65BD\u5C55\u9B54\u6CD5\u7684\u6CD5\u6756\u3002\u5F3A\u5316\u9B54\u529B\u653B\u51FB\u3002"
+  - index: 11060012
+    korean: "\uC2E0\uC131\uD55C \uD798\uC774 \uAE43\uB4E0 \uBD80\uC801. \uC2E0\uC131 \uB9C8\uBC95\uC744 \uB2E4\uB8EC\uB2E4."
+    english: A seal imbued with sacred power. Wields holy magic.
+    japanese: "\u795E\u8056\u306A\u529B\u304C\u5BBF\u3063\u305F\u8056\u5370\u3002\u795E\u8056\u9B54\u6CD5\u3092\u6271\u3046\u3002"
+    chineseT: "\u860A\u542B\u795E\u8056\u529B\u91CF\u7684\u8056\u5370\u3002\u53EF\u904B\u7528\u795E\u8056\u9B54\u6CD5\u3002"
+    chineseS: "\u8574\u542B\u795E\u5723\u529B\u91CF\u7684\u5723\u5370\u3002\u53EF\u8FD0\u7528\u795E\u5723\u9B54\u6CD5\u3002"
+  - index: 11080012
+    korean: "\uBC29\uC5B4\uC5D0 \uD2B9\uD654\uB41C \uAC15\uCCA0 \uBC29\uD328. \uACF5\uACA9\uC744 \uB9C9\uC544\uB0B8\uB2E4."
+    english: A steel shield specialized for defense. Blocks attacks.
+    japanese: "\u9632\u5FA1\u306B\u7279\u5316\u3057\u305F\u92FC\u306E\u76FE\u3002\u653B\u6483\u3092\u9632\u3050\u3002"
+    chineseT: "\u5C08\u6CE8\u9632\u79A6\u7684\u92FC\u9435\u76FE\u724C\u3002\u53EF\u963B\u64CB\u653B\u64CA\u3002"
+    chineseS: "\u4E13\u6CE8\u9632\u5FA1\u7684\u94A2\u94C1\u76FE\u724C\u3002\u53EF\u963B\u6321\u653B\u51FB\u3002"
+  - index: 11010032
+    korean: "\uD654\uC5FC \uC18D\uC131\uC774 \uAE43\uB4E0 \uC9C1\uAC80. \uBD88 \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A straight sword imbued with flame. Deals fire damage.
+    japanese: "\u706B\u708E\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u76F4\u5263\u3002\u706B\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u706B\u7130\u5C6C\u6027\u7684\u76F4\u528D\u3002\u9020\u6210\u706B\u7130\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u706B\u7130\u5C5E\u6027\u7684\u76F4\u5251\u3002\u9020\u6210\u706B\u7130\u4F24\u5BB3\u3002"
+  - index: 11010042
+    korean: "\uB0C9\uAE30 \uC18D\uC131\uC774 \uAE43\uB4E0 \uC9C1\uAC80. \uC5BC\uC74C \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A straight sword imbued with frost. Deals ice damage.
+    japanese: "\u51B7\u6C17\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u76F4\u5263\u3002\u6C37\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u51B7\u6C23\u5C6C\u6027\u7684\u76F4\u528D\u3002\u9020\u6210\u51B0\u51CD\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u51B7\u6C14\u5C5E\u6027\u7684\u76F4\u5251\u3002\u9020\u6210\u51B0\u51BB\u4F24\u5BB3\u3002"
+  - index: 11010052
+    korean: "\uBCBC\uB77D \uC18D\uC131\uC774 \uAE43\uB4E0 \uC9C1\uAC80. \uC804\uACA9 \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A straight sword imbued with lightning. Deals electric damage.
+    japanese: "\u96F7\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u76F4\u5263\u3002\u96FB\u6483\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u96F7\u96FB\u5C6C\u6027\u7684\u76F4\u528D\u3002\u9020\u6210\u96FB\u64CA\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u96F7\u7535\u5C5E\u6027\u7684\u76F4\u5251\u3002\u9020\u6210\u7535\u51FB\u4F24\u5BB3\u3002"
+  - index: 11010062
+    korean: "\uC2E0\uC131 \uC18D\uC131\uC774 \uAE43\uB4E0 \uC9C1\uAC80. \uC2E0\uC131 \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A straight sword imbued with holy. Deals holy damage.
+    japanese: "\u795E\u8056\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u76F4\u5263\u3002\u795E\u8056\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u795E\u8056\u5C6C\u6027\u7684\u76F4\u528D\u3002\u9020\u6210\u795E\u8056\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u795E\u5723\u5C5E\u6027\u7684\u76F4\u5251\u3002\u9020\u6210\u795E\u5723\u4F24\u5BB3\u3002"
+  - index: 11020022
+    korean: "\uD654\uC5FC \uC18D\uC131\uC774 \uAE43\uB4E0 \uC804\uC7C1 \uB9DD\uCE58. \uBD88 \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A war hammer imbued with flame. Deals fire damage.
+    japanese: "\u706B\u708E\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u6226\u939A\u3002\u706B\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u706B\u7130\u5C6C\u6027\u7684\u6230\u939A\u3002\u9020\u6210\u706B\u7130\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u706B\u7130\u5C5E\u6027\u7684\u6218\u9524\u3002\u9020\u6210\u706B\u7130\u4F24\u5BB3\u3002"
+  - index: 11020032
+    korean: "\uB0C9\uAE30 \uC18D\uC131\uC774 \uAE43\uB4E0 \uC804\uC7C1 \uB9DD\uCE58. \uC5BC\uC74C \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A war hammer imbued with frost. Deals ice damage.
+    japanese: "\u51B7\u6C17\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u6226\u939A\u3002\u6C37\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u51B7\u6C23\u5C6C\u6027\u7684\u6230\u939A\u3002\u9020\u6210\u51B0\u51CD\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u51B7\u6C14\u5C5E\u6027\u7684\u6218\u9524\u3002\u9020\u6210\u51B0\u51BB\u4F24\u5BB3\u3002"
+  - index: 11020042
+    korean: "\uBCBC\uB77D \uC18D\uC131\uC774 \uAE43\uB4E0 \uC804\uC7C1 \uB9DD\uCE58. \uC804\uACA9 \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A war hammer imbued with lightning. Deals electric damage.
+    japanese: "\u96F7\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u6226\u939A\u3002\u96FB\u6483\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u96F7\u96FB\u5C6C\u6027\u7684\u6230\u939A\u3002\u9020\u6210\u96FB\u64CA\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u96F7\u7535\u5C5E\u6027\u7684\u6218\u9524\u3002\u9020\u6210\u7535\u51FB\u4F24\u5BB3\u3002"
+  - index: 11020052
+    korean: "\uC2E0\uC131 \uC18D\uC131\uC774 \uAE43\uB4E0 \uC804\uC7C1 \uB9DD\uCE58. \uC2E0\uC131 \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A war hammer imbued with holy. Deals holy damage.
+    japanese: "\u795E\u8056\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u6226\u939A\u3002\u795E\u8056\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u795E\u8056\u5C6C\u6027\u7684\u6230\u939A\u3002\u9020\u6210\u795E\u8056\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u795E\u5723\u5C5E\u6027\u7684\u6218\u9524\u3002\u9020\u6210\u795E\u5723\u4F24\u5BB3\u3002"
+  - index: 11030022
+    korean: "\uD654\uC5FC \uC18D\uC131\uC774 \uAE43\uB4E0 \uCC3D. \uBD88 \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A spear imbued with flame. Deals fire damage.
+    japanese: "\u706B\u708E\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u69CD\u3002\u706B\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u706B\u7130\u5C6C\u6027\u7684\u9577\u69CD\u3002\u9020\u6210\u706B\u7130\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u706B\u7130\u5C5E\u6027\u7684\u957F\u67AA\u3002\u9020\u6210\u706B\u7130\u4F24\u5BB3\u3002"
+  - index: 11030032
+    korean: "\uB0C9\uAE30 \uC18D\uC131\uC774 \uAE43\uB4E0 \uCC3D. \uC5BC\uC74C \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A spear imbued with frost. Deals ice damage.
+    japanese: "\u51B7\u6C17\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u69CD\u3002\u6C37\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u51B7\u6C23\u5C6C\u6027\u7684\u9577\u69CD\u3002\u9020\u6210\u51B0\u51CD\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u51B7\u6C14\u5C5E\u6027\u7684\u957F\u67AA\u3002\u9020\u6210\u51B0\u51BB\u4F24\u5BB3\u3002"
+  - index: 11030042
+    korean: "\uBCBC\uB77D \uC18D\uC131\uC774 \uAE43\uB4E0 \uCC3D. \uC804\uACA9 \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A spear imbued with lightning. Deals electric damage.
+    japanese: "\u96F7\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u69CD\u3002\u96FB\u6483\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u96F7\u96FB\u5C6C\u6027\u7684\u9577\u69CD\u3002\u9020\u6210\u96FB\u64CA\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u96F7\u7535\u5C5E\u6027\u7684\u957F\u67AA\u3002\u9020\u6210\u7535\u51FB\u4F24\u5BB3\u3002"
+  - index: 11030052
+    korean: "\uC2E0\uC131 \uC18D\uC131\uC774 \uAE43\uB4E0 \uCC3D. \uC2E0\uC131 \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A spear imbued with holy. Deals holy damage.
+    japanese: "\u795E\u8056\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u69CD\u3002\u795E\u8056\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u795E\u8056\u5C6C\u6027\u7684\u9577\u69CD\u3002\u9020\u6210\u795E\u8056\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u795E\u5723\u5C5E\u6027\u7684\u957F\u67AA\u3002\u9020\u6210\u795E\u5723\u4F24\u5BB3\u3002"
+  - index: 11040022
+    korean: "\uD654\uC5FC \uC18D\uC131\uC774 \uAE43\uB4E0 \uD65C. \uBD88 \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A bow imbued with flame. Deals fire damage.
+    japanese: "\u706B\u708E\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u5F13\u3002\u706B\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u706B\u7130\u5C6C\u6027\u7684\u5F13\u3002\u9020\u6210\u706B\u7130\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u706B\u7130\u5C5E\u6027\u7684\u5F13\u3002\u9020\u6210\u706B\u7130\u4F24\u5BB3\u3002"
+  - index: 11040032
+    korean: "\uB0C9\uAE30 \uC18D\uC131\uC774 \uAE43\uB4E0 \uD65C. \uC5BC\uC74C \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A bow imbued with frost. Deals ice damage.
+    japanese: "\u51B7\u6C17\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u5F13\u3002\u6C37\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u51B7\u6C23\u5C6C\u6027\u7684\u5F13\u3002\u9020\u6210\u51B0\u51CD\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u51B7\u6C14\u5C5E\u6027\u7684\u5F13\u3002\u9020\u6210\u51B0\u51BB\u4F24\u5BB3\u3002"
+  - index: 11040042
+    korean: "\uBCBC\uB77D \uC18D\uC131\uC774 \uAE43\uB4E0 \uD65C. \uC804\uACA9 \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A bow imbued with lightning. Deals electric damage.
+    japanese: "\u96F7\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u5F13\u3002\u96FB\u6483\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u96F7\u96FB\u5C6C\u6027\u7684\u5F13\u3002\u9020\u6210\u96FB\u64CA\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u96F7\u7535\u5C5E\u6027\u7684\u5F13\u3002\u9020\u6210\u7535\u51FB\u4F24\u5BB3\u3002"
+  - index: 11040052
+    korean: "\uC2E0\uC131 \uC18D\uC131\uC774 \uAE43\uB4E0 \uD65C. \uC2E0\uC131 \uD53C\uD574\uB97C \uC900\uB2E4."
+    english: A bow imbued with holy. Deals holy damage.
+    japanese: "\u795E\u8056\u5C5E\u6027\u304C\u5BBF\u3063\u305F\u5F13\u3002\u795E\u8056\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002"
+    chineseT: "\u860A\u542B\u795E\u8056\u5C6C\u6027\u7684\u5F13\u3002\u9020\u6210\u795E\u8056\u50B7\u5BB3\u3002"
+    chineseS: "\u8574\u542B\u795E\u5723\u5C5E\u6027\u7684\u5F13\u3002\u9020\u6210\u795E\u5723\u4F24\u5BB3\u3002"
+  - index: 20000011
+    korean: "\uC0DD\uBA85\uB825"
+    english: Vigor
+    japanese: "\u751F\u547D\u529B"
+    chineseT: "\u751F\u547D\u529B"
+    chineseS: "\u751F\u547D\u529B"
+  - index: 20000021
+    korean: "\uC815\uC2E0\uB825"
+    english: Mind
+    japanese: "\u7CBE\u795E\u529B"
+    chineseT: "\u7CBE\u795E\u529B"
+    chineseS: "\u7CBE\u795E\u529B"
+  - index: 20000031
+    korean: "\uC9C0\uAD6C\uB825"
+    english: Endurance
+    japanese: "\u6301\u4E45\u529B"
+    chineseT: "\u6301\u4E45\u529B"
+    chineseS: "\u6301\u4E45\u529B"
+  - index: 20000041
+    korean: "\uADFC\uB825"
+    english: Strength
+    japanese: "\u7B4B\u529B"
+    chineseT: "\u7B4B\u529B"
+    chineseS: "\u7B4B\u529B"
+  - index: 20000051
+    korean: "\uAE30\uC220"
+    english: Dexterity
+    japanese: "\u6280\u91CF"
+    chineseT: "\u6280\u5DE7"
+    chineseS: "\u6280\u5DE7"
+  - index: 20000061
+    korean: "\uC9C0\uB825"
+    english: Intelligence
+    japanese: "\u77E5\u529B"
+    chineseT: "\u667A\u529B"
+    chineseS: "\u667A\u529B"
+  - index: 20000071
+    korean: "\uC2E0\uC559"
+    english: Faith
+    japanese: "\u4FE1\u4EF0"
+    chineseT: "\u4FE1\u4EF0"
+    chineseS: "\u4FE1\u4EF0"
+  - index: 20000081
+    korean: HP
+    english: HP
+    japanese: HP
+    chineseT: HP
+    chineseS: HP
+  - index: 20000091
+    korean: FP
+    english: FP
+    japanese: FP
+    chineseT: FP
+    chineseS: FP
+  - index: 20000101
+    korean: "\uC2A4\uD0DC\uBBF8\uB098"
+    english: Stamina
+    japanese: "\u30B9\u30BF\u30DF\u30CA"
+    chineseT: "\u9AD4\u529B"
+    chineseS: "\u4F53\u529B"
+  - index: 20000111
+    korean: "\uC2A4\uD0DC\uBBF8\uB098 \uD68C\uBCF5"
+    english: Stamina Recovery
+    japanese: "\u30B9\u30BF\u30DF\u30CA\u56DE\u5FA9"
+    chineseT: "\u9AD4\u529B\u6062\u5FA9"
+    chineseS: "\u4F53\u529B\u6062\u590D"
+  - index: 20000121
+    korean: "\uBB34\uAC8C"
+    english: Equip Load
+    japanese: "\u91CD\u91CF"
+    chineseT: "\u91CD\u91CF"
+    chineseS: "\u91CD\u91CF"
+  - index: 20000131
+    korean: "\uAE30\uC5B5"
+    english: Memory
+    japanese: "\u8A18\u61B6"
+    chineseT: "\u8A18\u61B6"
+    chineseS: "\u8BB0\u5FC6"
+  - index: 20000141
+    korean: "\uBB3C\uC57D \uBCF4\uC720\uB7C9"
+    english: Potion Charges
+    japanese: "\u85AC\u4FDD\u6709\u91CF"
+    chineseT: "\u85E5\u6C34\u6301\u6709\u91CF"
+    chineseS: "\u836F\u6C34\u6301\u6709\u91CF"
+  - index: 20000151
+    korean: "HP \uBB3C\uC57D \uD68C\uBCF5\uB7C9"
+    english: HP Potion Recovery
+    japanese: "HP\u85AC\u56DE\u5FA9\u91CF"
+    chineseT: "HP\u85E5\u6C34\u6062\u5FA9\u91CF"
+    chineseS: "HP\u836F\u6C34\u6062\u590D\u91CF"
+  - index: 20000161
+    korean: "FP \uBB3C\uC57D \uD68C\uBCF5\uB7C9"
+    english: FP Potion Recovery
+    japanese: "FP\u85AC\u56DE\u5FA9\u91CF"
+    chineseT: "FP\u85E5\u6C34\u6062\u5FA9\u91CF"
+    chineseS: "FP\u836F\u6C34\u6062\u590D\u91CF"
+  - index: 20000171
+    korean: "\uBB3C\uB9AC \uACF5\uACA9\uB825"
+    english: Physical Attack
+    japanese: "\u7269\u7406\u653B\u6483\u529B"
+    chineseT: "\u7269\u7406\u653B\u64CA\u529B"
+    chineseS: "\u7269\u7406\u653B\u51FB\u529B"
+  - index: 20000181
+    korean: "\uCC38\uACA9 \uACF5\uACA9\uB825"
+    english: Slash Attack
+    japanese: "\u65AC\u6483\u653B\u6483\u529B"
+    chineseT: "\u65AC\u64CA\u653B\u64CA\u529B"
+    chineseS: "\u65A9\u51FB\u653B\u51FB\u529B"
+  - index: 20000191
+    korean: "\uAD00\uD1B5 \uACF5\uACA9\uB825"
+    english: Thrust Attack
+    japanese: "\u8CAB\u901A\u653B\u6483\u529B"
+    chineseT: "\u8CAB\u901A\u653B\u64CA\u529B"
+    chineseS: "\u8D2F\u901A\u653B\u51FB\u529B"
+  - index: 20000201
+    korean: "\uD0C0\uACA9 \uACF5\uACA9\uB825"
+    english: Strike Attack
+    japanese: "\u6253\u6483\u653B\u6483\u529B"
+    chineseT: "\u6253\u64CA\u653B\u64CA\u529B"
+    chineseS: "\u6253\u51FB\u653B\u51FB\u529B"
+  - index: 20000211
+    korean: "\uC0AC\uACA9 \uACF5\uACA9\uB825"
+    english: Ranged Attack
+    japanese: "\u5C04\u6483\u653B\u6483\u529B"
+    chineseT: "\u5C04\u64CA\u653B\u64CA\u529B"
+    chineseS: "\u5C04\u51FB\u653B\u51FB\u529B"
+  - index: 20000221
+    korean: "\uB9C8\uB825 \uACF5\uACA9\uB825"
+    english: Magic Attack
+    japanese: "\u9B54\u529B\u653B\u6483\u529B"
+    chineseT: "\u9B54\u529B\u653B\u64CA\u529B"
+    chineseS: "\u9B54\u529B\u653B\u51FB\u529B"
+  - index: 20000231
+    korean: "\uD654\uC5FC \uACF5\uACA9\uB825"
+    english: Fire Attack
+    japanese: "\u706B\u708E\u653B\u6483\u529B"
+    chineseT: "\u706B\u7130\u653B\u64CA\u529B"
+    chineseS: "\u706B\u7130\u653B\u51FB\u529B"
+  - index: 20000241
+    korean: "\uBB3C \uACF5\uACA9\uB825"
+    english: Water Attack
+    japanese: "\u6C34\u653B\u6483\u529B"
+    chineseT: "\u6C34\u653B\u64CA\u529B"
+    chineseS: "\u6C34\u653B\u51FB\u529B"
+  - index: 20000251
+    korean: "\uB1CC\uC804 \uACF5\uACA9\uB825"
+    english: Lightning Attack
+    japanese: "\u96F7\u96FB\u653B\u6483\u529B"
+    chineseT: "\u96F7\u96FB\u653B\u64CA\u529B"
+    chineseS: "\u96F7\u7535\u653B\u51FB\u529B"
+  - index: 20000261
+    korean: "\uC2E0\uC131 \uACF5\uACA9\uB825"
+    english: Holy Attack
+    japanese: "\u795E\u8056\u653B\u6483\u529B"
+    chineseT: "\u795E\u8056\u653B\u64CA\u529B"
+    chineseS: "\u795E\u5723\u653B\u51FB\u529B"
+  - index: 20000271
+    korean: "\uB9C8\uC220 \uBCF4\uC815"
+    english: Sorcery Scaling
+    japanese: "\u9B54\u8853\u88DC\u6B63"
+    chineseT: "\u9B54\u8853\u88DC\u6B63"
+    chineseS: "\u9B54\u672F\u8865\u6B63"
+  - index: 20000281
+    korean: "\uAE30\uC801 \uBCF4\uC815"
+    english: Miracle Scaling
+    japanese: "\u5947\u8DE1\u88DC\u6B63"
+    chineseT: "\u5947\u8E5F\u88DC\u6B63"
+    chineseS: "\u5947\u8FF9\u8865\u6B63"
+  - index: 20000291
+    korean: "\uCE58\uBA85 \uACF5\uACA9\uB825"
+    english: Critical Attack
+    japanese: "\u81F4\u547D\u653B\u6483\u529B"
+    chineseT: "\u81F4\u547D\u653B\u64CA\u529B"
+    chineseS: "\u81F4\u547D\u653B\u51FB\u529B"
+  - index: 20000301
+    korean: "\uADE0\uD615 \uACF5\uACA9\uB825"
+    english: Stagger Buildup
+    japanese: "\u5747\u8861\u653B\u6483\u529B"
+    chineseT: "\u5E73\u8861\u653B\u64CA\u529B"
+    chineseS: "\u5E73\u8861\u653B\u51FB\u529B"
+  - index: 20000311
+    korean: "\uC0C1\uCC98 \uC720\uBC1C"
+    english: Wound Buildup
+    japanese: "\u51FA\u8840\u8A98\u767A"
+    chineseT: "\u6D41\u8840\u7D2F\u7A4D"
+    chineseS: "\u6D41\u8840\u7D2F\u79EF"
+  - index: 20000321
+    korean: "\uC911\uB3C5 \uC720\uBC1C"
+    english: Poison Buildup
+    japanese: "\u6BD2\u8A98\u767A"
+    chineseT: "\u4E2D\u6BD2\u7D2F\u7A4D"
+    chineseS: "\u4E2D\u6BD2\u7D2F\u79EF"
+  - index: 20000331
+    korean: "\uBE59\uACB0 \uC720\uBC1C"
+    english: Frost Buildup
+    japanese: "\u51CD\u7D50\u8A98\u767A"
+    chineseT: "\u51B0\u51CD\u7D2F\u7A4D"
+    chineseS: "\u51B0\u51BB\u7D2F\u79EF"
+  - index: 20000341
+    korean: "\uBB3C\uB9AC \uACF5\uACA9\uB825(%)"
+    english: Physical Attack (%)
+    japanese: "\u7269\u7406\u653B\u6483\u529B(%)"
+    chineseT: "\u7269\u7406\u653B\u64CA\u529B(%)"
+    chineseS: "\u7269\u7406\u653B\u51FB\u529B(%)"
+  - index: 20000351
+    korean: "\uCC38\uACA9 \uACF5\uACA9\uB825(%)"
+    english: Slash Attack (%)
+    japanese: "\u65AC\u6483\u653B\u6483\u529B(%)"
+    chineseT: "\u65AC\u64CA\u653B\u64CA\u529B(%)"
+    chineseS: "\u65A9\u51FB\u653B\u51FB\u529B(%)"
+  - index: 20000361
+    korean: "\uAD00\uD1B5 \uACF5\uACA9\uB825(%)"
+    english: Pierce Attack (%)
+    japanese: "\u8CAB\u901A\u653B\u6483\u529B(%)"
+    chineseT: "\u8CAB\u901A\u653B\u64CA\u529B(%)"
+    chineseS: "\u8D2F\u901A\u653B\u51FB\u529B(%)"
+  - index: 20000371
+    korean: "\uD0C0\uACA9 \uACF5\uACA9\uB825(%)"
+    english: Strike Attack (%)
+    japanese: "\u6253\u6483\u653B\u6483\u529B(%)"
+    chineseT: "\u6253\u64CA\u653B\u64CA\u529B(%)"
+    chineseS: "\u6253\u51FB\u653B\u51FB\u529B(%)"
+  - index: 20000381
+    korean: "\uC0AC\uACA9 \uACF5\uACA9\uB825(%)"
+    english: Ranged Attack (%)
+    japanese: "\u5C04\u6483\u653B\u6483\u529B(%)"
+    chineseT: "\u5C04\u64CA\u653B\u64CA\u529B(%)"
+    chineseS: "\u5C04\u51FB\u653B\u51FB\u529B(%)"
+  - index: 20000391
+    korean: "\uB9C8\uB825 \uACF5\uACA9\uB825(%)"
+    english: Magic Attack (%)
+    japanese: "\u9B54\u529B\u653B\u6483\u529B(%)"
+    chineseT: "\u9B54\u529B\u653B\u64CA\u529B(%)"
+    chineseS: "\u9B54\u529B\u653B\u51FB\u529B(%)"
+  - index: 20000401
+    korean: "\uD654\uC5FC \uACF5\uACA9\uB825(%)"
+    english: Fire Attack (%)
+    japanese: "\u706B\u708E\u653B\u6483\u529B(%)"
+    chineseT: "\u706B\u7130\u653B\u64CA\u529B(%)"
+    chineseS: "\u706B\u7130\u653B\u51FB\u529B(%)"
+  - index: 20000411
+    korean: "\uBB3C \uACF5\uACA9\uB825(%)"
+    english: Water Attack (%)
+    japanese: "\u6C34\u653B\u6483\u529B(%)"
+    chineseT: "\u6C34\u653B\u64CA\u529B(%)"
+    chineseS: "\u6C34\u653B\u51FB\u529B(%)"
+  - index: 20000421
+    korean: "\uB1CC\uC804 \uACF5\uACA9\uB825(%)"
+    english: Lightning Attack (%)
+    japanese: "\u96F7\u96FB\u653B\u6483\u529B(%)"
+    chineseT: "\u96F7\u96FB\u653B\u64CA\u529B(%)"
+    chineseS: "\u96F7\u7535\u653B\u51FB\u529B(%)"
+  - index: 20000431
+    korean: "\uC2E0\uC131 \uACF5\uACA9\uB825(%)"
+    english: Holy Attack (%)
+    japanese: "\u795E\u8056\u653B\u6483\u529B(%)"
+    chineseT: "\u795E\u8056\u653B\u64CA\u529B(%)"
+    chineseS: "\u795E\u5723\u653B\u51FB\u529B(%)"
+  - index: 20000441
+    korean: "\uB9C8\uC220 \uBCF4\uC815(%)"
+    english: Sorcery Scaling (%)
+    japanese: "\u9B54\u8853\u88DC\u6B63(%)"
+    chineseT: "\u9B54\u8853\u88DC\u6B63(%)"
+    chineseS: "\u9B54\u672F\u8865\u6B63(%)"
+  - index: 20000451
+    korean: "\uAE30\uC801 \uBCF4\uC815(%)"
+    english: Miracle Scaling (%)
+    japanese: "\u5947\u8DE1\u88DC\u6B63(%)"
+    chineseT: "\u5947\u8E5F\u88DC\u6B63(%)"
+    chineseS: "\u5947\u8FF9\u8865\u6B63(%)"
+  - index: 20000461
+    korean: "\uCE58\uBA85 \uACF5\uACA9\uB825(%)"
+    english: Critical Attack (%)
+    japanese: "\u81F4\u547D\u653B\u6483\u529B(%)"
+    chineseT: "\u81F4\u547D\u653B\u64CA\u529B(%)"
+    chineseS: "\u81F4\u547D\u653B\u51FB\u529B(%)"
+  - index: 20000471
+    korean: "\uACBD\uC9C1 \uC720\uBC1C(%)"
+    english: Stagger Buildup (%)
+    japanese: "\u602F\u307F\u8A98\u767A(%)"
+    chineseT: "\u786C\u76F4\u7D2F\u7A4D(%)"
+    chineseS: "\u786C\u76F4\u7D2F\u79EF(%)"
+  - index: 20000481
+    korean: "\uAE30\uC808 \uC720\uBC1C(%)"
+    english: Stun Buildup (%)
+    japanese: "\u6C17\u7D76\u8A98\u767A(%)"
+    chineseT: "\u6688\u7729\u7D2F\u7A4D(%)"
+    chineseS: "\u6655\u7729\u7D2F\u79EF(%)"
+  - index: 20000491
+    korean: "\uC0C1\uCC98 \uC720\uBC1C(%)"
+    english: Bleed Buildup (%)
+    japanese: "\u51FA\u8840\u8A98\u767A(%)"
+    chineseT: "\u6D41\u8840\u7D2F\u7A4D(%)"
+    chineseS: "\u6D41\u8840\u7D2F\u79EF(%)"
+  - index: 20000501
+    korean: "\uC911\uB3C5 \uC720\uBC1C(%)"
+    english: Poison Buildup (%)
+    japanese: "\u6BD2\u8A98\u767A(%)"
+    chineseT: "\u4E2D\u6BD2\u7D2F\u7A4D(%)"
+    chineseS: "\u4E2D\u6BD2\u7D2F\u79EF(%)"
+  - index: 20000511
+    korean: "\uBE59\uACB0 \uC720\uBC1C(%)"
+    english: Frostbite Buildup (%)
+    japanese: "\u51CD\u7D50\u8A98\u767A(%)"
+    chineseT: "\u51B0\u51CD\u7D2F\u7A4D(%)"
+    chineseS: "\u51B0\u51BB\u7D2F\u79EF(%)"
+  - index: 20000521
+    korean: "\uBB3C\uB9AC \uACF5\uACA9\uB825 \uBCF4\uC815(%)"
+    english: Physical Attack Boost (%)
+    japanese: "\u7269\u7406\u653B\u6483\u88DC\u6B63(%)"
+    chineseT: "\u7269\u7406\u653B\u64CA\u88DC\u6B63(%)"
+    chineseS: "\u7269\u7406\u653B\u51FB\u8865\u6B63(%)"
+  - index: 20000531
+    korean: "\uB9C8\uB825 \uACF5\uACA9\uB825 \uBCF4\uC815(%)"
+    english: Magic Attack Boost (%)
+    japanese: "\u9B54\u529B\u653B\u6483\u88DC\u6B63(%)"
+    chineseT: "\u9B54\u529B\u653B\u64CA\u88DC\u6B63(%)"
+    chineseS: "\u9B54\u529B\u653B\u51FB\u8865\u6B63(%)"
+  - index: 20000541
+    korean: "\uC18D\uC131 \uACF5\uACA9\uB825 \uBCF4\uC815(%)"
+    english: Elemental Attack Boost (%)
+    japanese: "\u5C5E\u6027\u653B\u6483\u88DC\u6B63(%)"
+    chineseT: "\u5C6C\u6027\u653B\u64CA\u88DC\u6B63(%)"
+    chineseS: "\u5C5E\u6027\u653B\u51FB\u8865\u6B63(%)"
+  - index: 20000551
+    korean: "\uC2E0\uC131 \uACF5\uACA9\uB825 \uBCF4\uC815(%)"
+    english: Holy Attack Boost (%)
+    japanese: "\u795E\u8056\u653B\u6483\u88DC\u6B63(%)"
+    chineseT: "\u795E\u8056\u653B\u64CA\u88DC\u6B63(%)"
+    chineseS: "\u795E\u5723\u653B\u51FB\u8865\u6B63(%)"
+  - index: 20000561
+    korean: "\uBB3C\uB9AC \uD53C\uD574 \uAC10\uC18C\uC728"
+    english: Physical Negation
+    japanese: "\u7269\u7406\u88AB\u5BB3\u6E1B\u5C11\u7387"
+    chineseT: "\u7269\u7406\u50B7\u5BB3\u6E1B\u514D\u7387"
+    chineseS: "\u7269\u7406\u4F24\u5BB3\u51CF\u514D\u7387"
+  - index: 20000571
+    korean: "\uCC38\uACA9 \uD53C\uD574 \uAC10\uC18C\uC728"
+    english: Slash Negation
+    japanese: "\u65AC\u6483\u88AB\u5BB3\u6E1B\u5C11\u7387"
+    chineseT: "\u65AC\u64CA\u50B7\u5BB3\u6E1B\u514D\u7387"
+    chineseS: "\u65A9\u51FB\u4F24\u5BB3\u51CF\u514D\u7387"
+  - index: 20000581
+    korean: "\uAD00\uD1B5 \uD53C\uD574 \uAC10\uC18C\uC728"
+    english: Thrust Negation
+    japanese: "\u8CAB\u901A\u88AB\u5BB3\u6E1B\u5C11\u7387"
+    chineseT: "\u8CAB\u901A\u50B7\u5BB3\u6E1B\u514D\u7387"
+    chineseS: "\u8D2F\u901A\u4F24\u5BB3\u51CF\u514D\u7387"
+  - index: 20000591
+    korean: "\uD0C0\uACA9 \uD53C\uD574 \uAC10\uC18C\uC728"
+    english: Strike Negation
+    japanese: "\u6253\u6483\u88AB\u5BB3\u6E1B\u5C11\u7387"
+    chineseT: "\u6253\u64CA\u50B7\u5BB3\u6E1B\u514D\u7387"
+    chineseS: "\u6253\u51FB\u4F24\u5BB3\u51CF\u514D\u7387"
+  - index: 20000601
+    korean: "\uB9C8\uB825 \uD53C\uD574 \uAC10\uC18C\uC728"
+    english: Magic Negation
+    japanese: "\u9B54\u529B\u88AB\u5BB3\u6E1B\u5C11\u7387"
+    chineseT: "\u9B54\u529B\u50B7\u5BB3\u6E1B\u514D\u7387"
+    chineseS: "\u9B54\u529B\u4F24\u5BB3\u51CF\u514D\u7387"
+  - index: 20000611
+    korean: "\uD654\uC5FC \uD53C\uD574 \uAC10\uC18C\uC728"
+    english: Fire Negation
+    japanese: "\u706B\u708E\u88AB\u5BB3\u6E1B\u5C11\u7387"
+    chineseT: "\u706B\u7130\u50B7\u5BB3\u6E1B\u514D\u7387"
+    chineseS: "\u706B\u7130\u4F24\u5BB3\u51CF\u514D\u7387"
+  - index: 20000621
+    korean: "\uBB3C \uD53C\uD574 \uAC10\uC18C\uC728"
+    english: Water Negation
+    japanese: "\u6C34\u88AB\u5BB3\u6E1B\u5C11\u7387"
+    chineseT: "\u6C34\u50B7\u5BB3\u6E1B\u514D\u7387"
+    chineseS: "\u6C34\u4F24\u5BB3\u51CF\u514D\u7387"
+  - index: 20000631
+    korean: "\uB1CC\uC804 \uD53C\uD574 \uAC10\uC18C\uC728"
+    english: Lightning Negation
+    japanese: "\u96F7\u96FB\u88AB\u5BB3\u6E1B\u5C11\u7387"
+    chineseT: "\u96F7\u96FB\u50B7\u5BB3\u6E1B\u514D\u7387"
+    chineseS: "\u96F7\u7535\u4F24\u5BB3\u51CF\u514D\u7387"
+  - index: 20000641
+    korean: "\uC2E0\uC131 \uD53C\uD574 \uAC10\uC18C\uC728"
+    english: Holy Negation
+    japanese: "\u795E\u8056\u88AB\u5BB3\u6E1B\u5C11\u7387"
+    chineseT: "\u795E\u8056\u50B7\u5BB3\u6E1B\u514D\u7387"
+    chineseS: "\u795E\u5723\u4F24\u5BB3\u51CF\u514D\u7387"
+  - index: 20000651
+    korean: "\uBB3C\uB9AC \uD53C\uD574 \uBC29\uC5B4 \uAC10\uC18C\uC728"
+    english: Guard Physical Negation
+    japanese: "\u7269\u7406\u9632\u5FA1\u6E1B\u5C11\u7387"
+    chineseT: "\u7269\u7406\u9632\u79A6\u6E1B\u514D\u7387"
+    chineseS: "\u7269\u7406\u9632\u5FA1\u51CF\u514D\u7387"
+  - index: 20000661
+    korean: "\uCC38\uACA9 \uD53C\uD574 \uBC29\uC5B4 \uAC10\uC18C\uC728"
+    english: Guard Slash Negation
+    japanese: "\u65AC\u6483\u9632\u5FA1\u6E1B\u5C11\u7387"
+    chineseT: "\u65AC\u64CA\u9632\u79A6\u6E1B\u514D\u7387"
+    chineseS: "\u65A9\u51FB\u9632\u5FA1\u51CF\u514D\u7387"
+  - index: 20000671
+    korean: "\uAD00\uD1B5 \uD53C\uD574 \uBC29\uC5B4 \uAC10\uC18C\uC728"
+    english: Guard Thrust Negation
+    japanese: "\u8CAB\u901A\u9632\u5FA1\u6E1B\u5C11\u7387"
+    chineseT: "\u8CAB\u901A\u9632\u79A6\u6E1B\u514D\u7387"
+    chineseS: "\u8D2F\u901A\u9632\u5FA1\u51CF\u514D\u7387"
+  - index: 20000681
+    korean: "\uD0C0\uACA9 \uD53C\uD574 \uBC29\uC5B4 \uAC10\uC18C\uC728"
+    english: Guard Strike Negation
+    japanese: "\u6253\u6483\u9632\u5FA1\u6E1B\u5C11\u7387"
+    chineseT: "\u6253\u64CA\u9632\u79A6\u6E1B\u514D\u7387"
+    chineseS: "\u6253\u51FB\u9632\u5FA1\u51CF\u514D\u7387"
+  - index: 20000691
+    korean: "\uB9C8\uB825 \uD53C\uD574 \uBC29\uC5B4 \uAC10\uC18C\uC728"
+    english: Guard Magic Negation
+    japanese: "\u9B54\u529B\u9632\u5FA1\u6E1B\u5C11\u7387"
+    chineseT: "\u9B54\u529B\u9632\u79A6\u6E1B\u514D\u7387"
+    chineseS: "\u9B54\u529B\u9632\u5FA1\u51CF\u514D\u7387"
+  - index: 20000701
+    korean: "\uD654\uC5FC \uD53C\uD574 \uBC29\uC5B4 \uAC10\uC18C\uC728"
+    english: Guard Fire Negation
+    japanese: "\u706B\u708E\u9632\u5FA1\u6E1B\u5C11\u7387"
+    chineseT: "\u706B\u7130\u9632\u79A6\u6E1B\u514D\u7387"
+    chineseS: "\u706B\u7130\u9632\u5FA1\u51CF\u514D\u7387"
+  - index: 20000711
+    korean: "\uBB3C \uD53C\uD574 \uBC29\uC5B4 \uAC10\uC18C\uC728"
+    english: Guard Water Negation
+    japanese: "\u6C34\u9632\u5FA1\u6E1B\u5C11\u7387"
+    chineseT: "\u6C34\u9632\u79A6\u6E1B\u514D\u7387"
+    chineseS: "\u6C34\u9632\u5FA1\u51CF\u514D\u7387"
+  - index: 20000721
+    korean: "\uB1CC\uC804 \uD53C\uD574 \uBC29\uC5B4 \uAC10\uC18C\uC728"
+    english: Guard Lightning Negation
+    japanese: "\u96F7\u96FB\u9632\u5FA1\u6E1B\u5C11\u7387"
+    chineseT: "\u96F7\u96FB\u9632\u79A6\u6E1B\u514D\u7387"
+    chineseS: "\u96F7\u7535\u9632\u5FA1\u51CF\u514D\u7387"
+  - index: 20000731
+    korean: "\uC2E0\uC131 \uD53C\uD574 \uBC29\uC5B4 \uAC10\uC18C\uC728"
+    english: Guard Holy Negation
+    japanese: "\u795E\u8056\u9632\u5FA1\u6E1B\u5C11\u7387"
+    chineseT: "\u795E\u8056\u9632\u79A6\u6E1B\u514D\u7387"
+    chineseS: "\u795E\u5723\u9632\u5FA1\u51CF\u514D\u7387"
+  - index: 20000741
+    korean: "\uAC00\uB4DC \uAC15\uB3C4"
+    english: Guard Strength
+    japanese: "\u30AC\u30FC\u30C9\u5F37\u5EA6"
+    chineseT: "\u683C\u64CB\u5F37\u5EA6"
+    chineseS: "\u683C\u6321\u5F3A\u5EA6"
+  - index: 20000751
+    korean: "\uCCD0\uB0B4\uAE30 \uC800\uD56D"
+    english: Parry Threshold
+    japanese: "\u5F3E\u304D\u8010\u6027"
+    chineseT: "\u64A5\u64CB\u6297\u6027"
+    chineseS: "\u62E8\u6321\u6297\u6027"
+  - index: 20000761
+    korean: "\uC778\uB0B4\uB825"
+    english: Stagger Endurance
+    japanese: "\u5FCD\u8010\u529B"
+    chineseT: "\u97CC\u6027"
+    chineseS: "\u97E7\u6027"
+  - index: 20000771
+    korean: "\uAE30\uC808 \uC800\uD56D"
+    english: Stun Resist
+    japanese: "\u6C17\u7D76\u8010\u6027"
+    chineseT: "\u6688\u7729\u6297\u6027"
+    chineseS: "\u6655\u7729\u6297\u6027"
+  - index: 20000781
+    korean: "\uC911\uB3C5 \uC800\uD56D"
+    english: Poison Resist
+    japanese: "\u6BD2\u8010\u6027"
+    chineseT: "\u4E2D\u6BD2\u6297\u6027"
+    chineseS: "\u4E2D\u6BD2\u6297\u6027"
+  - index: 20000791
+    korean: "\uC0C1\uCC98 \uC800\uD56D"
+    english: Wound Resist
+    japanese: "\u51FA\u8840\u8010\u6027"
+    chineseT: "\u6D41\u8840\u6297\u6027"
+    chineseS: "\u6D41\u8840\u6297\u6027"
+  - index: 20000801
+    korean: "\uBE59\uACB0 \uC800\uD56D"
+    english: Frost Resist
+    japanese: "\u51CD\u7D50\u8010\u6027"
+    chineseT: "\u51B0\u51CD\u6297\u6027"
+    chineseS: "\u51B0\u51BB\u6297\u6027"
+  - index: 20000811
+    korean: HP(%)
+    english: HP (%)
+    japanese: HP(%)
+    chineseT: HP(%)
+    chineseS: HP(%)
+  - index: 20000821
+    korean: FP(%)
+    english: FP (%)
+    japanese: FP(%)
+    chineseT: FP(%)
+    chineseS: FP(%)
+  - index: 20000831
+    korean: "\uC2A4\uD0DC\uBBF8\uB098(%)"
+    english: Stamina (%)
+    japanese: "\u30B9\u30BF\u30DF\u30CA(%)"
+    chineseT: "\u9AD4\u529B(%)"
+    chineseS: "\u4F53\u529B(%)"
+  - index: 20000841
+    korean: "\uBB34\uAC8C(%)"
+    english: Equip Load (%)
+    japanese: "\u91CD\u91CF(%)"
+    chineseT: "\u91CD\u91CF(%)"
+    chineseS: "\u91CD\u91CF(%)"
+  - index: 20000851
+    korean: "\uAC00\uB4DC \uAC15\uB3C4(%)"
+    english: Guard Strength (%)
+    japanese: "\u30AC\u30FC\u30C9\u5F37\u5EA6(%)"
+    chineseT: "\u683C\u64CB\u5F37\u5EA6(%)"
+    chineseS: "\u683C\u6321\u5F3A\u5EA6(%)"
+  - index: 20000861
+    korean: "\uCD5C\uC885 \uD53C\uD574 \uC99D\uAC00(%)"
+    english: Final Damage Up (%)
+    japanese: "\u6700\u7D42\u30C0\u30E1\u30FC\u30B8\u5897\u52A0(%)"
+    chineseT: "\u6700\u7D42\u50B7\u5BB3\u63D0\u5347(%)"
+    chineseS: "\u6700\u7EC8\u4F24\u5BB3\u63D0\u5347(%)"
+  - index: 20000871
+    korean: "\uCD5C\uC885 \uAC10\uC18C\uC728 \uC99D\uAC00(%)"
+    english: Final Reduction Up (%)
+    japanese: "\u6700\u7D42\u6E1B\u5C11\u7387\u5897\u52A0(%)"
+    chineseT: "\u6700\u7D42\u6E1B\u514D\u7387\u63D0\u5347(%)"
+    chineseS: "\u6700\u7EC8\u51CF\u514D\u7387\u63D0\u5347(%)"
+  - index: 20000881
+    korean: "\uD53C\uD574 \uBA74\uC5ED"
+    english: Damage Immunity
+    japanese: "\u30C0\u30E1\u30FC\u30B8\u514D\u75AB"
+    chineseT: "\u50B7\u5BB3\u514D\u75AB"
+    chineseS: "\u4F24\u5BB3\u514D\u75AB"
+  - index: 20000891
+    korean: "\uACBD\uC9C1 \uBA74\uC5ED"
+    english: Stagger Immunity
+    japanese: "\u602F\u307F\u514D\u75AB"
+    chineseT: "\u786C\u76F4\u514D\u75AB"
+    chineseS: "\u786C\u76F4\u514D\u75AB"
+  - index: 20000901
+    korean: "\uAE30\uC808 \uBA74\uC5ED"
+    english: Stun Immunity
+    japanese: "\u6C17\u7D76\u514D\u75AB"
+    chineseT: "\u6688\u7729\u514D\u75AB"
+    chineseS: "\u6655\u7729\u514D\u75AB"
+  - index: 20000911
+    korean: "\uC911\uB3C5 \uBA74\uC5ED"
+    english: Poison Immunity
+    japanese: "\u6BD2\u514D\u75AB"
+    chineseT: "\u4E2D\u6BD2\u514D\u75AB"
+    chineseS: "\u4E2D\u6BD2\u514D\u75AB"
+  - index: 20000921
+    korean: "\uC0C1\uCC98 \uBA74\uC5ED"
+    english: Wound Immunity
+    japanese: "\u51FA\u8840\u514D\u75AB"
+    chineseT: "\u6D41\u8840\u514D\u75AB"
+    chineseS: "\u6D41\u8840\u514D\u75AB"
+  - index: 20000931
+    korean: "\uBE59\uACB0 \uBA74\uC5ED"
+    english: Frost Immunity
+    japanese: "\u51CD\u7D50\u514D\u75AB"
+    chineseT: "\u51B0\u51CD\u514D\u75AB"
+    chineseS: "\u51B0\u51BB\u514D\u75AB"
+  - index: 20000941
+    korean: "\uB3D9\uC791 \uBD88\uAC00"
+    english: Control Disabled
+    japanese: "\u884C\u52D5\u4E0D\u80FD"
+    chineseT: "\u7121\u6CD5\u884C\u52D5"
+    chineseS: "\u65E0\u6CD5\u884C\u52A8"
+  - index: 20000951
+    korean: "\uACF5\uACA9 \uBD88\uAC00"
+    english: Attack Disabled
+    japanese: "\u653B\u6483\u4E0D\u80FD"
+    chineseT: "\u7121\u6CD5\u653B\u64CA"
+    chineseS: "\u65E0\u6CD5\u653B\u51FB"
+  - index: 20000961
+    korean: "\uB9C8\uBC95 \uC0AC\uC6A9 \uBD88\uAC00"
+    english: Magic Disabled
+    japanese: "\u9B54\u6CD5\u4F7F\u7528\u4E0D\u53EF"
+    chineseT: "\u7121\u6CD5\u4F7F\u7528\u9B54\u6CD5"
+    chineseS: "\u65E0\u6CD5\u4F7F\u7528\u9B54\u6CD5"
+  - index: 20000971
+    korean: "\uAE30\uC801 \uC0AC\uC6A9 \uBD88\uAC00"
+    english: Prayer Disabled
+    japanese: "\u5947\u8DE1\u4F7F\u7528\u4E0D\u53EF"
+    chineseT: "\u7121\u6CD5\u4F7F\u7528\u5947\u8E5F"
+    chineseS: "\u65E0\u6CD5\u4F7F\u7528\u5947\u8FF9"
+  - index: 20000981
+    korean: "\uB3CC\uC9C4"
+    english: Dash
+    japanese: "\u7A81\u9032"
+    chineseT: "\u885D\u523A"
+    chineseS: "\u51B2\u523A"
+  - index: 20000991
+    korean: "\uB2F9\uAE30\uAE30"
+    english: Pull
+    japanese: "\u5F15\u304D\u5BC4\u305B"
+    chineseT: "\u62C9\u626F"
+    chineseS: "\u62C9\u626F"
+  - index: 20001001
+    korean: "\uB3C4\uC57D"
+    english: Leap
+    japanese: "\u8DF3\u8E8D"
+    chineseT: "\u8DF3\u8E8D"
+    chineseS: "\u8DF3\u8DC3"
+  - index: 20001011
+    korean: "\uCCD0\uB0B4\uAE30"
+    english: Parry
+    japanese: "\u5F3E\u304D"
+    chineseT: "\u64A5\u64CB"
+    chineseS: "\u62E8\u6321"
+  - index: 20001021
+    korean: "\uD758\uB824\uBCF4\uB0B4\uAE30"
+    english: Deflect
+    japanese: "\u53D7\u3051\u6D41\u3057"
+    chineseT: "\u5378\u529B"
+    chineseS: "\u5378\u529B"
+  - index: 20001031
+    korean: "\uBB3C\uB9AC \uBC18\uC0AC"
+    english: Physical Reflection
+    japanese: "\u7269\u7406\u53CD\u5C04"
+    chineseT: "\u7269\u7406\u53CD\u5C04"
+    chineseS: "\u7269\u7406\u53CD\u5C04"
+  - index: 20001041
+    korean: "\uC18D\uC131 \uBC18\uC0AC"
+    english: Elemental Reflection
+    japanese: "\u5C5E\u6027\u53CD\u5C04"
+    chineseT: "\u5C6C\u6027\u53CD\u5C04"
+    chineseS: "\u5C5E\u6027\u53CD\u5C04"
+  - index: 13010011
+    korean: "\uC911\uB7C9\uC758 \uBC18\uC9C0"
+    english: "EN_\uC911\uB7C9\uC758 \uBC18\uC9C0"
+    japanese: "JP_\uC911\uB7C9\uC758 \uBC18\uC9C0"
+    chineseT: "CT_\uC911\uB7C9\uC758 \uBC18\uC9C0"
+    chineseS: "CS_\uC911\uB7C9\uC758 \uBC18\uC9C0"
+  - index: 13010021
+    korean: "\uCD95\uBCF5\uC758 \uBC18\uC9C0"
+    english: "EN_\uCD95\uBCF5\uC758 \uBC18\uC9C0"
+    japanese: "JP_\uCD95\uBCF5\uC758 \uBC18\uC9C0"
+    chineseT: "CT_\uCD95\uBCF5\uC758 \uBC18\uC9C0"
+    chineseS: "CS_\uCD95\uBCF5\uC758 \uBC18\uC9C0"
+  - index: 13010031
+    korean: "\uBB3C\uB9AC \uD53C\uD574 \uACBD\uAC10\uC758 \uBC18\uC9C0"
+    english: "EN_\uBB3C\uB9AC \uD53C\uD574 \uACBD\uAC10\uC758 \uBC18\uC9C0"
+    japanese: "JP_\uBB3C\uB9AC \uD53C\uD574 \uACBD\uAC10\uC758 \uBC18\uC9C0"
+    chineseT: "CT_\uBB3C\uB9AC \uD53C\uD574 \uACBD\uAC10\uC758 \uBC18\uC9C0"
+    chineseS: "CS_\uBB3C\uB9AC \uD53C\uD574 \uACBD\uAC10\uC758 \uBC18\uC9C0"
+  - index: 13010041
+    korean: "\uC18D\uC131 \uD53C\uD574 \uACBD\uAC10\uC758 \uBC18\uC9C0"
+    english: "EN_\uC18D\uC131 \uD53C\uD574 \uACBD\uAC10\uC758 \uBC18\uC9C0"
+    japanese: "JP_\uC18D\uC131 \uD53C\uD574 \uACBD\uAC10\uC758 \uBC18\uC9C0"
+    chineseT: "CT_\uC18D\uC131 \uD53C\uD574 \uACBD\uAC10\uC758 \uBC18\uC9C0"
+    chineseS: "CS_\uC18D\uC131 \uD53C\uD574 \uACBD\uAC10\uC758 \uBC18\uC9C0"
+  - index: 13010051
+    korean: "\uC0C1\uD0DC \uC774\uC0C1 \uC778\uB0B4\uC758 \uBC18\uC9C0"
+    english: "EN_\uC0C1\uD0DC \uC774\uC0C1 \uC778\uB0B4\uC758 \uBC18\uC9C0"
+    japanese: "JP_\uC0C1\uD0DC \uC774\uC0C1 \uC778\uB0B4\uC758 \uBC18\uC9C0"
+    chineseT: "CT_\uC0C1\uD0DC \uC774\uC0C1 \uC778\uB0B4\uC758 \uBC18\uC9C0"
+    chineseS: "CS_\uC0C1\uD0DC \uC774\uC0C1 \uC778\uB0B4\uC758 \uBC18\uC9C0"
+  - index: 13010061
+    korean: "\uBB3C\uB9AC \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    english: "EN_\uBB3C\uB9AC \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    japanese: "JP_\uBB3C\uB9AC \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    chineseT: "CT_\uBB3C\uB9AC \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    chineseS: "CS_\uBB3C\uB9AC \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+  - index: 13010071
+    korean: "\uB9C8\uB825 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    english: "EN_\uB9C8\uB825 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    japanese: "JP_\uB9C8\uB825 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    chineseT: "CT_\uB9C8\uB825 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    chineseS: "CS_\uB9C8\uB825 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+  - index: 13010081
+    korean: "\uC2E0\uC131 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    english: "EN_\uC2E0\uC131 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    japanese: "JP_\uC2E0\uC131 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    chineseT: "CT_\uC2E0\uC131 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    chineseS: "CS_\uC2E0\uC131 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+  - index: 13010091
+    korean: "\uC18D\uC131 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    english: "EN_\uC18D\uC131 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    japanese: "JP_\uC18D\uC131 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    chineseT: "CT_\uC18D\uC131 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+    chineseS: "CS_\uC18D\uC131 \uD53C\uD574 \uC99D\uAC00\uC758 \uBC18\uC9C0"
+  - index: 13010012
+    korean: "\uCC29\uC6A9 \uAC00\uB2A5\uD55C \uC7A5\uBE44\uC758 \uBB34\uAC8C\uAC00 \uC99D\uAC00\uD55C\uB2E4."
+    english: "EN_\uCC29\uC6A9 \uAC00\uB2A5\uD55C \uC7A5\uBE44\uC758 \uBB34\uAC8C\uAC00 \uC99D\uAC00\uD55C\uB2E4."
+    japanese: "JP_\uCC29\uC6A9 \uAC00\uB2A5\uD55C \uC7A5\uBE44\uC758 \uBB34\uAC8C\uAC00 \uC99D\uAC00\uD55C\uB2E4."
+    chineseT: "CT_\uCC29\uC6A9 \uAC00\uB2A5\uD55C \uC7A5\uBE44\uC758 \uBB34\uAC8C\uAC00 \uC99D\uAC00\uD55C\uB2E4."
+    chineseS: "CS_\uCC29\uC6A9 \uAC00\uB2A5\uD55C \uC7A5\uBE44\uC758 \uBB34\uAC8C\uAC00 \uC99D\uAC00\uD55C\uB2E4."
+  - index: 13010022
+    korean: "\uCCB4\uB825\uACFC \uC2A4\uD0DC\uBBF8\uB098, \uC9D1\uC911\uB825\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    english: "EN_\uCCB4\uB825\uACFC \uC2A4\uD0DC\uBBF8\uB098, \uC9D1\uC911\uB825\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    japanese: "JP_\uCCB4\uB825\uACFC \uC2A4\uD0DC\uBBF8\uB098, \uC9D1\uC911\uB825\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseT: "CT_\uCCB4\uB825\uACFC \uC2A4\uD0DC\uBBF8\uB098, \uC9D1\uC911\uB825\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseS: "CS_\uCCB4\uB825\uACFC \uC2A4\uD0DC\uBBF8\uB098, \uC9D1\uC911\uB825\uC774 \uC99D\uAC00\uD55C\uB2E4."
+  - index: 13010032
+    korean: "\uBB3C\uB9AC \uD53C\uD574 \uAC10\uC18C\uC728\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    english: "EN_\uBB3C\uB9AC \uD53C\uD574 \uAC10\uC18C\uC728\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    japanese: "JP_\uBB3C\uB9AC \uD53C\uD574 \uAC10\uC18C\uC728\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseT: "CT_\uBB3C\uB9AC \uD53C\uD574 \uAC10\uC18C\uC728\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseS: "CS_\uBB3C\uB9AC \uD53C\uD574 \uAC10\uC18C\uC728\uC774 \uC99D\uAC00\uD55C\uB2E4."
+  - index: 13010042
+    korean: "\uC18D\uC131 \uD53C\uD574 \uAC10\uC18C\uC728\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    english: "EN_\uC18D\uC131 \uD53C\uD574 \uAC10\uC18C\uC728\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    japanese: "JP_\uC18D\uC131 \uD53C\uD574 \uAC10\uC18C\uC728\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseT: "CT_\uC18D\uC131 \uD53C\uD574 \uAC10\uC18C\uC728\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseS: "CS_\uC18D\uC131 \uD53C\uD574 \uAC10\uC18C\uC728\uC774 \uC99D\uAC00\uD55C\uB2E4."
+  - index: 13010052
+    korean: "\uC0C1\uD0DC \uC774\uC0C1 \uC800\uD56D\uB825\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    english: "EN_\uC0C1\uD0DC \uC774\uC0C1 \uC800\uD56D\uB825\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    japanese: "JP_\uC0C1\uD0DC \uC774\uC0C1 \uC800\uD56D\uB825\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseT: "CT_\uC0C1\uD0DC \uC774\uC0C1 \uC800\uD56D\uB825\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseS: "CS_\uC0C1\uD0DC \uC774\uC0C1 \uC800\uD56D\uB825\uC774 \uC99D\uAC00\uD55C\uB2E4."
+  - index: 13010062
+    korean: "\uBB3C\uB9AC \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    english: "EN_\uBB3C\uB9AC \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    japanese: "JP_\uBB3C\uB9AC \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseT: "CT_\uBB3C\uB9AC \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseS: "CS_\uBB3C\uB9AC \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+  - index: 13010072
+    korean: "\uB9C8\uB825 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    english: "EN_\uB9C8\uB825 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    japanese: "JP_\uB9C8\uB825 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseT: "CT_\uB9C8\uB825 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseS: "CS_\uB9C8\uB825 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+  - index: 13010082
+    korean: "\uC2E0\uC131 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    english: "EN_\uC2E0\uC131 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    japanese: "JP_\uC2E0\uC131 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseT: "CT_\uC2E0\uC131 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseS: "CS_\uC2E0\uC131 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+  - index: 13010092
+    korean: "\uC18D\uC131 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    english: "EN_\uC18D\uC131 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    japanese: "JP_\uC18D\uC131 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseT: "CT_\uC18D\uC131 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+    chineseS: "CS_\uC18D\uC131 \uD53C\uD574\uB7C9\uC774 \uC99D\uAC00\uD55C\uB2E4."
+  - index: 1010101
+    korean: "\uB3C4\uC801 \uAC80\uBCD1"
+    english: "EN_\uB3C4\uC801 \uAC80\uBCD1"
+    japanese: "JP_\uB3C4\uC801 \uAC80\uBCD1"
+    chineseT: "CT_\uB3C4\uC801 \uAC80\uBCD1"
+    chineseS: "CS_\uB3C4\uC801 \uAC80\uBCD1"
+  - index: 1010201
+    korean: "\uB3C4\uC801 \uCC3D\uBCD1"
+    english: "EN_\uB3C4\uC801 \uCC3D\uBCD1"
+    japanese: "JP_\uB3C4\uC801 \uCC3D\uBCD1"
+    chineseT: "CT_\uB3C4\uC801 \uCC3D\uBCD1"
+    chineseS: "CS_\uB3C4\uC801 \uCC3D\uBCD1"
+  - index: 1010301
+    korean: "\uB3C4\uC801 \uD65C\uBCD1"
+    english: "EN_\uB3C4\uC801 \uD65C\uBCD1"
+    japanese: "JP_\uB3C4\uC801 \uD65C\uBCD1"
+    chineseT: "CT_\uB3C4\uC801 \uD65C\uBCD1"
+    chineseS: "CS_\uB3C4\uC801 \uD65C\uBCD1"
+  - index: 1010401
+    korean: "\uB3C4\uC801 \uAC80\uBCD1"
+    english: "EN_\uB3C4\uC801 \uAC80\uBCD1"
+    japanese: "JP_\uB3C4\uC801 \uAC80\uBCD1"
+    chineseT: "CT_\uB3C4\uC801 \uAC80\uBCD1"
+    chineseS: "CS_\uB3C4\uC801 \uAC80\uBCD1"
+  - index: 1010501
+    korean: "\uB3C4\uC801 \uB300\uC7A5"
+    english: "EN_\uB3C4\uC801 \uB300\uC7A5"
+    japanese: "JP_\uB3C4\uC801 \uB300\uC7A5"
+    chineseT: "CT_\uB3C4\uC801 \uB300\uC7A5"
+    chineseS: "CS_\uB3C4\uC801 \uB300\uC7A5"
+  - index: 1010601
+    korean: "\uC655\uAD6D\uAD70 \uD65C\uBCD1"
+    english: "EN_\uC655\uAD6D\uAD70 \uD65C\uBCD1"
+    japanese: "JP_\uC655\uAD6D\uAD70 \uD65C\uBCD1"
+    chineseT: "CT_\uC655\uAD6D\uAD70 \uD65C\uBCD1"
+    chineseS: "CS_\uC655\uAD6D\uAD70 \uD65C\uBCD1"
+  - index: 1010701
+    korean: "\uC655\uAD6D\uAD70 \uCC3D\uBCD1"
+    english: "EN_\uC655\uAD6D\uAD70 \uCC3D\uBCD1"
+    japanese: "JP_\uC655\uAD6D\uAD70 \uCC3D\uBCD1"
+    chineseT: "CT_\uC655\uAD6D\uAD70 \uCC3D\uBCD1"
+    chineseS: "CS_\uC655\uAD6D\uAD70 \uCC3D\uBCD1"
+  - index: 1010801
+    korean: "\uC655\uAD6D\uAD70 \uAC80\uBCD1"
+    english: "EN_\uC655\uAD6D\uAD70 \uAC80\uBCD1"
+    japanese: "JP_\uC655\uAD6D\uAD70 \uAC80\uBCD1"
+    chineseT: "CT_\uC655\uAD6D\uAD70 \uAC80\uBCD1"
+    chineseS: "CS_\uC655\uAD6D\uAD70 \uAC80\uBCD1"
+  - index: 1010901
+    korean: "\uC655\uAD6D\uAD70 \uB300\uC7A5"
+    english: "EN_\uC655\uAD6D\uAD70 \uB300\uC7A5"
+    japanese: "JP_\uC655\uAD6D\uAD70 \uB300\uC7A5"
+    chineseT: "CT_\uC655\uAD6D\uAD70 \uB300\uC7A5"
+    chineseS: "CS_\uC655\uAD6D\uAD70 \uB300\uC7A5"
+  - index: 1011001
+    korean: "\uAE30\uC0AC \uB2E8\uC7A5"
+    english: "EN_\uAE30\uC0AC \uB2E8\uC7A5"
+    japanese: "JP_\uAE30\uC0AC \uB2E8\uC7A5"
+    chineseT: "CT_\uAE30\uC0AC \uB2E8\uC7A5"
+    chineseS: "CS_\uAE30\uC0AC \uB2E8\uC7A5"
+  - index: 1011101
+    korean: "\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+    english: "EN_\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+    japanese: "JP_\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+    chineseT: "CT_\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+    chineseS: "CS_\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+  - index: 1011201
+    korean: "\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+    english: "EN_\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+    japanese: "JP_\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+    chineseT: "CT_\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+    chineseS: "CS_\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+  - index: 1011301
+    korean: "\uC2E0\uC131\uAD6D \uC2E0\uAD00"
+    english: "EN_\uC2E0\uC131\uAD6D \uC2E0\uAD00"
+    japanese: "JP_\uC2E0\uC131\uAD6D \uC2E0\uAD00"
+    chineseT: "CT_\uC2E0\uC131\uAD6D \uC2E0\uAD00"
+    chineseS: "CS_\uC2E0\uC131\uAD6D \uC2E0\uAD00"
+  - index: 1011401
+    korean: "\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+    english: "EN_\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+    japanese: "JP_\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+    chineseT: "CT_\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+    chineseS: "CS_\uC2E0\uC131\uAD6D \uC131\uAE30\uC0AC"
+  - index: 1011501
+    korean: "\uAE30\uC0AC \uB2E8\uC7A5"
+    english: "EN_\uAE30\uC0AC \uB2E8\uC7A5"
+    japanese: "JP_\uAE30\uC0AC \uB2E8\uC7A5"
+    chineseT: "CT_\uAE30\uC0AC \uB2E8\uC7A5"
+    chineseS: "CS_\uAE30\uC0AC \uB2E8\uC7A5"
+  - index: 1011601
+    korean: "\uB9C8\uB3C4\uAD6D \uB9C8\uBC95\uC0AC"
+    english: "EN_\uB9C8\uB3C4\uAD6D \uB9C8\uBC95\uC0AC"
+    japanese: "JP_\uB9C8\uB3C4\uAD6D \uB9C8\uBC95\uC0AC"
+    chineseT: "CT_\uB9C8\uB3C4\uAD6D \uB9C8\uBC95\uC0AC"
+    chineseS: "CS_\uB9C8\uB3C4\uAD6D \uB9C8\uBC95\uC0AC"
+  - index: 1011701
+    korean: "\uB9C8\uB3C4\uAD6D \uB9C8\uBC95\uC0AC"
+    english: "EN_\uB9C8\uB3C4\uAD6D \uB9C8\uBC95\uC0AC"
+    japanese: "JP_\uB9C8\uB3C4\uAD6D \uB9C8\uBC95\uC0AC"
+    chineseT: "CT_\uB9C8\uB3C4\uAD6D \uB9C8\uBC95\uC0AC"
+    chineseS: "CS_\uB9C8\uB3C4\uAD6D \uB9C8\uBC95\uC0AC"
+  - index: 1011801
+    korean: "\uC655\uAD6D\uAD70 \uB300\uC7A5"
+    english: "EN_\uC655\uAD6D\uAD70 \uB300\uC7A5"
+    japanese: "JP_\uC655\uAD6D\uAD70 \uB300\uC7A5"
+    chineseT: "CT_\uC655\uAD6D\uAD70 \uB300\uC7A5"
+    chineseS: "CS_\uC655\uAD6D\uAD70 \uB300\uC7A5"
+  - index: 1011901
+    korean: "\uC655\uAD6D\uAD70 \uAC80\uBCD1"
+    english: "EN_\uC655\uAD6D\uAD70 \uAC80\uBCD1"
+    japanese: "JP_\uC655\uAD6D\uAD70 \uAC80\uBCD1"
+    chineseT: "CT_\uC655\uAD6D\uAD70 \uAC80\uBCD1"
+    chineseS: "CS_\uC655\uAD6D\uAD70 \uAC80\uBCD1"
+  - index: 1012001
+    korean: "\uB300\uB9C8\uB3C4\uC0AC"
+    english: "EN_\uB300\uB9C8\uB3C4\uC0AC"
+    japanese: "JP_\uB300\uB9C8\uB3C4\uC0AC"
+    chineseT: "CT_\uB300\uB9C8\uB3C4\uC0AC"
+    chineseS: "CS_\uB300\uB9C8\uB3C4\uC0AC"
+  - index: 1012101
+    korean: "\uAC1C"
+    english: "EN_\uAC1C"
+    japanese: "JP_\uAC1C"
+    chineseT: "CT_\uAC1C"
+    chineseS: "CS_\uAC1C"
+  - index: 1012201
+    korean: "\uAC1C"
+    english: "EN_\uAC1C"
+    japanese: "JP_\uAC1C"
+    chineseT: "CT_\uAC1C"
+    chineseS: "CS_\uAC1C"
+  - index: 1012301
+    korean: "\uC804\uAC08"
+    english: "EN_\uC804\uAC08"
+    japanese: "JP_\uC804\uAC08"
+    chineseT: "CT_\uC804\uAC08"
+    chineseS: "CS_\uC804\uAC08"
+  - index: 1012401
+    korean: "\uB291\uB300"
+    english: "EN_\uB291\uB300"
+    japanese: "JP_\uB291\uB300"
+    chineseT: "CT_\uB291\uB300"
+    chineseS: "CS_\uB291\uB300"
+  - index: 1012501
+    korean: "\uAC1C"
+    english: "EN_\uAC1C"
+    japanese: "JP_\uAC1C"
+    chineseT: "CT_\uAC1C"
+    chineseS: "CS_\uAC1C"
+  - index: 1012601
+    korean: "\uB291\uB300"
+    english: "EN_\uB291\uB300"
+    japanese: "JP_\uB291\uB300"
+    chineseT: "CT_\uB291\uB300"
+    chineseS: "CS_\uB291\uB300"
+  - index: 1012701
+    korean: "\uC804\uAC08"
+    english: "EN_\uC804\uAC08"
+    japanese: "JP_\uC804\uAC08"
+    chineseT: "CT_\uC804\uAC08"
+    chineseS: "CS_\uC804\uAC08"
+  - index: 1012801
+    korean: "\uB291\uB300"
+    english: "EN_\uB291\uB300"
+    japanese: "JP_\uB291\uB300"
+    chineseT: "CT_\uB291\uB300"
+    chineseS: "CS_\uB291\uB300"
+  - index: 1012901
+    korean: "\uAC1C"
+    english: "EN_\uAC1C"
+    japanese: "JP_\uAC1C"
+    chineseT: "CT_\uAC1C"
+    chineseS: "CS_\uAC1C"
+  - index: 1013001
+    korean: "\uACF0"
+    english: "EN_\uACF0"
+    japanese: "JP_\uACF0"
+    chineseT: "CT_\uACF0"
+    chineseS: "CS_\uACF0"
+  - index: 1013101
+    korean: "\uACF0"
+    english: "EN_\uACF0"
+    japanese: "JP_\uACF0"
+    chineseT: "CT_\uACF0"
+    chineseS: "CS_\uACF0"
+  - index: 1013201
+    korean: "\uB291\uB300"
+    english: "EN_\uB291\uB300"
+    japanese: "JP_\uB291\uB300"
+    chineseT: "CT_\uB291\uB300"
+    chineseS: "CS_\uB291\uB300"
+  - index: 1013301
+    korean: "\uB3C5\uAC70\uBBF8"
+    english: "EN_\uB3C5\uAC70\uBBF8"
+    japanese: "JP_\uB3C5\uAC70\uBBF8"
+    chineseT: "CT_\uB3C5\uAC70\uBBF8"
+    chineseS: "CS_\uB3C5\uAC70\uBBF8"
+  - index: 1013401
+    korean: "\uACF0"
+    english: "EN_\uACF0"
+    japanese: "JP_\uACF0"
+    chineseT: "CT_\uACF0"
+    chineseS: "CS_\uACF0"
+  - index: 1013501
+    korean: "\uC804\uAC08"
+    english: "EN_\uC804\uAC08"
+    japanese: "JP_\uC804\uAC08"
+    chineseT: "CT_\uC804\uAC08"
+    chineseS: "CS_\uC804\uAC08"
+  - index: 1013601
+    korean: "\uB3C5\uAC70\uBBF8"
+    english: "EN_\uB3C5\uAC70\uBBF8"
+    japanese: "JP_\uB3C5\uAC70\uBBF8"
+    chineseT: "CT_\uB3C5\uAC70\uBBF8"
+    chineseS: "CS_\uB3C5\uAC70\uBBF8"
+  - index: 1013701
+    korean: "\uACF0"
+    english: "EN_\uACF0"
+    japanese: "JP_\uACF0"
+    chineseT: "CT_\uACF0"
+    chineseS: "CS_\uACF0"
+  - index: 1013801
+    korean: "\uB3C5\uAC70\uBBF8"
+    english: "EN_\uB3C5\uAC70\uBBF8"
+    japanese: "JP_\uB3C5\uAC70\uBBF8"
+    chineseT: "CT_\uB3C5\uAC70\uBBF8"
+    chineseS: "CS_\uB3C5\uAC70\uBBF8"
+  - index: 1013901
+    korean: "\uACF0"
+    english: "EN_\uACF0"
+    japanese: "JP_\uACF0"
+    chineseT: "CT_\uACF0"
+    chineseS: "CS_\uACF0"
+  - index: 1014001
+    korean: "\uBC31\uD638"
+    english: "EN_\uBC31\uD638"
+    japanese: "JP_\uBC31\uD638"
+    chineseT: "CT_\uBC31\uD638"
+    chineseS: "CS_\uBC31\uD638"
+  - index: 1014101
+    korean: "\uC2AC\uB77C\uC784"
+    english: "EN_\uC2AC\uB77C\uC784"
+    japanese: "JP_\uC2AC\uB77C\uC784"
+    chineseT: "CT_\uC2AC\uB77C\uC784"
+    chineseS: "CS_\uC2AC\uB77C\uC784"
+  - index: 1014201
+    korean: "\uC2AC\uB77C\uC784"
+    english: "EN_\uC2AC\uB77C\uC784"
+    japanese: "JP_\uC2AC\uB77C\uC784"
+    chineseT: "CT_\uC2AC\uB77C\uC784"
+    chineseS: "CS_\uC2AC\uB77C\uC784"
+  - index: 1014301
+    korean: "\uACE8\uB818"
+    english: "EN_\uACE8\uB818"
+    japanese: "JP_\uACE8\uB818"
+    chineseT: "CT_\uACE8\uB818"
+    chineseS: "CS_\uACE8\uB818"
+  - index: 1014401
+    korean: "\uADF8\uB9AC\uD540"
+    english: "EN_\uADF8\uB9AC\uD540"
+    japanese: "JP_\uADF8\uB9AC\uD540"
+    chineseT: "CT_\uADF8\uB9AC\uD540"
+    chineseS: "CS_\uADF8\uB9AC\uD540"
+  - index: 1014501
+    korean: "\uC2AC\uB77C\uC784"
+    english: "EN_\uC2AC\uB77C\uC784"
+    japanese: "JP_\uC2AC\uB77C\uC784"
+    chineseT: "CT_\uC2AC\uB77C\uC784"
+    chineseS: "CS_\uC2AC\uB77C\uC784"
+  - index: 1014601
+    korean: "\uACE8\uB818"
+    english: "EN_\uACE8\uB818"
+    japanese: "JP_\uACE8\uB818"
+    chineseT: "CT_\uACE8\uB818"
+    chineseS: "CS_\uACE8\uB818"
+  - index: 1014701
+    korean: "\uADF8\uB9AC\uD540"
+    english: "EN_\uADF8\uB9AC\uD540"
+    japanese: "JP_\uADF8\uB9AC\uD540"
+    chineseT: "CT_\uADF8\uB9AC\uD540"
+    chineseS: "CS_\uADF8\uB9AC\uD540"
+  - index: 1014801
+    korean: "\uACE8\uB818"
+    english: "EN_\uACE8\uB818"
+    japanese: "JP_\uACE8\uB818"
+    chineseT: "CT_\uACE8\uB818"
+    chineseS: "CS_\uACE8\uB818"
+  - index: 1014901
+    korean: "\uD2B8\uB864"
+    english: "EN_\uD2B8\uB864"
+    japanese: "JP_\uD2B8\uB864"
+    chineseT: "CT_\uD2B8\uB864"
+    chineseS: "CS_\uD2B8\uB864"
+  - index: 1015001
+    korean: "\uC2AC\uB77C\uC784"
+    english: "EN_\uC2AC\uB77C\uC784"
+    japanese: "JP_\uC2AC\uB77C\uC784"
+    chineseT: "CT_\uC2AC\uB77C\uC784"
+    chineseS: "CS_\uC2AC\uB77C\uC784"
+  - index: 1015101
+    korean: "\uD2B8\uB864"
+    english: "EN_\uD2B8\uB864"
+    japanese: "JP_\uD2B8\uB864"
+    chineseT: "CT_\uD2B8\uB864"
+    chineseS: "CS_\uD2B8\uB864"
+  - index: 1015201
+    korean: "\uADF8\uB9AC\uD540"
+    english: "EN_\uADF8\uB9AC\uD540"
+    japanese: "JP_\uADF8\uB9AC\uD540"
+    chineseT: "CT_\uADF8\uB9AC\uD540"
+    chineseS: "CS_\uADF8\uB9AC\uD540"
+  - index: 1015301
+    korean: "\uC545\uB9C8\uBCD1"
+    english: "EN_\uC545\uB9C8\uBCD1"
+    japanese: "JP_\uC545\uB9C8\uBCD1"
+    chineseT: "CT_\uC545\uB9C8\uBCD1"
+    chineseS: "CS_\uC545\uB9C8\uBCD1"
+  - index: 1015401
+    korean: "\uD2B8\uB864"
+    english: "EN_\uD2B8\uB864"
+    japanese: "JP_\uD2B8\uB864"
+    chineseT: "CT_\uD2B8\uB864"
+    chineseS: "CS_\uD2B8\uB864"
+  - index: 1015501
+    korean: "\uACE8\uB818"
+    english: "EN_\uACE8\uB818"
+    japanese: "JP_\uACE8\uB818"
+    chineseT: "CT_\uACE8\uB818"
+    chineseS: "CS_\uACE8\uB818"
+  - index: 1015601
+    korean: "\uC545\uB9C8\uBCD1"
+    english: "EN_\uC545\uB9C8\uBCD1"
+    japanese: "JP_\uC545\uB9C8\uBCD1"
+    chineseT: "CT_\uC545\uB9C8\uBCD1"
+    chineseS: "CS_\uC545\uB9C8\uBCD1"
+  - index: 1015701
+    korean: "\uD2B8\uB864"
+    english: "EN_\uD2B8\uB864"
+    japanese: "JP_\uD2B8\uB864"
+    chineseT: "CT_\uD2B8\uB864"
+    chineseS: "CS_\uD2B8\uB864"
+  - index: 1015801
+    korean: "\uC545\uB9C8\uBCD1"
+    english: "EN_\uC545\uB9C8\uBCD1"
+    japanese: "JP_\uC545\uB9C8\uBCD1"
+    chineseT: "CT_\uC545\uB9C8\uBCD1"
+    chineseS: "CS_\uC545\uB9C8\uBCD1"
+  - index: 1015901
+    korean: "\uC545\uB9C8\uBCD1"
+    english: "EN_\uC545\uB9C8\uBCD1"
+    japanese: "JP_\uC545\uB9C8\uBCD1"
+    chineseT: "CT_\uC545\uB9C8\uBCD1"
+    chineseS: "CS_\uC545\uB9C8\uBCD1"
+  - index: 1016001
+    korean: "\uB370\uBAAC \uB85C\uB4DC"
+    english: "EN_\uB370\uBAAC \uB85C\uB4DC"
+    japanese: "JP_\uB370\uBAAC \uB85C\uB4DC"
+    chineseT: "CT_\uB370\uBAAC \uB85C\uB4DC"
+    chineseS: "CS_\uB370\uBAAC \uB85C\uB4DC"
+  - index: 1016101
+    korean: "\uC2A4\uCF08\uB808\uD1A4"
+    english: "EN_\uC2A4\uCF08\uB808\uD1A4"
+    japanese: "JP_\uC2A4\uCF08\uB808\uD1A4"
+    chineseT: "CT_\uC2A4\uCF08\uB808\uD1A4"
+    chineseS: "CS_\uC2A4\uCF08\uB808\uD1A4"
+  - index: 1016201
+    korean: "\uC2A4\uCF08\uB808\uD1A4"
+    english: "EN_\uC2A4\uCF08\uB808\uD1A4"
+    japanese: "JP_\uC2A4\uCF08\uB808\uD1A4"
+    chineseT: "CT_\uC2A4\uCF08\uB808\uD1A4"
+    chineseS: "CS_\uC2A4\uCF08\uB808\uD1A4"
+  - index: 1016301
+    korean: "\uC880\uBE44"
+    english: "EN_\uC880\uBE44"
+    japanese: "JP_\uC880\uBE44"
+    chineseT: "CT_\uC880\uBE44"
+    chineseS: "CS_\uC880\uBE44"
+  - index: 1016401
+    korean: "\uC2A4\uCF08\uB808\uD1A4"
+    english: "EN_\uC2A4\uCF08\uB808\uD1A4"
+    japanese: "JP_\uC2A4\uCF08\uB808\uD1A4"
+    chineseT: "CT_\uC2A4\uCF08\uB808\uD1A4"
+    chineseS: "CS_\uC2A4\uCF08\uB808\uD1A4"
+  - index: 1016501
+    korean: "\uC880\uBE44"
+    english: "EN_\uC880\uBE44"
+    japanese: "JP_\uC880\uBE44"
+    chineseT: "CT_\uC880\uBE44"
+    chineseS: "CS_\uC880\uBE44"
+  - index: 1016601
+    korean: "\uC880\uBE44"
+    english: "EN_\uC880\uBE44"
+    japanese: "JP_\uC880\uBE44"
+    chineseT: "CT_\uC880\uBE44"
+    chineseS: "CS_\uC880\uBE44"
+  - index: 1016701
+    korean: "\uAD6C\uC6B8"
+    english: "EN_\uAD6C\uC6B8"
+    japanese: "JP_\uAD6C\uC6B8"
+    chineseT: "CT_\uAD6C\uC6B8"
+    chineseS: "CS_\uAD6C\uC6B8"
+  - index: 1016801
+    korean: "\uC880\uBE44"
+    english: "EN_\uC880\uBE44"
+    japanese: "JP_\uC880\uBE44"
+    chineseT: "CT_\uC880\uBE44"
+    chineseS: "CS_\uC880\uBE44"
+  - index: 1016901
+    korean: "\uC2A4\uCF08\uB808\uD1A4"
+    english: "EN_\uC2A4\uCF08\uB808\uD1A4"
+    japanese: "JP_\uC2A4\uCF08\uB808\uD1A4"
+    chineseT: "CT_\uC2A4\uCF08\uB808\uD1A4"
+    chineseS: "CS_\uC2A4\uCF08\uB808\uD1A4"
+  - index: 1017001
+    korean: "\uAD6C\uC6B8"
+    english: "EN_\uAD6C\uC6B8"
+    japanese: "JP_\uAD6C\uC6B8"
+    chineseT: "CT_\uAD6C\uC6B8"
+    chineseS: "CS_\uAD6C\uC6B8"
+  - index: 1017101
+    korean: "\uAD6C\uC6B8"
+    english: "EN_\uAD6C\uC6B8"
+    japanese: "JP_\uAD6C\uC6B8"
+    chineseT: "CT_\uAD6C\uC6B8"
+    chineseS: "CS_\uAD6C\uC6B8"
+  - index: 1017201
+    korean: "\uB9DD\uB839"
+    english: "EN_\uB9DD\uB839"
+    japanese: "JP_\uB9DD\uB839"
+    chineseT: "CT_\uB9DD\uB839"
+    chineseS: "CS_\uB9DD\uB839"
+  - index: 1017301
+    korean: "\uAD6C\uC6B8"
+    english: "EN_\uAD6C\uC6B8"
+    japanese: "JP_\uAD6C\uC6B8"
+    chineseT: "CT_\uAD6C\uC6B8"
+    chineseS: "CS_\uAD6C\uC6B8"
+  - index: 1017401
+    korean: "\uB9AC\uCE58"
+    english: "EN_\uB9AC\uCE58"
+    japanese: "JP_\uB9AC\uCE58"
+    chineseT: "CT_\uB9AC\uCE58"
+    chineseS: "CS_\uB9AC\uCE58"
+  - index: 1017501
+    korean: "\uC880\uBE44"
+    english: "EN_\uC880\uBE44"
+    japanese: "JP_\uC880\uBE44"
+    chineseT: "CT_\uC880\uBE44"
+    chineseS: "CS_\uC880\uBE44"
+  - index: 1017601
+    korean: "\uB9AC\uCE58"
+    english: "EN_\uB9AC\uCE58"
+    japanese: "JP_\uB9AC\uCE58"
+    chineseT: "CT_\uB9AC\uCE58"
+    chineseS: "CS_\uB9AC\uCE58"
+  - index: 1017701
+    korean: "\uB9DD\uB839"
+    english: "EN_\uB9DD\uB839"
+    japanese: "JP_\uB9DD\uB839"
+    chineseT: "CT_\uB9DD\uB839"
+    chineseS: "CS_\uB9DD\uB839"
+  - index: 1017801
+    korean: "\uB9AC\uCE58"
+    english: "EN_\uB9AC\uCE58"
+    japanese: "JP_\uB9AC\uCE58"
+    chineseT: "CT_\uB9AC\uCE58"
+    chineseS: "CS_\uB9AC\uCE58"
+  - index: 1017901
+    korean: "\uB9AC\uCE58"
+    english: "EN_\uB9AC\uCE58"
+    japanese: "JP_\uB9AC\uCE58"
+    chineseT: "CT_\uB9AC\uCE58"
+    chineseS: "CS_\uB9AC\uCE58"
+  - index: 1018001
+    korean: "\uB370\uC2A4 \uB098\uC774\uD2B8"
+    english: "EN_\uB370\uC2A4 \uB098\uC774\uD2B8"
+    japanese: "JP_\uB370\uC2A4 \uB098\uC774\uD2B8"
+    chineseT: "CT_\uB370\uC2A4 \uB098\uC774\uD2B8"
+    chineseS: "CS_\uB370\uC2A4 \uB098\uC774\uD2B8"
+  - index: 1018101
+    korean: "\uBE44\uB8E1"
+    english: "EN_\uBE44\uB8E1"
+    japanese: "JP_\uBE44\uB8E1"
+    chineseT: "CT_\uBE44\uB8E1"
+    chineseS: "CS_\uBE44\uB8E1"
+  - index: 1018201
+    korean: "\uBE44\uB8E1"
+    english: "EN_\uBE44\uB8E1"
+    japanese: "JP_\uBE44\uB8E1"
+    chineseT: "CT_\uBE44\uB8E1"
+    chineseS: "CS_\uBE44\uB8E1"
+  - index: 1018301
+    korean: "\uD654\uC5FC\uB8E1"
+    english: "EN_\uD654\uC5FC\uB8E1"
+    japanese: "JP_\uD654\uC5FC\uB8E1"
+    chineseT: "CT_\uD654\uC5FC\uB8E1"
+    chineseS: "CS_\uD654\uC5FC\uB8E1"
+  - index: 1018401
+    korean: "\uBE44\uB8E1"
+    english: "EN_\uBE44\uB8E1"
+    japanese: "JP_\uBE44\uB8E1"
+    chineseT: "CT_\uBE44\uB8E1"
+    chineseS: "CS_\uBE44\uB8E1"
+  - index: 1018501
+    korean: "\uBE59\uB8E1"
+    english: "EN_\uBE59\uB8E1"
+    japanese: "JP_\uBE59\uB8E1"
+    chineseT: "CT_\uBE59\uB8E1"
+    chineseS: "CS_\uBE59\uB8E1"
+  - index: 1018601
+    korean: "\uD654\uC5FC\uB8E1"
+    english: "EN_\uD654\uC5FC\uB8E1"
+    japanese: "JP_\uD654\uC5FC\uB8E1"
+    chineseT: "CT_\uD654\uC5FC\uB8E1"
+    chineseS: "CS_\uD654\uC5FC\uB8E1"
+  - index: 1018701
+    korean: "\uBE59\uB8E1"
+    english: "EN_\uBE59\uB8E1"
+    japanese: "JP_\uBE59\uB8E1"
+    chineseT: "CT_\uBE59\uB8E1"
+    chineseS: "CS_\uBE59\uB8E1"
+  - index: 1018801
+    korean: "\uB1CC\uB8E1"
+    english: "EN_\uB1CC\uB8E1"
+    japanese: "JP_\uB1CC\uB8E1"
+    chineseT: "CT_\uB1CC\uB8E1"
+    chineseS: "CS_\uB1CC\uB8E1"
+  - index: 1018901
+    korean: "\uD654\uC5FC\uB8E1"
+    english: "EN_\uD654\uC5FC\uB8E1"
+    japanese: "JP_\uD654\uC5FC\uB8E1"
+    chineseT: "CT_\uD654\uC5FC\uB8E1"
+    chineseS: "CS_\uD654\uC5FC\uB8E1"
+  - index: 1019001
+    korean: "\uBE44\uB8E1"
+    english: "EN_\uBE44\uB8E1"
+    japanese: "JP_\uBE44\uB8E1"
+    chineseT: "CT_\uBE44\uB8E1"
+    chineseS: "CS_\uBE44\uB8E1"
+  - index: 1019101
+    korean: "\uB1CC\uB8E1"
+    english: "EN_\uB1CC\uB8E1"
+    japanese: "JP_\uB1CC\uB8E1"
+    chineseT: "CT_\uB1CC\uB8E1"
+    chineseS: "CS_\uB1CC\uB8E1"
+  - index: 1019201
+    korean: "\uBE59\uB8E1"
+    english: "EN_\uBE59\uB8E1"
+    japanese: "JP_\uBE59\uB8E1"
+    chineseT: "CT_\uBE59\uB8E1"
+    chineseS: "CS_\uBE59\uB8E1"
+  - index: 1019301
+    korean: "\uACE0\uB8E1"
+    english: "EN_\uACE0\uB8E1"
+    japanese: "JP_\uACE0\uB8E1"
+    chineseT: "CT_\uACE0\uB8E1"
+    chineseS: "CS_\uACE0\uB8E1"
+  - index: 1019401
+    korean: "\uB1CC\uB8E1"
+    english: "EN_\uB1CC\uB8E1"
+    japanese: "JP_\uB1CC\uB8E1"
+    chineseT: "CT_\uB1CC\uB8E1"
+    chineseS: "CS_\uB1CC\uB8E1"
+  - index: 1019501
+    korean: "\uACE0\uB8E1"
+    english: "EN_\uACE0\uB8E1"
+    japanese: "JP_\uACE0\uB8E1"
+    chineseT: "CT_\uACE0\uB8E1"
+    chineseS: "CS_\uACE0\uB8E1"
+  - index: 1019601
+    korean: "\uC7AC\uC559\uB8E1"
+    english: "EN_\uC7AC\uC559\uB8E1"
+    japanese: "JP_\uC7AC\uC559\uB8E1"
+    chineseT: "CT_\uC7AC\uC559\uB8E1"
+    chineseS: "CS_\uC7AC\uC559\uB8E1"
+  - index: 2000001
+    korean: "\uC815\uBCF4"
+    english: "EN_\uC815\uBCF4"
+    japanese: "JP_\uC815\uBCF4"
+    chineseT: "CT_\uC815\uBCF4"
+    chineseS: "CS_\uC815\uBCF4"
+  - index: 5000101
+    korean: "\uC0CC\uB4DC\uBC31"
+    english: "EN_\uC0CC\uB4DC\uBC31"
+    japanese: "JP_\uC0CC\uB4DC\uBC31"
+    chineseT: "CT_\uC0CC\uB4DC\uBC31"
+    chineseS: "CS_\uC0CC\uB4DC\uBC31"
+  - index: 5000201
+    korean: "\uC6CC\uB9AC\uC5B4"
+    english: "EN_\uC6CC\uB9AC\uC5B4"
+    japanese: "JP_\uC6CC\uB9AC\uC5B4"
+    chineseT: "CT_\uC6CC\uB9AC\uC5B4"
+    chineseS: "CS_\uC6CC\uB9AC\uC5B4"
+  - index: 5000301
+    korean: "\uAC00\uB514\uC5B8"
+    english: "EN_\uAC00\uB514\uC5B8"
+    japanese: "JP_\uAC00\uB514\uC5B8"
+    chineseT: "CT_\uAC00\uB514\uC5B8"
+    chineseS: "CS_\uAC00\uB514\uC5B8"
+  - index: 5000401
+    korean: "\uC544\uCCD0"
+    english: "EN_\uC544\uCCD0"
+    japanese: "JP_\uC544\uCCD0"
+    chineseT: "CT_\uC544\uCCD0"
+    chineseS: "CS_\uC544\uCCD0"
+  - index: 5000501
+    korean: "\uC704\uCE58"
+    english: "EN_\uC704\uCE58"
+    japanese: "JP_\uC704\uCE58"
+    chineseT: "CT_\uC704\uCE58"
+    chineseS: "CS_\uC704\uCE58"
+  - index: 5000601
+    korean: "\uB9E4\uC9C0\uC158"
+    english: "EN_\uB9E4\uC9C0\uC158"
+    japanese: "JP_\uB9E4\uC9C0\uC158"
+    chineseT: "CT_\uB9E4\uC9C0\uC158"
+    chineseS: "CS_\uB9E4\uC9C0\uC158"
+  - index: 5000701
+    korean: "\uD504\uB9AC\uC2A4\uD2B8"
+    english: "EN_\uD504\uB9AC\uC2A4\uD2B8"
+    japanese: "JP_\uD504\uB9AC\uC2A4\uD2B8"
+    chineseT: "CT_\uD504\uB9AC\uC2A4\uD2B8"
+    chineseS: "CS_\uD504\uB9AC\uC2A4\uD2B8"
+  - index: 2000002
+    korean: "\uCE90\uB9AD\uD130 \uC2A4\uD0EF"
+    english: "EN_\uCE90\uB9AD\uD130 \uC2A4\uD0EF"
+    japanese: "JP_\uCE90\uB9AD\uD130 \uC2A4\uD0EF"
+    chineseT: "CT_\uCE90\uB9AD\uD130 \uC2A4\uD0EF"
+    chineseS: "CS_\uCE90\uB9AD\uD130 \uC2A4\uD0EF"
+  - index: 2000003
+    korean: "\uC18C\uC9C0\uD488"
+    english: "EN_\uC18C\uC9C0\uD488"
+    japanese: "JP_\uC18C\uC9C0\uD488"
+    chineseT: "CT_\uC18C\uC9C0\uD488"
+    chineseS: "CS_\uC18C\uC9C0\uD488"
+  - index: 2000004
+    korean: "\uBAAC\uC2A4\uD130 \uC815\uBCF4"
+    english: "EN_\uBAAC\uC2A4\uD130 \uC815\uBCF4"
+    japanese: "JP_\uBAAC\uC2A4\uD130 \uC815\uBCF4"
+    chineseT: "CT_\uBAAC\uC2A4\uD130 \uC815\uBCF4"
+    chineseS: "CS_\uBAAC\uC2A4\uD130 \uC815\uBCF4"
+  - index: 2000005
+    korean: "\uB9F5"
+    english: "EN_\uB9F5"
+    japanese: "JP_\uB9F5"
+    chineseT: "CT_\uB9F5"
+    chineseS: "CS_\uB9F5"
+  - index: 2000006
+    korean: "\uC124\uC815"
+    english: "EN_\uC124\uC815"
+    japanese: "JP_\uC124\uC815"
+    chineseT: "CT_\uC124\uC815"
+    chineseS: "CS_\uC124\uC815"
+  - index: 2000011
+    korean: "\uC7A5\uBE44"
+    english: "EN_\uC7A5\uBE44"
+    japanese: "JP_\uC7A5\uBE44"
+    chineseT: "CT_\uC7A5\uBE44"
+    chineseS: "CS_\uC7A5\uBE44"
+  - index: 2000012
+    korean: "\uB2A5\uB825"
+    english: "EN_\uB2A5\uB825"
+    japanese: "JP_\uB2A5\uB825"
+    chineseT: "CT_\uB2A5\uB825"
+    chineseS: "CS_\uB2A5\uB825"
+  - index: 2000013
+    korean: "\uBB34\uAE30 \uAC15\uD654"
+    english: "EN_\uBB34\uAE30 \uAC15\uD654"
+    japanese: "JP_\uBB34\uAE30 \uAC15\uD654"
+    chineseT: "CT_\uBB34\uAE30 \uAC15\uD654"
+    chineseS: "CS_\uBB34\uAE30 \uAC15\uD654"
+  - index: 2000014
+    korean: "\uC2A4\uD0AC"
+    english: "EN_\uC2A4\uD0AC"
+    japanese: "JP_\uC2A4\uD0AC"
+    chineseT: "CT_\uC2A4\uD0AC"
+    chineseS: "CS_\uC2A4\uD0AC"
+  - index: 2000015
+    korean: "\uC720\uBB3C"
+    english: "EN_\uC720\uBB3C"
+    japanese: "JP_\uC720\uBB3C"
+    chineseT: "CT_\uC720\uBB3C"
+    chineseS: "CS_\uC720\uBB3C"
+  - index: 2000016
+    korean: "\uCCB4\uB825 \uAC15\uD654"
+    english: "EN_\uCCB4\uB825 \uAC15\uD654"
+    japanese: "JP_\uCCB4\uB825 \uAC15\uD654"
+    chineseT: "CT_\uCCB4\uB825 \uAC15\uD654"
+    chineseS: "CS_\uCCB4\uB825 \uAC15\uD654"
+  - index: 2000017
+    korean: "\uC758\uC9C0 \uAC15\uD654"
+    english: "EN_\uC758\uC9C0 \uAC15\uD654"
+    japanese: "JP_\uC758\uC9C0 \uAC15\uD654"
+    chineseT: "CT_\uC758\uC9C0 \uAC15\uD654"
+    chineseS: "CS_\uC758\uC9C0 \uAC15\uD654"
+  - index: 2000018
+    korean: "\uB808\uBCA8\uC5C5"
+    english: "EN_\uB808\uBCA8\uC5C5"
+    japanese: "JP_\uB808\uBCA8\uC5C5"
+    chineseT: "CT_\uB808\uBCA8\uC5C5"
+    chineseS: "CS_\uB808\uBCA8\uC5C5"
+  - index: 2000019
+    korean: "\uBE44\uC5B4 \uC788\uC74C"
+    english: "EN_\uBE44\uC5B4 \uC788\uC74C"
+    japanese: "JP_\uBE44\uC5B4 \uC788\uC74C"
+    chineseT: "CT_\uBE44\uC5B4 \uC788\uC74C"
+    chineseS: "CS_\uBE44\uC5B4 \uC788\uC74C"
+  - index: 2000021
+    korean: HP
+    english: EN_HP
+    japanese: JP_HP
+    chineseT: CT_HP
+    chineseS: CS_HP
+  - index: 2000022
+    korean: FP
+    english: EN_FP
+    japanese: JP_FP
+    chineseT: CT_FP
+    chineseS: CS_FP
+  - index: 2000023
+    korean: "\uACF5\uACA9\uB825"
+    english: "EN_\uACF5\uACA9\uB825"
+    japanese: "JP_\uACF5\uACA9\uB825"
+    chineseT: "CT_\uACF5\uACA9\uB825"
+    chineseS: "CS_\uACF5\uACA9\uB825"
+  - index: 2000024
+    korean: "\uCDA9\uACA9\uB825"
+    english: "EN_\uCDA9\uACA9\uB825"
+    japanese: "JP_\uCDA9\uACA9\uB825"
+    chineseT: "CT_\uCDA9\uACA9\uB825"
+    chineseS: "CS_\uCDA9\uACA9\uB825"
+  - index: 2000025
+    korean: "\uAC10\uC18C\uC728"
+    english: "EN_\uAC10\uC18C\uC728"
+    japanese: "JP_\uAC10\uC18C\uC728"
+    chineseT: "CT_\uAC10\uC18C\uC728"
+    chineseS: "CS_\uAC10\uC18C\uC728"
+  - index: 2000026
+    korean: "\uC18D\uC131 \uAC10\uC18C\uC728"
+    english: "EN_\uC18D\uC131 \uAC10\uC18C\uC728"
+    japanese: "JP_\uC18D\uC131 \uAC10\uC18C\uC728"
+    chineseT: "CT_\uC18D\uC131 \uAC10\uC18C\uC728"
+    chineseS: "CS_\uC18D\uC131 \uAC10\uC18C\uC728"
+  - index: 2000027
+    korean: "\uD798"
+    english: "EN_\uD798"
+    japanese: "JP_\uD798"
+    chineseT: "CT_\uD798"
+    chineseS: "CS_\uD798"
+  - index: 2000028
+    korean: "\uBBFC"
+    english: "EN_\uBBFC"
+    japanese: "JP_\uBBFC"
+    chineseT: "CT_\uBBFC"
+    chineseS: "CS_\uBBFC"
+  - index: 2000031
+    korean: "\uC288\uD37C \uC810\uD504"
+    english: "EN_\uC288\uD37C \uC810\uD504"
+    japanese: "JP_\uC288\uD37C \uC810\uD504"
+    chineseT: "CT_\uC288\uD37C \uC810\uD504"
+    chineseS: "CS_\uC288\uD37C \uC810\uD504"
+  - index: 2000032
+    korean: "\u2191 + \uC2A4\uD0AC. \uC704\uB85C \uCC0C\uB974\uBA70 \uB192\uC774 \uB6F0\uC5B4\uC624\uB978\uB2E4. \uCC9C\uC7A5\uC744 \uBD80\uC220 \uC218 \uC788\uB2E4."
+    english: "EN_\u2191 + \uC2A4\uD0AC. \uC704\uB85C \uCC0C\uB974\uBA70 \uB192\uC774 \uB6F0\uC5B4\uC624\uB978\uB2E4. \uCC9C\uC7A5\uC744 \uBD80\uC220 \uC218 \uC788\uB2E4."
+    japanese: "JP_\u2191 + \uC2A4\uD0AC. \uC704\uB85C \uCC0C\uB974\uBA70 \uB192\uC774 \uB6F0\uC5B4\uC624\uB978\uB2E4. \uCC9C\uC7A5\uC744 \uBD80\uC220 \uC218 \uC788\uB2E4."
+    chineseT: "CT_\u2191 + \uC2A4\uD0AC. \uC704\uB85C \uCC0C\uB974\uBA70 \uB192\uC774 \uB6F0\uC5B4\uC624\uB978\uB2E4. \uCC9C\uC7A5\uC744 \uBD80\uC220 \uC218 \uC788\uB2E4."
+    chineseS: "CS_\u2191 + \uC2A4\uD0AC. \uC704\uB85C \uCC0C\uB974\uBA70 \uB192\uC774 \uB6F0\uC5B4\uC624\uB978\uB2E4. \uCC9C\uC7A5\uC744 \uBD80\uC220 \uC218 \uC788\uB2E4."
+  - index: 2000033
+    korean: "\uD30C\uC1C4"
+    english: "EN_\uD30C\uC1C4"
+    japanese: "JP_\uD30C\uC1C4"
+    chineseT: "CT_\uD30C\uC1C4"
+    chineseS: "CS_\uD30C\uC1C4"
+  - index: 2000034
+    korean: "\uC2A4\uD0AC \uD640\uB4DC. \uD798\uC744 \uBAA8\uC558\uB2E4\uAC00 \uB5BC\uBA74 \uB0B4\uB824\uCE5C\uB2E4. \uB05D\uAE4C\uC9C0 \uBAA8\uC73C\uBA74 \uB2E8\uB2E8\uD55C \uB3CC\uC744 \uBD80\uC21C\uB2E4."
+    english: "EN_\uC2A4\uD0AC \uD640\uB4DC. \uD798\uC744 \uBAA8\uC558\uB2E4\uAC00 \uB5BC\uBA74 \uB0B4\uB824\uCE5C\uB2E4. \uB05D\uAE4C\uC9C0 \uBAA8\uC73C\uBA74 \uB2E8\uB2E8\uD55C \uB3CC\uC744 \uBD80\uC21C\uB2E4."
+    japanese: "JP_\uC2A4\uD0AC \uD640\uB4DC. \uD798\uC744 \uBAA8\uC558\uB2E4\uAC00 \uB5BC\uBA74 \uB0B4\uB824\uCE5C\uB2E4. \uB05D\uAE4C\uC9C0 \uBAA8\uC73C\uBA74 \uB2E8\uB2E8\uD55C \uB3CC\uC744 \uBD80\uC21C\uB2E4."
+    chineseT: "CT_\uC2A4\uD0AC \uD640\uB4DC. \uD798\uC744 \uBAA8\uC558\uB2E4\uAC00 \uB5BC\uBA74 \uB0B4\uB824\uCE5C\uB2E4. \uB05D\uAE4C\uC9C0 \uBAA8\uC73C\uBA74 \uB2E8\uB2E8\uD55C \uB3CC\uC744 \uBD80\uC21C\uB2E4."
+    chineseS: "CS_\uC2A4\uD0AC \uD640\uB4DC. \uD798\uC744 \uBAA8\uC558\uB2E4\uAC00 \uB5BC\uBA74 \uB0B4\uB824\uCE5C\uB2E4. \uB05D\uAE4C\uC9C0 \uBAA8\uC73C\uBA74 \uB2E8\uB2E8\uD55C \uB3CC\uC744 \uBD80\uC21C\uB2E4."
+  - index: 2000035
+    korean: "\uB3CC\uC9C4"
+    english: "EN_\uB3CC\uC9C4"
+    japanese: "JP_\uB3CC\uC9C4"
+    chineseT: "CT_\uB3CC\uC9C4"
+    chineseS: "CS_\uB3CC\uC9C4"
+  - index: 2000036
+    korean: "\u2190\u2192 + \uC2A4\uD0AC. \uBD88\uC744 \uB450\uB974\uACE0 \uC55E\uC73C\uB85C \uB3CC\uC9C4\uD55C\uB2E4. \uB098\uBB34\uB97C \uD0DC\uC6B0\uACE0 \uCCD0\uB0B4\uAE30 \uAD6C\uC870\uBB3C\uC744 \uCE5C\uB2E4."
+    english: "EN_\u2190\u2192 + \uC2A4\uD0AC. \uBD88\uC744 \uB450\uB974\uACE0 \uC55E\uC73C\uB85C \uB3CC\uC9C4\uD55C\uB2E4. \uB098\uBB34\uB97C \uD0DC\uC6B0\uACE0 \uCCD0\uB0B4\uAE30 \uAD6C\uC870\uBB3C\uC744 \uCE5C\uB2E4."
+    japanese: "JP_\u2190\u2192 + \uC2A4\uD0AC. \uBD88\uC744 \uB450\uB974\uACE0 \uC55E\uC73C\uB85C \uB3CC\uC9C4\uD55C\uB2E4. \uB098\uBB34\uB97C \uD0DC\uC6B0\uACE0 \uCCD0\uB0B4\uAE30 \uAD6C\uC870\uBB3C\uC744 \uCE5C\uB2E4."
+    chineseT: "CT_\u2190\u2192 + \uC2A4\uD0AC. \uBD88\uC744 \uB450\uB974\uACE0 \uC55E\uC73C\uB85C \uB3CC\uC9C4\uD55C\uB2E4. \uB098\uBB34\uB97C \uD0DC\uC6B0\uACE0 \uCCD0\uB0B4\uAE30 \uAD6C\uC870\uBB3C\uC744 \uCE5C\uB2E4."
+    chineseS: "CS_\u2190\u2192 + \uC2A4\uD0AC. \uBD88\uC744 \uB450\uB974\uACE0 \uC55E\uC73C\uB85C \uB3CC\uC9C4\uD55C\uB2E4. \uB098\uBB34\uB97C \uD0DC\uC6B0\uACE0 \uCCD0\uB0B4\uAE30 \uAD6C\uC870\uBB3C\uC744 \uCE5C\uB2E4."
+  - index: 2000041
+    korean: "\uC720\uBB3C \uC120\uD0DD"
+    english: "EN_\uC720\uBB3C \uC120\uD0DD"
+    japanese: "JP_\uC720\uBB3C \uC120\uD0DD"
+    chineseT: "CT_\uC720\uBB3C \uC120\uD0DD"
+    chineseS: "CS_\uC720\uBB3C \uC120\uD0DD"
+  - index: 2000042
+    korean: "\uD6A8\uACFC"
+    english: "EN_\uD6A8\uACFC"
+    japanese: "JP_\uD6A8\uACFC"
+    chineseT: "CT_\uD6A8\uACFC"
+    chineseS: "CS_\uD6A8\uACFC"
+  - index: 2000043
+    korean: "\uC7A5\uCC29 \uC911"
+    english: "EN_\uC7A5\uCC29 \uC911"
+    japanese: "JP_\uC7A5\uCC29 \uC911"
+    chineseT: "CT_\uC7A5\uCC29 \uC911"
+    chineseS: "CS_\uC7A5\uCC29 \uC911"
+  - index: 2000051
+    korean: "\uD0A4 \uC544\uC774\uD15C"
+    english: "EN_\uD0A4 \uC544\uC774\uD15C"
+    japanese: "JP_\uD0A4 \uC544\uC774\uD15C"
+    chineseT: "CT_\uD0A4 \uC544\uC774\uD15C"
+    chineseS: "CS_\uD0A4 \uC544\uC774\uD15C"
+  - index: 2000052
+    korean: "\uC18C\uBAA8\uD488"
+    english: "EN_\uC18C\uBAA8\uD488"
+    japanese: "JP_\uC18C\uBAA8\uD488"
+    chineseT: "CT_\uC18C\uBAA8\uD488"
+    chineseS: "CS_\uC18C\uBAA8\uD488"
+  - index: 2000053
+    korean: "\uBB34\uAE30"
+    english: "EN_\uBB34\uAE30"
+    japanese: "JP_\uBB34\uAE30"
+    chineseT: "CT_\uBB34\uAE30"
+    chineseS: "CS_\uBB34\uAE30"
+  - index: 2000061
+    korean: "\uD544\uD130"
+    english: "EN_\uD544\uD130"
+    japanese: "JP_\uD544\uD130"
+    chineseT: "CT_\uD544\uD130"
+    chineseS: "CS_\uD544\uD130"
+  - index: 2000062
+    korean: "\uC2A4\uD14C\uC774\uC9C0 \uC21C"
+    english: "EN_\uC2A4\uD14C\uC774\uC9C0 \uC21C"
+    japanese: "JP_\uC2A4\uD14C\uC774\uC9C0 \uC21C"
+    chineseT: "CT_\uC2A4\uD14C\uC774\uC9C0 \uC21C"
+    chineseS: "CS_\uC2A4\uD14C\uC774\uC9C0 \uC21C"
+  - index: 2000063
+    korean: "\uC774\uB984 \uC21C"
+    english: "EN_\uC774\uB984 \uC21C"
+    japanese: "JP_\uC774\uB984 \uC21C"
+    chineseT: "CT_\uC774\uB984 \uC21C"
+    chineseS: "CS_\uC774\uB984 \uC21C"
+  - index: 2000071
+    korean: "\uD604\uC704\uCE58"
+    english: "EN_\uD604\uC704\uCE58"
+    japanese: "JP_\uD604\uC704\uCE58"
+    chineseT: "CT_\uD604\uC704\uCE58"
+    chineseS: "CS_\uD604\uC704\uCE58"
+  - index: 2000072
+    korean: "\uAE30\uC5B5"
+    english: "EN_\uAE30\uC5B5"
+    japanese: "JP_\uAE30\uC5B5"
+    chineseT: "CT_\uAE30\uC5B5"
+    chineseS: "CS_\uAE30\uC5B5"
+  - index: 2000081
+    korean: "\uAC8C\uC784 \uC124\uC815"
+    english: "EN_\uAC8C\uC784 \uC124\uC815"
+    japanese: "JP_\uAC8C\uC784 \uC124\uC815"
+    chineseT: "CT_\uAC8C\uC784 \uC124\uC815"
+    chineseS: "CS_\uAC8C\uC784 \uC124\uC815"
+  - index: 2000082
+    korean: "\uADF8\uB798\uD53D"
+    english: "EN_\uADF8\uB798\uD53D"
+    japanese: "JP_\uADF8\uB798\uD53D"
+    chineseT: "CT_\uADF8\uB798\uD53D"
+    chineseS: "CS_\uADF8\uB798\uD53D"
+  - index: 2000083
+    korean: "\uC624\uB514\uC624"
+    english: "EN_\uC624\uB514\uC624"
+    japanese: "JP_\uC624\uB514\uC624"
+    chineseT: "CT_\uC624\uB514\uC624"
+    chineseS: "CS_\uC624\uB514\uC624"
+  - index: 2000084
+    korean: "\uC5B8\uC5B4"
+    english: "EN_\uC5B8\uC5B4"
+    japanese: "JP_\uC5B8\uC5B4"
+    chineseT: "CT_\uC5B8\uC5B4"
+    chineseS: "CS_\uC5B8\uC5B4"
+  - index: 2000085
+    korean: "\uAC8C\uC784 \uC885\uB8CC"
+    english: "EN_\uAC8C\uC784 \uC885\uB8CC"
+    japanese: "JP_\uAC8C\uC784 \uC885\uB8CC"
+    chineseT: "CT_\uAC8C\uC784 \uC885\uB8CC"
+    chineseS: "CS_\uAC8C\uC784 \uC885\uB8CC"
+  - index: 2000091
+    korean: "\uC9C4\uB3D9"
+    english: "EN_\uC9C4\uB3D9"
+    japanese: "JP_\uC9C4\uB3D9"
+    chineseT: "CT_\uC9C4\uB3D9"
+    chineseS: "CS_\uC9C4\uB3D9"
+  - index: 2000092
+    korean: "\uD654\uBA74 \uD754\uB4E4\uB9BC"
+    english: "EN_\uD654\uBA74 \uD754\uB4E4\uB9BC"
+    japanese: "JP_\uD654\uBA74 \uD754\uB4E4\uB9BC"
+    chineseT: "CT_\uD654\uBA74 \uD754\uB4E4\uB9BC"
+    chineseS: "CS_\uD654\uBA74 \uD754\uB4E4\uB9BC"
+  - index: 2000093
+    korean: "\uC12C\uAD11 \uC904\uC774\uAE30"
+    english: "EN_\uC12C\uAD11 \uC904\uC774\uAE30"
+    japanese: "JP_\uC12C\uAD11 \uC904\uC774\uAE30"
+    chineseT: "CT_\uC12C\uAD11 \uC904\uC774\uAE30"
+    chineseS: "CS_\uC12C\uAD11 \uC904\uC774\uAE30"
+  - index: 2000094
+    korean: "\uC785\uB825 \uD45C\uC2DC"
+    english: "EN_\uC785\uB825 \uD45C\uC2DC"
+    japanese: "JP_\uC785\uB825 \uD45C\uC2DC"
+    chineseT: "CT_\uC785\uB825 \uD45C\uC2DC"
+    chineseS: "CS_\uC785\uB825 \uD45C\uC2DC"
+  - index: 2000095
+    korean: "\uD0A4 \uBC30\uCE58"
+    english: "EN_\uD0A4 \uBC30\uCE58"
+    japanese: "JP_\uD0A4 \uBC30\uCE58"
+    chineseT: "CT_\uD0A4 \uBC30\uCE58"
+    chineseS: "CS_\uD0A4 \uBC30\uCE58"
+  - index: 2000096
+    korean: "\uD574\uC0C1\uB3C4"
+    english: "EN_\uD574\uC0C1\uB3C4"
+    japanese: "JP_\uD574\uC0C1\uB3C4"
+    chineseT: "CT_\uD574\uC0C1\uB3C4"
+    chineseS: "CS_\uD574\uC0C1\uB3C4"
+  - index: 2000097
+    korean: "\uD654\uBA74 \uBAA8\uB4DC"
+    english: "EN_\uD654\uBA74 \uBAA8\uB4DC"
+    japanese: "JP_\uD654\uBA74 \uBAA8\uB4DC"
+    chineseT: "CT_\uD654\uBA74 \uBAA8\uB4DC"
+    chineseS: "CS_\uD654\uBA74 \uBAA8\uB4DC"
+  - index: 2000098
+    korean: "\uC218\uC9C1 \uB3D9\uAE30\uD654"
+    english: "EN_\uC218\uC9C1 \uB3D9\uAE30\uD654"
+    japanese: "JP_\uC218\uC9C1 \uB3D9\uAE30\uD654"
+    chineseT: "CT_\uC218\uC9C1 \uB3D9\uAE30\uD654"
+    chineseS: "CS_\uC218\uC9C1 \uB3D9\uAE30\uD654"
+  - index: 2000099
+    korean: "\uBC1D\uAE30"
+    english: "EN_\uBC1D\uAE30"
+    japanese: "JP_\uBC1D\uAE30"
+    chineseT: "CT_\uBC1D\uAE30"
+    chineseS: "CS_\uBC1D\uAE30"
+  - index: 2000100
+    korean: "\uD504\uB808\uC784 \uC81C\uD55C"
+    english: "EN_\uD504\uB808\uC784 \uC81C\uD55C"
+    japanese: "JP_\uD504\uB808\uC784 \uC81C\uD55C"
+    chineseT: "CT_\uD504\uB808\uC784 \uC81C\uD55C"
+    chineseS: "CS_\uD504\uB808\uC784 \uC81C\uD55C"
+  - index: 2000101
+    korean: "\uC804\uCCB4 \uC74C\uB7C9"
+    english: "EN_\uC804\uCCB4 \uC74C\uB7C9"
+    japanese: "JP_\uC804\uCCB4 \uC74C\uB7C9"
+    chineseT: "CT_\uC804\uCCB4 \uC74C\uB7C9"
+    chineseS: "CS_\uC804\uCCB4 \uC74C\uB7C9"
+  - index: 2000102
+    korean: BGM
+    english: EN_BGM
+    japanese: JP_BGM
+    chineseT: CT_BGM
+    chineseS: CS_BGM
+  - index: 2000103
+    korean: "\uD6A8\uACFC\uC74C"
+    english: "EN_\uD6A8\uACFC\uC74C"
+    japanese: "JP_\uD6A8\uACFC\uC74C"
+    chineseT: "CT_\uD6A8\uACFC\uC74C"
+    chineseS: "CS_\uD6A8\uACFC\uC74C"
+  - index: 2000104
+    korean: "\uD14D\uC2A4\uD2B8 \uC5B8\uC5B4"
+    english: "EN_\uD14D\uC2A4\uD2B8 \uC5B8\uC5B4"
+    japanese: "JP_\uD14D\uC2A4\uD2B8 \uC5B8\uC5B4"
+    chineseT: "CT_\uD14D\uC2A4\uD2B8 \uC5B8\uC5B4"
+    chineseS: "CS_\uD14D\uC2A4\uD2B8 \uC5B8\uC5B4"
+  - index: 2000105
+    korean: "\uD0C0\uC774\uD2C0\uB85C"
+    english: "EN_\uD0C0\uC774\uD2C0\uB85C"
+    japanese: "JP_\uD0C0\uC774\uD2C0\uB85C"
+    chineseT: "CT_\uD0C0\uC774\uD2C0\uB85C"
+    chineseS: "CS_\uD0C0\uC774\uD2C0\uB85C"
+  - index: 2000106
+    korean: "\uBC14\uD0D5\uD654\uBA74\uC73C\uB85C"
+    english: "EN_\uBC14\uD0D5\uD654\uBA74\uC73C\uB85C"
+    japanese: "JP_\uBC14\uD0D5\uD654\uBA74\uC73C\uB85C"
+    chineseT: "CT_\uBC14\uD0D5\uD654\uBA74\uC73C\uB85C"
+    chineseS: "CS_\uBC14\uD0D5\uD654\uBA74\uC73C\uB85C"
+  - index: 2000111
+    korean: "\uCF2C"
+    english: "EN_\uCF2C"
+    japanese: "JP_\uCF2C"
+    chineseT: "CT_\uCF2C"
+    chineseS: "CS_\uCF2C"
+  - index: 2000112
+    korean: "\uB054"
+    english: "EN_\uB054"
+    japanese: "JP_\uB054"
+    chineseT: "CT_\uB054"
+    chineseS: "CS_\uB054"
+  - index: 2000113
+    korean: "\uBCC0\uACBD"
+    english: "EN_\uBCC0\uACBD"
+    japanese: "JP_\uBCC0\uACBD"
+    chineseT: "CT_\uBCC0\uACBD"
+    chineseS: "CS_\uBCC0\uACBD"
+  - index: 2000114
+    korean: "\uC804\uCCB4 \uD654\uBA74"
+    english: "EN_\uC804\uCCB4 \uD654\uBA74"
+    japanese: "JP_\uC804\uCCB4 \uD654\uBA74"
+    chineseT: "CT_\uC804\uCCB4 \uD654\uBA74"
+    chineseS: "CS_\uC804\uCCB4 \uD654\uBA74"
+  - index: 2000115
+    korean: "\uCC3D \uBAA8\uB4DC"
+    english: "EN_\uCC3D \uBAA8\uB4DC"
+    japanese: "JP_\uCC3D \uBAA8\uB4DC"
+    chineseT: "CT_\uCC3D \uBAA8\uB4DC"
+    chineseS: "CS_\uCC3D \uBAA8\uB4DC"
+  - index: 2000116
+    korean: "\uD14C\uB450\uB9AC \uC5C6\uB294 \uCC3D"
+    english: "EN_\uD14C\uB450\uB9AC \uC5C6\uB294 \uCC3D"
+    japanese: "JP_\uD14C\uB450\uB9AC \uC5C6\uB294 \uCC3D"
+    chineseT: "CT_\uD14C\uB450\uB9AC \uC5C6\uB294 \uCC3D"
+    chineseS: "CS_\uD14C\uB450\uB9AC \uC5C6\uB294 \uCC3D"
+  - index: 2000117
+    korean: "\uC81C\uD55C \uC5C6\uC74C"
+    english: "EN_\uC81C\uD55C \uC5C6\uC74C"
+    japanese: "JP_\uC81C\uD55C \uC5C6\uC74C"
+    chineseT: "CT_\uC81C\uD55C \uC5C6\uC74C"
+    chineseS: "CS_\uC81C\uD55C \uC5C6\uC74C"
+  - index: 2000118
+    korean: "\uD55C\uAD6D\uC5B4"
+    english: "EN_\uD55C\uAD6D\uC5B4"
+    japanese: "JP_\uD55C\uAD6D\uC5B4"
+    chineseT: "CT_\uD55C\uAD6D\uC5B4"
+    chineseS: "CS_\uD55C\uAD6D\uC5B4"
+  - index: 2000119
+    korean: English
+    english: EN_English
+    japanese: JP_English
+    chineseT: CT_English
+    chineseS: CS_English
+  - index: 2000120
+    korean: "\uC120\uD0DD"
+    english: "EN_\uC120\uD0DD"
+    japanese: "JP_\uC120\uD0DD"
+    chineseT: "CT_\uC120\uD0DD"
+    chineseS: "CS_\uC120\uD0DD"
+  - index: 2000121
+    korean: "\uAE30\uBCF8\uAC12"
+    english: "EN_\uAE30\uBCF8\uAC12"
+    japanese: "JP_\uAE30\uBCF8\uAC12"
+    chineseT: "CT_\uAE30\uBCF8\uAC12"
+    chineseS: "CS_\uAE30\uBCF8\uAC12"
+  - index: 2000131
+    korean: "\uD328\uB4DC \uC9C4\uB3D9\uC744 \uCF1C\uAC70\uB098 \uB048\uB2E4."
+    english: "EN_\uD328\uB4DC \uC9C4\uB3D9\uC744 \uCF1C\uAC70\uB098 \uB048\uB2E4."
+    japanese: "JP_\uD328\uB4DC \uC9C4\uB3D9\uC744 \uCF1C\uAC70\uB098 \uB048\uB2E4."
+    chineseT: "CT_\uD328\uB4DC \uC9C4\uB3D9\uC744 \uCF1C\uAC70\uB098 \uB048\uB2E4."
+    chineseS: "CS_\uD328\uB4DC \uC9C4\uB3D9\uC744 \uCF1C\uAC70\uB098 \uB048\uB2E4."
+  - index: 2000132
+    korean: "\uD0C0\uACA9 \xB7 \uD3ED\uBC1C \uB54C \uD654\uBA74\uC774 \uD754\uB4E4\uB9AC\uB294 \uD6A8\uACFC\uB97C \uCF1C\uAC70\uB098 \uB048\uB2E4."
+    english: "EN_\uD0C0\uACA9 \xB7 \uD3ED\uBC1C \uB54C \uD654\uBA74\uC774 \uD754\uB4E4\uB9AC\uB294 \uD6A8\uACFC\uB97C \uCF1C\uAC70\uB098 \uB048\uB2E4."
+    japanese: "JP_\uD0C0\uACA9 \xB7 \uD3ED\uBC1C \uB54C \uD654\uBA74\uC774 \uD754\uB4E4\uB9AC\uB294 \uD6A8\uACFC\uB97C \uCF1C\uAC70\uB098 \uB048\uB2E4."
+    chineseT: "CT_\uD0C0\uACA9 \xB7 \uD3ED\uBC1C \uB54C \uD654\uBA74\uC774 \uD754\uB4E4\uB9AC\uB294 \uD6A8\uACFC\uB97C \uCF1C\uAC70\uB098 \uB048\uB2E4."
+    chineseS: "CS_\uD0C0\uACA9 \xB7 \uD3ED\uBC1C \uB54C \uD654\uBA74\uC774 \uD754\uB4E4\uB9AC\uB294 \uD6A8\uACFC\uB97C \uCF1C\uAC70\uB098 \uB048\uB2E4."
+  - index: 2000133
+    korean: "\uD654\uBA74\uC774 \uBC88\uCA4D\uC774\uB294 \uD6A8\uACFC\uB97C \uC57D\uD558\uAC8C \uD55C\uB2E4."
+    english: "EN_\uD654\uBA74\uC774 \uBC88\uCA4D\uC774\uB294 \uD6A8\uACFC\uB97C \uC57D\uD558\uAC8C \uD55C\uB2E4."
+    japanese: "JP_\uD654\uBA74\uC774 \uBC88\uCA4D\uC774\uB294 \uD6A8\uACFC\uB97C \uC57D\uD558\uAC8C \uD55C\uB2E4."
+    chineseT: "CT_\uD654\uBA74\uC774 \uBC88\uCA4D\uC774\uB294 \uD6A8\uACFC\uB97C \uC57D\uD558\uAC8C \uD55C\uB2E4."
+    chineseS: "CS_\uD654\uBA74\uC774 \uBC88\uCA4D\uC774\uB294 \uD6A8\uACFC\uB97C \uC57D\uD558\uAC8C \uD55C\uB2E4."
+  - index: 2000134
+    korean: "\uB204\uB974\uB294 \uBC84\uD2BC\uC744 \uD654\uBA74\uC5D0 \uD45C\uC2DC\uD55C\uB2E4."
+    english: "EN_\uB204\uB974\uB294 \uBC84\uD2BC\uC744 \uD654\uBA74\uC5D0 \uD45C\uC2DC\uD55C\uB2E4."
+    japanese: "JP_\uB204\uB974\uB294 \uBC84\uD2BC\uC744 \uD654\uBA74\uC5D0 \uD45C\uC2DC\uD55C\uB2E4."
+    chineseT: "CT_\uB204\uB974\uB294 \uBC84\uD2BC\uC744 \uD654\uBA74\uC5D0 \uD45C\uC2DC\uD55C\uB2E4."
+    chineseS: "CS_\uB204\uB974\uB294 \uBC84\uD2BC\uC744 \uD654\uBA74\uC5D0 \uD45C\uC2DC\uD55C\uB2E4."
+  - index: 2000135
+    korean: "\uD0A4\uBCF4\uB4DC \xB7 \uD328\uB4DC\uC758 \uBC84\uD2BC \uBC30\uCE58\uB97C \uBC14\uAFBC\uB2E4."
+    english: "EN_\uD0A4\uBCF4\uB4DC \xB7 \uD328\uB4DC\uC758 \uBC84\uD2BC \uBC30\uCE58\uB97C \uBC14\uAFBC\uB2E4."
+    japanese: "JP_\uD0A4\uBCF4\uB4DC \xB7 \uD328\uB4DC\uC758 \uBC84\uD2BC \uBC30\uCE58\uB97C \uBC14\uAFBC\uB2E4."
+    chineseT: "CT_\uD0A4\uBCF4\uB4DC \xB7 \uD328\uB4DC\uC758 \uBC84\uD2BC \uBC30\uCE58\uB97C \uBC14\uAFBC\uB2E4."
+    chineseS: "CS_\uD0A4\uBCF4\uB4DC \xB7 \uD328\uB4DC\uC758 \uBC84\uD2BC \uBC30\uCE58\uB97C \uBC14\uAFBC\uB2E4."
+  - index: 2000136
+    korean: "\uD654\uBA74 \uD574\uC0C1\uB3C4\uB97C \uBC14\uAFBC\uB2E4."
+    english: "EN_\uD654\uBA74 \uD574\uC0C1\uB3C4\uB97C \uBC14\uAFBC\uB2E4."
+    japanese: "JP_\uD654\uBA74 \uD574\uC0C1\uB3C4\uB97C \uBC14\uAFBC\uB2E4."
+    chineseT: "CT_\uD654\uBA74 \uD574\uC0C1\uB3C4\uB97C \uBC14\uAFBC\uB2E4."
+    chineseS: "CS_\uD654\uBA74 \uD574\uC0C1\uB3C4\uB97C \uBC14\uAFBC\uB2E4."
+  - index: 2000137
+    korean: "\uC804\uCCB4 \uD654\uBA74 \xB7 \uD14C\uB450\uB9AC \uC5C6\uB294 \uCC3D \xB7 \uCC3D \uBAA8\uB4DC\uB97C \uBC14\uAFBC\uB2E4."
+    english: "EN_\uC804\uCCB4 \uD654\uBA74 \xB7 \uD14C\uB450\uB9AC \uC5C6\uB294 \uCC3D \xB7 \uCC3D \uBAA8\uB4DC\uB97C \uBC14\uAFBC\uB2E4."
+    japanese: "JP_\uC804\uCCB4 \uD654\uBA74 \xB7 \uD14C\uB450\uB9AC \uC5C6\uB294 \uCC3D \xB7 \uCC3D \uBAA8\uB4DC\uB97C \uBC14\uAFBC\uB2E4."
+    chineseT: "CT_\uC804\uCCB4 \uD654\uBA74 \xB7 \uD14C\uB450\uB9AC \uC5C6\uB294 \uCC3D \xB7 \uCC3D \uBAA8\uB4DC\uB97C \uBC14\uAFBC\uB2E4."
+    chineseS: "CS_\uC804\uCCB4 \uD654\uBA74 \xB7 \uD14C\uB450\uB9AC \uC5C6\uB294 \uCC3D \xB7 \uCC3D \uBAA8\uB4DC\uB97C \uBC14\uAFBC\uB2E4."
+  - index: 2000138
+    korean: "\uD654\uBA74 \uCC22\uAE40\uC744 \uC904\uC778\uB2E4."
+    english: "EN_\uD654\uBA74 \uCC22\uAE40\uC744 \uC904\uC778\uB2E4."
+    japanese: "JP_\uD654\uBA74 \uCC22\uAE40\uC744 \uC904\uC778\uB2E4."
+    chineseT: "CT_\uD654\uBA74 \uCC22\uAE40\uC744 \uC904\uC778\uB2E4."
+    chineseS: "CS_\uD654\uBA74 \uCC22\uAE40\uC744 \uC904\uC778\uB2E4."
+  - index: 2000139
+    korean: "\uD654\uBA74 \uBC1D\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    english: "EN_\uD654\uBA74 \uBC1D\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    japanese: "JP_\uD654\uBA74 \uBC1D\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    chineseT: "CT_\uD654\uBA74 \uBC1D\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    chineseS: "CS_\uD654\uBA74 \uBC1D\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+  - index: 2000140
+    korean: "\uCD5C\uB300 \uD504\uB808\uC784\uC744 \uC81C\uD55C\uD55C\uB2E4."
+    english: "EN_\uCD5C\uB300 \uD504\uB808\uC784\uC744 \uC81C\uD55C\uD55C\uB2E4."
+    japanese: "JP_\uCD5C\uB300 \uD504\uB808\uC784\uC744 \uC81C\uD55C\uD55C\uB2E4."
+    chineseT: "CT_\uCD5C\uB300 \uD504\uB808\uC784\uC744 \uC81C\uD55C\uD55C\uB2E4."
+    chineseS: "CS_\uCD5C\uB300 \uD504\uB808\uC784\uC744 \uC81C\uD55C\uD55C\uB2E4."
+  - index: 2000141
+    korean: "\uBAA8\uB4E0 \uC18C\uB9AC\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    english: "EN_\uBAA8\uB4E0 \uC18C\uB9AC\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    japanese: "JP_\uBAA8\uB4E0 \uC18C\uB9AC\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    chineseT: "CT_\uBAA8\uB4E0 \uC18C\uB9AC\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    chineseS: "CS_\uBAA8\uB4E0 \uC18C\uB9AC\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+  - index: 2000142
+    korean: "\uBC30\uACBD \uC74C\uC545\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    english: "EN_\uBC30\uACBD \uC74C\uC545\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    japanese: "JP_\uBC30\uACBD \uC74C\uC545\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    chineseT: "CT_\uBC30\uACBD \uC74C\uC545\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    chineseS: "CS_\uBC30\uACBD \uC74C\uC545\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+  - index: 2000143
+    korean: "\uD6A8\uACFC\uC74C\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    english: "EN_\uD6A8\uACFC\uC74C\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    japanese: "JP_\uD6A8\uACFC\uC74C\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    chineseT: "CT_\uD6A8\uACFC\uC74C\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+    chineseS: "CS_\uD6A8\uACFC\uC74C\uC758 \uD06C\uAE30\uB97C \uC870\uC808\uD55C\uB2E4."
+  - index: 2000144
+    korean: "\uD654\uBA74\uC5D0 \uD45C\uC2DC\uB418\uB294 \uAE00\uC790\uC758 \uC5B8\uC5B4\uB97C \uBC14\uAFBC\uB2E4."
+    english: "EN_\uD654\uBA74\uC5D0 \uD45C\uC2DC\uB418\uB294 \uAE00\uC790\uC758 \uC5B8\uC5B4\uB97C \uBC14\uAFBC\uB2E4."
+    japanese: "JP_\uD654\uBA74\uC5D0 \uD45C\uC2DC\uB418\uB294 \uAE00\uC790\uC758 \uC5B8\uC5B4\uB97C \uBC14\uAFBC\uB2E4."
+    chineseT: "CT_\uD654\uBA74\uC5D0 \uD45C\uC2DC\uB418\uB294 \uAE00\uC790\uC758 \uC5B8\uC5B4\uB97C \uBC14\uAFBC\uB2E4."
+    chineseS: "CS_\uD654\uBA74\uC5D0 \uD45C\uC2DC\uB418\uB294 \uAE00\uC790\uC758 \uC5B8\uC5B4\uB97C \uBC14\uAFBC\uB2E4."
+  - index: 2000145
+    korean: "\uD0C0\uC774\uD2C0 \uD654\uBA74\uC73C\uB85C \uB3CC\uC544\uAC04\uB2E4."
+    english: "EN_\uD0C0\uC774\uD2C0 \uD654\uBA74\uC73C\uB85C \uB3CC\uC544\uAC04\uB2E4."
+    japanese: "JP_\uD0C0\uC774\uD2C0 \uD654\uBA74\uC73C\uB85C \uB3CC\uC544\uAC04\uB2E4."
+    chineseT: "CT_\uD0C0\uC774\uD2C0 \uD654\uBA74\uC73C\uB85C \uB3CC\uC544\uAC04\uB2E4."
+    chineseS: "CS_\uD0C0\uC774\uD2C0 \uD654\uBA74\uC73C\uB85C \uB3CC\uC544\uAC04\uB2E4."
+  - index: 2000146
+    korean: "\uAC8C\uC784\uC744 \uB05D\uB0B4\uACE0 \uBC14\uD0D5\uD654\uBA74\uC73C\uB85C \uB098\uAC04\uB2E4."
+    english: "EN_\uAC8C\uC784\uC744 \uB05D\uB0B4\uACE0 \uBC14\uD0D5\uD654\uBA74\uC73C\uB85C \uB098\uAC04\uB2E4."
+    japanese: "JP_\uAC8C\uC784\uC744 \uB05D\uB0B4\uACE0 \uBC14\uD0D5\uD654\uBA74\uC73C\uB85C \uB098\uAC04\uB2E4."
+    chineseT: "CT_\uAC8C\uC784\uC744 \uB05D\uB0B4\uACE0 \uBC14\uD0D5\uD654\uBA74\uC73C\uB85C \uB098\uAC04\uB2E4."
+    chineseS: "CS_\uAC8C\uC784\uC744 \uB05D\uB0B4\uACE0 \uBC14\uD0D5\uD654\uBA74\uC73C\uB85C \uB098\uAC04\uB2E4."
+  - index: 2000151
+    korean: LB
+    english: EN_LB
+    japanese: JP_LB
+    chineseT: CT_LB
+    chineseS: CS_LB
+  - index: 2000152
+    korean: RB
+    english: EN_RB
+    japanese: JP_RB
+    chineseT: CT_RB
+    chineseS: CS_RB
+  - index: 2000153
+    korean: LT
+    english: EN_LT
+    japanese: JP_LT
+    chineseT: CT_LT
+    chineseS: CS_LT
+  - index: 2000154
+    korean: RT
+    english: EN_RT
+    japanese: JP_RT
+    chineseT: CT_RT
+    chineseS: CS_RT
+  - index: 2000155
+    korean: A
+    english: EN_A
+    japanese: JP_A
+    chineseT: CT_A
+    chineseS: CS_A
+  - index: 2000156
+    korean: B
+    english: EN_B
+    japanese: JP_B
+    chineseT: CT_B
+    chineseS: CS_B
+  - index: 2000157
+    korean: Y
+    english: EN_Y
+    japanese: JP_Y
+    chineseT: CT_Y
+    chineseS: CS_Y
+  - index: 2000158
+    korean: Start
+    english: EN_Start
+    japanese: JP_Start
+    chineseT: CT_Start
+    chineseS: CS_Start
+  - index: 2000159
+    korean: Select
+    english: EN_Select
+    japanese: JP_Select
+    chineseT: CT_Select
+    chineseS: CS_Select
+  - index: 2000161
+    korean: Q
+    english: EN_Q
+    japanese: JP_Q
+    chineseT: CT_Q
+    chineseS: CS_Q
+  - index: 2000162
+    korean: E
+    english: EN_E
+    japanese: JP_E
+    chineseT: CT_E
+    chineseS: CS_E
+  - index: 2000163
+    korean: A
+    english: EN_A
+    japanese: JP_A
+    chineseT: CT_A
+    chineseS: CS_A
+  - index: 2000164
+    korean: S
+    english: EN_S
+    japanese: JP_S
+    chineseT: CT_S
+    chineseS: CS_S
+  - index: 2000165
+    korean: Z
+    english: EN_Z
+    japanese: JP_Z
+    chineseT: CT_Z
+    chineseS: CS_Z
+  - index: 2000166
+    korean: X
+    english: EN_X
+    japanese: JP_X
+    chineseT: CT_X
+    chineseS: CS_X
+  - index: 2000167
+    korean: C
+    english: EN_C
+    japanese: JP_C
+    chineseT: CT_C
+    chineseS: CS_C
+  - index: 2000168
+    korean: Enter
+    english: EN_Enter
+    japanese: JP_Enter
+    chineseT: CT_Enter
+    chineseS: CS_Enter
+  - index: 2000169
+    korean: Tab
+    english: EN_Tab
+    japanese: JP_Tab
+    chineseT: CT_Tab
+    chineseS: CS_Tab
