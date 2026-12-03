@@ -3139,6 +3139,12 @@ MonoBehaviour:
     japanese: "JP_\uC774\uB984 \uC21C"
     chineseT: "CT_\uC774\uB984 \uC21C"
     chineseS: "CS_\uC774\uB984 \uC21C"
+  - index: 2000064
+    korean: "\uB85C\uC5B4"
+    english: "EN_\uB85C\uC5B4"
+    japanese: "JP_\uB85C\uC5B4"
+    chineseT: "CT_\uB85C\uC5B4"
+    chineseS: "CS_\uB85C\uC5B4"
   - index: 2000071
     korean: "\uD604\uC704\uCE58"
     english: "EN_\uD604\uC704\uCE58"
@@ -3151,6 +3157,12 @@ MonoBehaviour:
     japanese: "JP_\uAE30\uC5B5"
     chineseT: "CT_\uAE30\uC5B5"
     chineseS: "CS_\uAE30\uC5B5"
+  - index: 2000073
+    korean: "\uD035\uB9F5"
+    english: "EN_\uD035\uB9F5"
+    japanese: "JP_\uD035\uB9F5"
+    chineseT: "CT_\uD035\uB9F5"
+    chineseS: "CS_\uD035\uB9F5"
   - index: 2000081
     korean: "\uAC8C\uC784 \uC124\uC815"
     english: "EN_\uAC8C\uC784 \uC124\uC815"

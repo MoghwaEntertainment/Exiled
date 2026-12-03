@@ -30,6 +30,8 @@ namespace Exiled
             public int sortOrder;
             [Tooltip("Equip_Stats Index (장비만)")]
             public int statIndex;
+            [Tooltip("아이콘 파일 이름 (Item_Master 의 Icon 열, 예: icon_relic_bell). 비면 분류 기본 아이콘")]
+            public string icon;
 
             public string Name => Localize.Get(nameKey, "#" + index);
             public string Description => Localize.Get(descriptionKey, string.Empty);

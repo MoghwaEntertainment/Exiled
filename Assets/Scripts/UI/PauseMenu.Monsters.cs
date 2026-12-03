@@ -89,21 +89,33 @@ namespace Exiled
                 monsterOnFilter = true;
                 return;
             }
-            if (nav.x != 0) monsterCursor = Mathf.Clamp(monsterCursor + nav.x, 0, n - 1);
+            // 시안 배치는 한 줄 목록(쪽당 6개) — 좌우 = 쪽 넘기기
+            int cols = UseSkinFrames ? 1 : MonsterCols;
+            if (nav.x != 0)
+            {
+                int step = cols == 1 ? SkinMonsterRows : 1;
+                monsterCursor = Mathf.Clamp(monsterCursor + nav.x * step, 0, n - 1);
+            }
             if (nav.y > 0)
             {
-                if (monsterCursor - MonsterCols >= 0) monsterCursor -= MonsterCols;
+                if (monsterCursor - cols >= 0) monsterCursor -= cols;
                 else monsterOnFilter = true;
             }
             else if (nav.y < 0)
             {
-                if (monsterCursor + MonsterCols < n) monsterCursor += MonsterCols;
-                else if (monsterCursor / MonsterCols < (n - 1) / MonsterCols) monsterCursor = n - 1;
+                if (monsterCursor + cols < n) monsterCursor += cols;
+                else if (monsterCursor / cols < (n - 1) / cols) monsterCursor = n - 1;
             }
         }
 
         void DrawMonsters()
         {
+            if (UseSkinFrames)
+            {
+                DrawMonstersSkinned();
+                return;
+            }
+
             // 목록
             int perPage = MonsterCols * MonsterRows;
             int page = monsters.Count > 0 ? monsterCursor / perPage : 0;

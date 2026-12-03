@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dca03db149d332647ba062c763e219e2, type: 3}
+  m_Name: PauseUiSkin
+  m_EditorClassIdentifier: Assembly-CSharp::Exiled.PauseUiSkin
+  background: {fileID: 2800000, guid: 7ea045dce240dda41bbfd3f51db2b3e5, type: 3}
+  panelFilled: {fileID: 2800000, guid: 39ad67846e4a49e44909497d7867adad, type: 3}
+  panelBorder: {fileID: 2800000, guid: a17098f3f3537a84bbf89bad16dafa8d, type: 3}
+  tabNormal: {fileID: 2800000, guid: 478eda235bb0933478df971a9b5651d4, type: 3}
+  tabSelected: {fileID: 2800000, guid: 6d3bef9178772344e9af5de45f4b7a9e, type: 3}
+  keycap: {fileID: 2800000, guid: a2a71095a4f572f4a99e2aa0d4c40577, type: 3}
+  cursorRing: {fileID: 2800000, guid: 6bd45fbbc2b498749bca6d3c99e59bae, type: 3}
+  arrowDown: {fileID: 2800000, guid: 92868b06f35887a44938930721e42953, type: 3}
+  slotNormal: {fileID: 2800000, guid: 8f504f4518eb7f74d8cdfc6920423e08, type: 3}
+  slotSelected: {fileID: 2800000, guid: 6d59871e35757a846b2e23b631fc701b, type: 3}
+  rowNormal: {fileID: 2800000, guid: 205de909bdae7274abb44f9f49a836e1, type: 3}
+  rowSelected: {fileID: 2800000, guid: 89f27338efe4eff458d5f1dfc56e8ea0, type: 3}
+  circleNormal: {fileID: 2800000, guid: 2a506031505c0024698b51b444198b44, type: 3}
+  circleSelected: {fileID: 2800000, guid: 8d68ab8b2aa01644e8dde42a78458e90, type: 3}
+  descriptionPanel: {fileID: 2800000, guid: 5830da3d04cc2aa4c8b910cd48425824, type: 3}
+  divider: {fileID: 2800000, guid: 904109e9828646c4594e1dba64454fab, type: 3}
+  arrowLeft: {fileID: 2800000, guid: b38a24fdd090b2146af5a9daf0055879, type: 3}
+  close: {fileID: 2800000, guid: f4b1c25936dbcfd48b42712ff0b77ef6, type: 3}
+  currentPosition: {fileID: 2800000, guid: ea827e98860fcd14eb49247e04968282, type: 3}
+  positionDot: {fileID: 2800000, guid: d65e9a5a0d8919740b16520c5609ad1e, type: 3}
+  memoryIcon: {fileID: 2800000, guid: bd63629c19b565246be72d8b15e99bc4, type: 3}
+  defaultMemoryCapture: {fileID: 2800000, guid: 06bd3763b505faa4bb915cdcd24abe6a, type: 3}
+  icons:
+  - name: icon_category_key
+    texture: {fileID: 2800000, guid: 5aa8b9002937ae648b4de41ffd87cb95, type: 3}
+  - name: icon_item_holy_book
+    texture: {fileID: 2800000, guid: 3c9aa1e595d041445813a8ce95c9f857, type: 3}
+  - name: icon_item_potion
+    texture: {fileID: 2800000, guid: 82b21366b2d34fe4a9c47530f9b7f594, type: 3}
+  - name: icon_monster_beetle
+    texture: {fileID: 2800000, guid: c21e43657d88b9b43abb4769a9197ee5, type: 3}
+  - name: icon_monster_bird
+    texture: {fileID: 2800000, guid: 92284d4cd21ad964ea4bc1b2616343ff, type: 3}
+  - name: icon_monster_crown
+    texture: {fileID: 2800000, guid: ff5affcf74e871543a2870969ad0a0a9, type: 3}
+  - name: icon_monster_hood
+    texture: {fileID: 2800000, guid: f6e2fee5c37eb1542a2c7aa9a04699a9, type: 3}
+  - name: icon_monster_mushroom
+    texture: {fileID: 2800000, guid: 2345b56b74174b14a80c368f8255320d, type: 3}
+  - name: icon_monster_wolf
+    texture: {fileID: 2800000, guid: b9c17511e9e3ab64cadbfe63c63163e2, type: 3}
+  - name: icon_relic_bell
+    texture: {fileID: 2800000, guid: 58b0b898fd4676f4fb92afedc24a48f6, type: 3}
+  - name: icon_relic_crescent
+    texture: {fileID: 2800000, guid: e399f5117a920484894673f431846adf, type: 3}
+  - name: icon_relic_crown
+    texture: {fileID: 2800000, guid: 509e36d55e8a435469114024ce287325, type: 3}
+  - name: icon_relic_crystal
+    texture: {fileID: 2800000, guid: 6e69c0549bbddb3478128bfe9cce82b0, type: 3}
+  - name: icon_relic_feather
+    texture: {fileID: 2800000, guid: f36962d27349c654abd2fa75f54f29d1, type: 3}
+  - name: icon_relic_locket
+    texture: {fileID: 2800000, guid: c2b90b310134bbb408cfa2a996ee34ac, type: 3}
+  - name: icon_relic_mask
+    texture: {fileID: 2800000, guid: 6a78039a7f5df1449ac7ea8127f02007, type: 3}
+  - name: icon_relic_sun
+    texture: {fileID: 2800000, guid: d79aef682cb7b0a4ab33ecc4d643beba, type: 3}
+  - name: icon_skill_hammer_1
+    texture: {fileID: 2800000, guid: 59225e893ad0f134c86983dd18c2723f, type: 3}
+  - name: icon_skill_hammer_2
+    texture: {fileID: 2800000, guid: 14b68a9e549fc864da00b332260d34b0, type: 3}
+  - name: icon_skill_hammer_3
+    texture: {fileID: 2800000, guid: 7261e0a466b68ea4fbef94c8c1e8965a, type: 3}
+  - name: icon_skill_hammer_4
+    texture: {fileID: 2800000, guid: a266003fc6055274ba524e02bdd93073, type: 3}
+  - name: icon_skill_spear_1
+    texture: {fileID: 2800000, guid: 18c7a234463d1624e8aa76e7938b7a0e, type: 3}
+  - name: icon_skill_spear_2
+    texture: {fileID: 2800000, guid: 20a5b9aa9c20d854585fa10621fe1ec6, type: 3}
+  - name: icon_skill_spear_3
+    texture: {fileID: 2800000, guid: 519456fa5e5e3cf4cade687bf0b14d6f, type: 3}
+  - name: icon_skill_spear_4
+    texture: {fileID: 2800000, guid: 9238d1dd04a6c4b40a35b10f4d7d67d7, type: 3}
+  - name: icon_skill_sword_1
+    texture: {fileID: 2800000, guid: 3425100c25711d6449f544cccc8b3c8f, type: 3}
+  - name: icon_skill_sword_2
+    texture: {fileID: 2800000, guid: fca681c39b03e8946aa7b8411ddf6bab, type: 3}
+  - name: icon_skill_sword_3
+    texture: {fileID: 2800000, guid: a72d478a773baec49a427fb5cbd1fab0, type: 3}
+  - name: icon_skill_sword_4
+    texture: {fileID: 2800000, guid: 613cbc15dfae03c4189c6163c0774b8f, type: 3}
+  - name: icon_stat_fp
+    texture: {fileID: 2800000, guid: e36e1077b7ce43942a23c94d279904ad, type: 3}
+  - name: icon_stat_hp
+    texture: {fileID: 2800000, guid: 0df8c9210fac5b940a681089b3ac2cc6, type: 3}
+  - name: icon_tab_inventory
+    texture: {fileID: 2800000, guid: 681ea5e7719987e4a907d0c6d7971682, type: 3}
+  - name: icon_tab_map
+    texture: {fileID: 2800000, guid: 1bc35e574e7fc0147880ac95cf47735d, type: 3}
+  - name: icon_tab_monsters
+    texture: {fileID: 2800000, guid: 81a8bcaa3b2986347a03c649bdbdcd32, type: 3}
+  - name: icon_tab_settings
+    texture: {fileID: 2800000, guid: b60fc9e3db9def64a8a1229973758b83, type: 3}
+  - name: icon_tab_stat
+    texture: {fileID: 2800000, guid: 5511fbb573bb23c46bb087dfeaf15376, type: 3}
+  - name: icon_weapon_hammer
+    texture: {fileID: 2800000, guid: bbe4561aaac45a24b8dfcbff81d86d8e, type: 3}
+  - name: icon_weapon_spear
+    texture: {fileID: 2800000, guid: ded1f6dcce087214fa8e0767d28e4bab, type: 3}
+  - name: icon_weapon_sword
+    texture: {fileID: 2800000, guid: 9db3f40b278dfbd48812154db4514e83, type: 3}
+  monsters: []
+  panelBorderPx: 44
+  tabBorderPx: 20
+  tabBorderXPx: 42
+  keycapBorderPx: 17
+  slotBorderPx: 42
+  rowNormalBorderPx: 32
+  rowSelectedBorderPx: 28
+  descriptionBorderPx: 28
+  frameScale: 0.75
+  defaultsVersion: 2

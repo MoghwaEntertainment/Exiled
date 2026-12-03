@@ -139,6 +139,7 @@ namespace Exiled.EditorTools
                 int cType = FindColumn(h, "Item_Type"), cSub = FindColumn(h, "Sub_Type"), cRarity = FindColumn(h, "Rarity");
                 int cStack = FindColumn(h, "Stack_Max"), cCat = FindColumn(h, "Sort_Category"), cOrder = FindColumn(h, "Sort_Order");
                 int cStat = FindColumn(h, "Stat_Index");
+                int cIcon = FindColumn(h, "Icon"); // 없어도 됨 — 아이콘 파일 이름 (Assets/UI/Icons, 확장자 없이)
 
                 var seen = new HashSet<int>();
                 foreach (KeyValuePair<int, Dictionary<int, string>> row in master)
@@ -170,6 +171,7 @@ namespace Exiled.EditorTools
                         sortCategory = Get(cells, cCat).Trim(),
                         sortOrder = order,
                         statIndex = stat,
+                        icon = Get(cells, cIcon).Trim(),
                     });
                 }
 

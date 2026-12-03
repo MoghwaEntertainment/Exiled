@@ -43,6 +43,12 @@ namespace Exiled
 
         void UpdateInventory(Vector2Int nav, bool submit)
         {
+            if (UseSkinFrames)
+            {
+                UpdateInventorySkinned(nav);
+                return;
+            }
+
             List<ItemTable.Item> list = invLists[invCategory];
             if (invOnCategory)
             {
@@ -76,6 +82,12 @@ namespace Exiled
 
         void DrawInventory()
         {
+            if (UseSkinFrames)
+            {
+                DrawInventorySkinned();
+                return;
+            }
+
             // 분류
             for (int c = 0; c < InvCategoryCount; c++)
             {

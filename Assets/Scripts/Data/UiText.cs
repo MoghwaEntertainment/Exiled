@@ -65,9 +65,11 @@ namespace Exiled
         public static readonly UiKey Filter = new UiKey(2000061, "필터");
         public static readonly UiKey SortStage = new UiKey(2000062, "스테이지 순");
         public static readonly UiKey SortName = new UiKey(2000063, "이름 순");
+        public static readonly UiKey Lore = new UiKey(2000064, "로어");
 
         public static readonly UiKey CurrentPosition = new UiKey(2000071, "현위치");
         public static readonly UiKey Memory = new UiKey(2000072, "기억");
+        public static readonly UiKey QuickMap = new UiKey(2000073, "퀵맵");
 
         public static readonly UiKey SetGame = new UiKey(2000081, "게임 설정");
         public static readonly UiKey SetGraphics = new UiKey(2000082, "그래픽");

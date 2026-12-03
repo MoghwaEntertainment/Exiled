@@ -1,0 +1,600 @@
+fileFormatVersion: 2
+guid: 53b2f76f5420571448a45bc9f8301671
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -211965617123182945
+    second: ui_quickmap_geometry_0
+  - first:
+      213: -7061230221262272284
+    second: ui_quickmap_geometry_1
+  - first:
+      213: -5492705082723996795
+    second: ui_quickmap_geometry_2
+  - first:
+      213: -7888199788222402441
+    second: ui_quickmap_geometry_3
+  - first:
+      213: -8927269697702839375
+    second: ui_quickmap_geometry_4
+  - first:
+      213: -3879684923788905298
+    second: ui_quickmap_geometry_5
+  - first:
+      213: 7945005793522300899
+    second: ui_quickmap_geometry_6
+  - first:
+      213: 4751964878615354326
+    second: ui_quickmap_geometry_7
+  - first:
+      213: -9162077077732266308
+    second: ui_quickmap_geometry_8
+  - first:
+      213: 5071369009513564696
+    second: ui_quickmap_geometry_9
+  - first:
+      213: 1777150210549963891
+    second: ui_quickmap_geometry_10
+  - first:
+      213: -6967747227151527082
+    second: ui_quickmap_geometry_11
+  - first:
+      213: -757028060327497015
+    second: ui_quickmap_geometry_12
+  - first:
+      213: -3894484543837190093
+    second: ui_quickmap_geometry_13
+  - first:
+      213: -7368462189320222699
+    second: ui_quickmap_geometry_14
+  - first:
+      213: 7133417933821286747
+    second: ui_quickmap_geometry_15
+  - first:
+      213: 347654584668219210
+    second: ui_quickmap_geometry_16
+  - first:
+      213: 3249874430141483019
+    second: ui_quickmap_geometry_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 966
+        height: 472
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f96b6cee462fe0df0800000000000000
+      internalID: -211965617123182945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 419
+        width: 71
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e8c8689688710e90800000000000000
+      internalID: -7061230221262272284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_2
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 454
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58be04034ddf5c3b0800000000000000
+      internalID: -5492705082723996795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_3
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 407
+        width: 188
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77031b9061c778290800000000000000
+      internalID: -7888199788222402441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_4
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 366
+        width: 105
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bb30563287fb1480800000000000000
+      internalID: -8927269697702839375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_5
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 458
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea4bf150e17982ac0800000000000000
+      internalID: -3879684923788905298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_6
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 466
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e7315dbca4524e60800000000000000
+      internalID: 7945005793522300899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_7
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 467
+        width: 18
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6db100f41ee52f140800000000000000
+      internalID: 4751964878615354326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_8
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 466
+        width: 21
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbee409c073c9d080800000000000000
+      internalID: -9162077077732266308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_9
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 449
+        width: 74
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81a0bf0be3f116640800000000000000
+      internalID: 5071369009513564696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_10
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 432
+        width: 76
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37c575463b4b9a810800000000000000
+      internalID: 1777150210549963891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_11
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 430
+        width: 54
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6539be840d69d4f90800000000000000
+      internalID: -6967747227151527082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 357
+        width: 26
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c23d237dfe7e75f0800000000000000
+      internalID: -757028060327497015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_13
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 394
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 338c555f0f204f9c0800000000000000
+      internalID: -3894484543837190093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_14
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 358
+        width: 20
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 518cba8bda6fdb990800000000000000
+      internalID: -7368462189320222699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 36
+        width: 65
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5991dbf0ddfef260800000000000000
+      internalID: 7133417933821286747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_16
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 0
+        width: 122
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a476fa7b00e13d400800000000000000
+      internalID: 347654584668219210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_quickmap_geometry_17
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 48
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b08453d539fd91d20800000000000000
+      internalID: 3249874430141483019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ui_quickmap_geometry_0: -211965617123182945
+      ui_quickmap_geometry_1: -7061230221262272284
+      ui_quickmap_geometry_10: 1777150210549963891
+      ui_quickmap_geometry_11: -6967747227151527082
+      ui_quickmap_geometry_12: -757028060327497015
+      ui_quickmap_geometry_13: -3894484543837190093
+      ui_quickmap_geometry_14: -7368462189320222699
+      ui_quickmap_geometry_15: 7133417933821286747
+      ui_quickmap_geometry_16: 347654584668219210
+      ui_quickmap_geometry_17: 3249874430141483019
+      ui_quickmap_geometry_2: -5492705082723996795
+      ui_quickmap_geometry_3: -7888199788222402441
+      ui_quickmap_geometry_4: -8927269697702839375
+      ui_quickmap_geometry_5: -3879684923788905298
+      ui_quickmap_geometry_6: 7945005793522300899
+      ui_quickmap_geometry_7: 4751964878615354326
+      ui_quickmap_geometry_8: -9162077077732266308
+      ui_quickmap_geometry_9: 5071369009513564696
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

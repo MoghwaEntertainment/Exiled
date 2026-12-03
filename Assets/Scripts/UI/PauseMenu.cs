@@ -221,7 +221,9 @@ namespace Exiled
             }
 
             Fill(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0f, 0f, 0f, 0.78f));
-            Fill(V(0f, 0f, 1920f, 1080f), PanelColor);
+            PauseUiSkin skin = Skin;
+            if (skin != null && skin.background != null) GUI.DrawTexture(V(0f, 0f, 1920f, 1080f), skin.background, ScaleMode.ScaleAndCrop, false);
+            else Fill(V(0f, 0f, 1920f, 1080f), PanelColor);
             DrawTabBar();
             switch (tab)
             {
@@ -234,9 +236,17 @@ namespace Exiled
         }
 
         static readonly UiKey[] TabNames = { UiText.TabStats, UiText.TabInventory, UiText.TabMonsters, UiText.TabMap, UiText.TabSettings };
+        static readonly string[] TabIcons = { "icon_tab_stat", "icon_tab_inventory", "icon_tab_monsters", "icon_tab_map", "icon_tab_settings" };
 
         void DrawTabBar()
         {
+            PauseUiSkin skin = Skin;
+            if (skin != null && skin.tabNormal != null && skin.tabSelected != null)
+            {
+                DrawTabBarSkinned(skin);
+                return;
+            }
+
             const float tabW = 250f, tabH = 64f, y = 28f;
             float x0 = (1920f - tabW * TabCount) * 0.5f;
             ButtonGlyph(V(x0 - 110f, y + 10f, 80f, 44f), UiText.Button(UiText.PadLB, UiText.KeyQ, UsingPad));
@@ -250,6 +260,28 @@ namespace Exiled
                 if (on) Fill(V(x0 + tabW * i + 20f, y + tabH - 5f, tabW - 40f, 5f), Accent);
             }
             Fill(V(60f, y + tabH + 14f, 1800f, 2f), Line);
+        }
+
+        // 시안 (Layouts/ui_pause_*.json navigation 그룹) 좌표 그대로
+        void DrawTabBarSkinned(PauseUiSkin skin)
+        {
+            if (skin.panelFilled != null) Sliced(D(0f, 0f, 1672f, 82f), skin.panelFilled, skin.panelBorderPx, Color.white);
+            ButtonGlyph(D(45f, 13f, 105f, 52f), UiText.Button(UiText.PadLB, UiText.KeyQ, UsingPad));
+            ButtonGlyph(D(1515f, 13f, 105f, 52f), UiText.Button(UiText.PadRB, UiText.KeyE, UsingPad));
+            for (int i = 0; i < TabCount; i++)
+            {
+                float x = 190f + 262f * i;
+                bool on = (int)tab == i;
+                Sliced(D(x, 9f, 240f, 63f), on ? skin.tabSelected : skin.tabNormal, skin.tabBorderXPx, skin.tabBorderPx, Color.white);
+                Texture2D icon = skin.Icon(TabIcons[i]);
+                // 글자 · 아이콘은 양 끝 장식 안쪽(좌우 36)에, 탭 높이 가운데로
+                if (icon != null)
+                {
+                    Icon(D(x + 42f, 22f, 32f, 37f), icon, on ? Color.white : new Color(1f, 1f, 1f, 0.75f));
+                    Label(D(x + 78f, 9f, 124f, 61f), TabNames[i].Text, F(24f), Parchment, TextAnchor.MiddleCenter, on);
+                }
+                else Label(D(x + 36f, 9f, 168f, 61f), TabNames[i].Text, F(26f), Parchment, TextAnchor.MiddleCenter, on);
+            }
         }
 
         // ───────────────────────── 그리기 도구 (1920×1080 기준 좌표) ─────────────────────────
@@ -341,9 +373,107 @@ namespace Exiled
 
         void ButtonGlyph(Rect r, string text)
         {
+            int size = Mathf.Clamp(Mathf.RoundToInt(r.height / scale * 0.4f), 12, 34); // 글자 크기는 칸 높이에 맞춤
+            PauseUiSkin skin = Skin;
+            if (skin != null && skin.keycap != null)
+            {
+                Sliced(r, skin.keycap, skin.keycapBorderPx, Color.white);
+                Label(r, text, size, Parchment, TextAnchor.MiddleCenter);
+                return;
+            }
             Fill(r, new Color(1f, 1f, 1f, 0.12f));
             Frame(r, new Color(1f, 1f, 1f, 0.35f), 2f);
-            Label(r, text, 22, TextColor, TextAnchor.MiddleCenter, true);
+            Label(r, text, size, TextColor, TextAnchor.MiddleCenter, true);
+        }
+
+        // ───────────────────────── 시안 리소스 (Assets/UI → Resources/UI/PauseUiSkin) ─────────────────────────
+
+        static readonly Color Parchment = new Color(0.933f, 0.894f, 0.82f); // 시안 글자색 #eee4d1
+
+        static PauseUiSkin Skin => PauseUiSkin.Current;
+
+        /// <summary>칸 · 줄 · 판 · 설명창 프레임이 다 있으면 시안 배치로 그림 (없으면 예전 임시 배치)</summary>
+        static bool UseSkinFrames
+        {
+            get
+            {
+                PauseUiSkin s = Skin;
+                return s != null && s.panelFilled != null && s.slotNormal != null && s.slotSelected != null &&
+                       s.rowNormal != null && s.rowSelected != null && s.descriptionPanel != null;
+            }
+        }
+
+        void SkinPanel(Rect r) => Sliced(r, Skin.panelFilled, Skin.panelBorderPx, Color.white);
+        void SkinDescription(Rect r) => Sliced(r, Skin.descriptionPanel, Skin.descriptionBorderPx, Color.white);
+        void SkinSlot(Rect r, bool selected) => Sliced(r, selected ? Skin.slotSelected : Skin.slotNormal, Skin.slotBorderPx, Color.white);
+
+        void SkinRow(Rect r, bool selected, float alpha = 1f) =>
+            Sliced(r, selected ? Skin.rowSelected : Skin.rowNormal, selected ? Skin.rowSelectedBorderPx : Skin.rowNormalBorderPx, new Color(1f, 1f, 1f, alpha));
+
+        /// <summary>시안 글자 (#eee4d1)</summary>
+        void Text(Rect r, string text, float designSize, TextAnchor anchor = TextAnchor.MiddleLeft, bool bold = false, bool wrap = false) =>
+            Label(r, text, F(designSize), Parchment, anchor, bold, wrap);
+
+        /// <summary>시안 좌표(1672×941) → 화면</summary>
+        Rect D(float x, float y, float w, float h)
+        {
+            const float k = PauseUiSkin.DesignScale;
+            return V(x * k, y * k, w * k, h * k);
+        }
+
+        /// <summary>시안 글자 크기 → 메뉴 기준(1080p) 글자 크기. 시안 글자가 커서 전체를 TextScale 만큼 줄여 씀</summary>
+        static int F(float designSize) => Mathf.RoundToInt(designSize * PauseUiSkin.DesignScale * TextScale);
+
+        const float TextScale = 0.8f;
+
+        void Sliced(Rect r, Texture2D tex, int borderPx, Color tint) => Sliced(r, tex, borderPx, borderPx, tint);
+
+        /// <summary>9-slice: 모서리(장식)는 비율 그대로 frameScale 크기로, 가운데만 늘림. 칸이 작으면 모서리를 줄임</summary>
+        void Sliced(Rect r, Texture2D tex, int borderXPx, int borderYPx, Color tint)
+        {
+            if (tex == null || r.width <= 0f || r.height <= 0f) return;
+            PauseUiSkin skin = Skin;
+            float k = PauseUiSkin.DesignScale * scale * (skin != null ? skin.frameScale : 1f);
+            float bx = Mathf.Min(borderXPx * k, r.width * 0.5f), by = Mathf.Min(borderYPx * k, r.height * 0.5f);
+            float u = Mathf.Clamp01((float)borderXPx / tex.width), v = Mathf.Clamp01((float)borderYPx / tex.height);
+            float[] xs = { r.x, r.x + bx, r.xMax - bx, r.xMax };
+            float[] ys = { r.y, r.y + by, r.yMax - by, r.yMax };
+            float[] us = { 0f, u, 1f - u, 1f };
+            float[] vs = { 1f, 1f - v, v, 0f }; // 화면 위 → 아래 = 텍스처 v 1 → 0
+
+            Color old = GUI.color;
+            GUI.color = tint;
+            for (int iy = 0; iy < 3; iy++)
+                for (int ix = 0; ix < 3; ix++)
+                {
+                    Rect dst = Rect.MinMaxRect(xs[ix], ys[iy], xs[ix + 1], ys[iy + 1]);
+                    if (dst.width <= 0f || dst.height <= 0f) continue;
+                    GUI.DrawTextureWithTexCoords(dst, tex, Rect.MinMaxRect(us[ix], vs[iy + 1], us[ix + 1], vs[iy]), true);
+                }
+            GUI.color = old;
+        }
+
+        /// <summary>원본 비율 그대로 그림. flipX 면 좌우 반전</summary>
+        static void Picture(Rect r, Texture2D tex, Color tint, bool flipX = false)
+        {
+            if (tex == null) return;
+            Color old = GUI.color;
+            GUI.color = tint;
+            if (flipX) GUI.DrawTextureWithTexCoords(r, tex, new Rect(1f, 0f, -1f, 1f), true);
+            else GUI.DrawTexture(r, tex, ScaleMode.StretchToFill, true);
+            GUI.color = old;
+        }
+
+        /// <summary>두 점을 잇는 선 (화면 px)</summary>
+        static void Line2(Vector2 a, Vector2 b, float width, Color c)
+        {
+            Vector2 d = b - a;
+            float len = d.magnitude;
+            if (len < 0.5f) return;
+            Matrix4x4 m = GUI.matrix;
+            GUIUtility.RotateAroundPivot(Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg, a);
+            Fill(new Rect(a.x, a.y - width * 0.5f, len, width), c);
+            GUI.matrix = m;
         }
 
         // ───────────────────────── 아이콘 ─────────────────────────
@@ -361,28 +491,52 @@ namespace Exiled
             return t;
         }
 
-        static Texture2D WeaponIcon(WeaponType w)
+        static string WeaponKey(WeaponType w) => w == WeaponType.Hammer ? "hammer" : w == WeaponType.Spear ? "spear" : "sword";
+
+        /// <summary>시안 아이콘 (Assets/UI/Icons, 파일 이름) → 없으면 null</summary>
+        static Texture2D SkinIcon(string name)
         {
-            switch (w)
-            {
-                case WeaponType.Hammer: return LoadIcon("hammer");
-                case WeaponType.Spear: return LoadIcon("spear");
-                default: return LoadIcon("sword");
-            }
+            PauseUiSkin skin = Skin;
+            return skin != null ? skin.Icon(name) : null;
         }
 
+        static Texture2D WeaponIcon(WeaponType w) => Or(SkinIcon("icon_weapon_" + WeaponKey(w)), LoadIcon(WeaponKey(w)));
+
+        static Texture2D Or(Texture2D a, Texture2D b) => a != null ? a : b;
+
+        /// <summary>무기 스킬 아이콘 (slot 0~3)</summary>
+        static Texture2D SkillIcon(WeaponType w, int slot) => SkinIcon("icon_skill_" + WeaponKey(w) + "_" + (slot + 1));
+
+        /// <summary>ITEM 테이블 Icon 열 → 무기 종류 → 분류 기본 아이콘 순서</summary>
         static Texture2D ItemIcon(ItemTable.Item item)
         {
             if (item != null)
             {
+                Texture2D own = SkinIcon(item.icon);
+                if (own != null) return own;
                 switch (item.subType)
                 {
-                    case "SWORD": return LoadIcon("sword");
-                    case "HAMMER": return LoadIcon("hammer");
-                    case "SPEAR": return LoadIcon("spear");
+                    case "SWORD": return WeaponIcon(WeaponType.Sword);
+                    case "HAMMER": return WeaponIcon(WeaponType.Hammer);
+                    case "SPEAR": return WeaponIcon(WeaponType.Spear);
                 }
+                Texture2D category = CategoryIcon(InventoryCategory(item));
+                if (category != null) return category;
             }
-            return LoadIcon("book"); // 아이템 아이콘이 생기기 전 임시
+            return Or(SkinIcon("icon_item_holy_book"), LoadIcon("book"));
+        }
+
+        /// <summary>소지품 분류 아이콘 (0 키 아이템, 1 소모품, 2 유물, 3 무기)</summary>
+        static Texture2D CategoryIcon(int category)
+        {
+            switch (category)
+            {
+                case 0: return SkinIcon("icon_category_key");
+                case 1: return SkinIcon("icon_item_potion");
+                case 2: return SkinIcon("icon_relic_locket");
+                case 3: return SkinIcon("icon_weapon_sword");
+                default: return null;
+            }
         }
 
         Texture2D circleTex, ringTex;

@@ -124,6 +124,12 @@ namespace Exiled
 
         void DrawStats()
         {
+            if (UseSkinFrames)
+            {
+                DrawStatsSkinned();
+                return;
+            }
+
             // ── 좌측: 장비
             Fill(V(60f, 120f, 880f, 930f), SectionColor);
             SectionTitle(90f, 132f, UiText.Equipment.Text);

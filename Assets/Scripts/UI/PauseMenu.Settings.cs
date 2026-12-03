@@ -131,6 +131,12 @@ namespace Exiled
 
         void DrawSettings()
         {
+            if (UseSkinFrames)
+            {
+                DrawSettingsSkinned();
+                return;
+            }
+
             List<Option>[] all = SettingOptions;
 
             // 분류
