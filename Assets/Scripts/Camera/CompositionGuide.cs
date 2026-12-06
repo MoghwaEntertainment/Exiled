@@ -126,15 +126,17 @@ namespace Exiled
                   .Append(" · 점프 ").Append(GameInput.KeyName(gi.Jump))
                   .Append(" · 돌진 ").Append(GameInput.KeyName(gi.Dash)).Append(" (돌진 후 홀드 = 달리기: 방향키 없이도 보는 방향으로, 공중 돌진 후에도 유지 · 공중 = 공중 돌진)")
                   .AppendLine();
-                sb.Append("공격 ").Append(GameInput.KeyName(gi.Attack)).Append(" (현재 무기, 공중 ↓ = 하단 쳐내기)")
-                  .Append(" · 갈고리 ").Append(GameInput.KeyName(gi.Grapple)).AppendLine();
-                sb.Append("스킬 ").Append(skill).Append(": ↑+").Append(skill).Append(" 슈퍼 점프(검) · ←→+").Append(skill)
-                  .Append(" 창 돌진(불) · ").Append(skill).AppendLine(" 홀드 파쇄(둔기, 전기) — 쓰면 그 무기로 바뀜");
+                string swap = GameInput.KeyName(gi.Swap);
+                sb.Append("공격 ").Append(GameInput.KeyName(gi.Attack)).AppendLine(" (현재 무기, 공중 ↓ = 하단 쳐내기)");
+                sb.Append("전투 스킬 ").Append(skill).Append(" / ↑+").Append(skill).Append(" / ↓+").Append(skill)
+                  .AppendLine(" — 검: 파고베기 · 연환참 · 흘려베기 / 망치: 분쇄격 · 올려깨기 · 지면강타 / 창: 집중연격 · 꿰뚫기 · 물러찌르기");
+                sb.Append("교체 스킬 ").Append(swap).Append(": ↑+").Append(swap).Append(" 슈퍼 점프(검) · ←→+").Append(swap)
+                  .Append(" 창 돌진(불) · ").Append(swap).AppendLine(" 홀드 파쇄(망치, 전기) — 쓰면 그 무기로 바뀜");
                 sb.Append("패드: 점프 ").Append(GameInput.KeyName(gi.Jump, pad))
                   .Append(" · 공격 ").Append(GameInput.KeyName(gi.Attack, pad))
                   .Append(" · 스킬 ").Append(GameInput.KeyName(gi.Skill, pad))
                   .Append(" · 돌진 ").Append(GameInput.KeyName(gi.Dash, pad))
-                  .Append(" · 갈고리 ").Append(GameInput.KeyName(gi.Grapple, pad)).AppendLine();
+                  .Append(" · 교체 ").Append(GameInput.KeyName(gi.Swap, pad)).AppendLine();
             }
             sb.AppendLine("[Esc / 패드 Start] 환경설정 — 키 배치 변경");
 

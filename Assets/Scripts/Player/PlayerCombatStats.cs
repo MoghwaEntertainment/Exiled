@@ -32,8 +32,11 @@ namespace Exiled
     /// 전투 수치. 캐릭터 1 x 1.5m (판정 위·아래 위치 값은 키 1.8m 때 잡은 값 그대로). 판정 오프셋은 발 기준, x는 바라보는 방향 기준.
     /// 값의 원본은 Assets/Table/ActionConfig.xlsm (GameConfig 시트). 원소(Element)는 테이블에 없고 여기서 정한다.
     ///
-    /// 무기 교체: 스킬을 쓰면 그 스킬의 무기로 바뀌고, 이후 기본 공격도 그 무기(원소)로 나간다.
-    ///   ↑ + 스킬 = 검 슈퍼 점프 / ←→ + 스킬 = 창 돌진 / 스킬 홀드 = 둔기 파쇄
+    /// 교체 스킬 (S / LT): 쓰면 그 스킬의 무기로 바뀌고, 이후 기본 공격 · 전투 스킬도 그 무기(원소)로 나간다.
+    ///   ↑ + 교체 = 검 슈퍼 점프 / ←→ + 교체 = 창 돌진 / 교체 홀드 = 망치 파쇄
+    /// 전투 스킬 (A / RT): 그대로 · ↑ · ↓ 로 지금 들고 있는 무기의 스킬 3개.
+    ///   검 = 파고베기 · 연환참 · 흘려베기 / 망치 = 분쇄격 · 올려깨기 · 지면강타 / 창 = 집중연격 · 꿰뚫기 · 물러찌르기
+    /// 전투 스킬 수치는 임시값. 테이블에 키가 없으면 에셋 값을 그대로 쓴다 (반영 때 '테이블에 없는 키' 경고로 목록이 보임).
     /// 기본 공격 판정은 지금은 모든 무기가 같은 값을 쓴다 (무기별 모션이 정해지면 분리).
     /// </summary>
     [CreateAssetMenu(menuName = "Exiled/Player Combat Stats", fileName = "PlayerCombatStats")]
@@ -82,6 +85,76 @@ namespace Exiled
         [TableKey("Atk_HammerSmash")] public AttackDefinition hammerSmash = new AttackDefinition(1.1f, 0.8f, 1.6f, 1.6f, 0.12f, 0.45f, 2f);
         [Tooltip("파쇄 — 약한 벽을 부순다. 차지 밸류: 들인 시간보다 세게 (기본 3.5배)")]
         [TableKey("Atk_HammerCharged")] public AttackDefinition hammerChargedSmash = new AttackDefinition(1.3f, 0.9f, 2.2f, 2.0f, 0.15f, 0.6f, 7f);
+
+        // ───────────────────────── 전투 스킬 (A / RT : 그대로 · ↑ · ↓) ─────────────────────────
+
+        [Header("검 전투 스킬 — 스킬 : 파고베기 (짧게 전진하며 벰, 무적 없음)")]
+        [TableKey("Atk_SwordLunge")] public AttackDefinition swordLunge = new AttackDefinition(1.0f, 0.95f, 1.8f, 1.1f, 0.12f, 0.35f, 1.5f);
+        [TableKey("Skill_SwordLungeDistance")] public float swordLungeDistance = 1.5f;
+        [TableKey("Skill_SwordLungeSpeed")] public float swordLungeSpeed = 15f;
+
+        [Header("검 전투 스킬 — ↑ + 스킬 : 연환참 (추가 입력으로 최대 3회, 마지막 타격 피해가 가장 높음)")]
+        [Tooltip("판정 cooldown = 다음 타격까지 최소 간격 (3타는 연환참 재사용 대기)")]
+        [TableKey("Atk_SwordChain1")] public AttackDefinition swordChain1 = new AttackDefinition(1.05f, 0.95f, 2.0f, 1.1f, 0.1f, 0.15f, 1f);
+        [TableKey("Atk_SwordChain2")] public AttackDefinition swordChain2 = new AttackDefinition(1.05f, 0.95f, 2.0f, 1.1f, 0.1f, 0.15f, 1f);
+        [TableKey("Atk_SwordChain3")] public AttackDefinition swordChain3 = new AttackDefinition(1.15f, 0.95f, 2.3f, 1.2f, 0.12f, 0.45f, 2f);
+        [Tooltip("타격 뒤 이 시간 안에 다시 누르면 다음 타격. 안 누르면 거기서 끝 (그 사이 회피 가능)")]
+        [TableKey("Skill_SwordChainWindow")] public float swordChainWindow = 0.45f;
+
+        [Header("검 전투 스킬 — ↓ + 스킬 : 흘려베기 (성공 = 즉시 반격 + FP 회복 + 일반 투사체 반사, 실패 = 짧은 빈틈)")]
+        [TableKey("Skill_SwordParryWindow")] public float swordParryWindow = 0.2f;
+        [TableKey("Skill_SwordParryFailLag")] public float swordParryFailLag = 0.3f;
+        [TableKey("Skill_SwordParryCooldown")] public float swordParryCooldown = 0.5f;
+        [TableKey("Skill_SwordParryFpGain")] public float swordParryFpGain = 10f;
+        [TableKey("Atk_SwordCounter")] public AttackDefinition swordCounter = new AttackDefinition(1.1f, 0.95f, 2.2f, 1.2f, 0.12f, 0f, 2.5f);
+
+        [Header("망치 전투 스킬 — 스킬 : 분쇄격 (긴 준비 후 크게 내려침, 무너진 적 추가 피해)")]
+        [TableKey("Skill_HammerCrushWindup")] public float hammerCrushWindup = 0.55f;
+        [TableKey("Atk_HammerCrush")] public AttackDefinition hammerCrush = new AttackDefinition(1.2f, 0.8f, 2.0f, 1.8f, 0.15f, 0.8f, 5f);
+        [TableKey("Skill_HammerCrushBrokenBonus")] public float hammerCrushBrokenBonus = 1.5f;
+
+        [Header("망치 전투 스킬 — ↑ + 스킬 : 올려깨기 (스태거 비중 높음, 띄우기, 비행형 스태거 2배)")]
+        [TableKey("Atk_HammerUpper")] public AttackDefinition hammerUpper = new AttackDefinition(0.9f, 1.5f, 1.8f, 2.4f, 0.15f, 0.5f, 1.5f);
+        [TableKey("Skill_HammerUpperStaggerScale")] public float hammerUpperStaggerScale = 2.5f;
+        [TableKey("Skill_HammerUpperFlyingBonus")] public float hammerUpperFlyingBonus = 2f;
+
+        [Header("망치 전투 스킬 — ↓ + 스킬 : 지면강타 (지상에서만. 직접 타격 강 + 전방 충격파 약, 공중 적 무효)")]
+        [TableKey("Atk_HammerSlam")] public AttackDefinition hammerSlam = new AttackDefinition(0.9f, 0.5f, 1.4f, 1.0f, 0.12f, 0.6f, 3f);
+        [TableKey("Atk_HammerShockwave")] public AttackDefinition hammerShockwave = new AttackDefinition(2.8f, 0.25f, 2.4f, 0.5f, 0.15f, 0f, 1f);
+
+        [Header("창 전투 스킬 — 스킬 : 집중연격 (제자리 연속 공격, 타격마다 출혈)")]
+        [TableKey("Skill_SpearFocusDuration")] public float spearFocusDuration = 0.6f;
+        [TableKey("Skill_SpearFocusInterval")] public float spearFocusInterval = 0.1f;
+        [Tooltip("판정 cooldown = 끝난 뒤 재사용 대기")]
+        [TableKey("Atk_SpearFocus")] public AttackDefinition spearFocus = new AttackDefinition(1.3f, 0.95f, 2.4f, 0.8f, 0f, 0.5f, 0.4f);
+
+        [Header("창 전투 스킬 — ↑ + 스킬 : 꿰뚫기 (짧은 준비 후 일직선 긴 관통, 출혈 효율 낮음)")]
+        [TableKey("Skill_SpearPierceWindup")] public float spearPierceWindup = 0.2f;
+        [TableKey("Atk_SpearPierce")] public AttackDefinition spearPierce = new AttackDefinition(2.75f, 0.95f, 5.0f, 0.5f, 0.12f, 0.6f, 1.5f);
+        [TableKey("Skill_SpearPierceBleedRate")] public float spearPierceBleedRate = 0.5f;
+
+        [Header("창 전투 스킬 — ↓ + 스킬 : 물러찌르기 (뒤로 짧게 이동하며 전방 공격, 지형에 막히면 덜 감)")]
+        [TableKey("Atk_SpearRetreat")] public AttackDefinition spearRetreat = new AttackDefinition(1.4f, 0.95f, 2.2f, 0.7f, 0.15f, 0.45f, 1f);
+        [TableKey("Skill_SpearRetreatDistance")] public float spearRetreatDistance = 2f;
+        [TableKey("Skill_SpearRetreatSpeed")] public float spearRetreatSpeed = 12f;
+
+        [Header("스태거 · 출혈 (임시 — 받는 적이 생기면 사용, 지금은 판정 정보에만 실림)")]
+        [Tooltip("스태거 = 피해 × 무기별 비율 × 스킬 배율. 모든 무기가 주지만 망치가 압도적")]
+        [TableKey("Stagger_SwordRate")] public float swordStaggerRate = 1f;
+        [TableKey("Stagger_SpearRate")] public float spearStaggerRate = 0.5f;
+        [TableKey("Stagger_HammerRate")] public float hammerStaggerRate = 3f;
+        [Tooltip("창 타격 1회당 출혈 누적 (기본 공격 · 창 돌진 · 집중연격 · 물러찌르기, 꿰뚫기는 비율만큼)")]
+        [TableKey("Bleed_SpearPerHit")] public float spearBleedPerHit = 1f;
+
+        public float StaggerRateOf(WeaponType weapon)
+        {
+            switch (weapon)
+            {
+                case WeaponType.Spear: return spearStaggerRate;
+                case WeaponType.Hammer: return hammerStaggerRate;
+                default: return swordStaggerRate;
+            }
+        }
 
         public Element ElementOf(WeaponType weapon)
         {

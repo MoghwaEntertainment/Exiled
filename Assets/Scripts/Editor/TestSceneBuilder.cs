@@ -458,7 +458,7 @@ namespace Exiled.EditorTools
             GrapplePointAt(root, 122f, 10.5f);
             GrapplePointAt(root, 127f, 10.5f);
             NoClimb(root, "Grapple_PlatformEnd", 132f, 0f, 140f, 7f);
-            Label(root, 124.5f, 12.8f, "갈고리 (S / LT) — 잡을 수 있는 포인트는 흰색");
+            Label(root, 124.5f, 12.8f, "갈고리 (지금 키 없음) — 잡을 수 있는 포인트는 흰색");
             Label(root, 136f, 9.2f, "끝");
         }
 

@@ -14,8 +14,9 @@ namespace Exiled
     ///  점프                           X              A
     ///  돌진 (대시)                     C              LB      * 지상 돌진 후 누르고 있으면 달리기
     ///  공격                           Z              RB      * 현재 무기로 공격
-    ///  스킬                           A              RT      * ↑ 슈퍼 점프(검) / ←→ 창 돌진 / 홀드 파쇄(둔기) — 쓰면 그 무기로 바뀜
-    ///  갈고리                         S              LT
+    ///  전투 스킬                      A              RT      * 그대로 / ↑ / ↓ — 현재 무기의 스킬 3개 (PlayerCombat.Skills.cs)
+    ///  교체 스킬                      S              LT      * ↑ 슈퍼 점프(검) / ←→ 창 돌진 / 홀드 파쇄(망치) — 쓰면 그 무기로 바뀜
+    ///  갈고리                         -              -       * 미확정 — 지금은 키 없음
     ///
     /// 메뉴 (UI 맵 — 3주차 일시정지 기획서)
     ///  일시정지 열기 / 닫기            Enter          Start
@@ -51,7 +52,10 @@ namespace Exiled
         public InputAction Jump { get; private set; }
         public InputAction Dash { get; private set; }
         public InputAction Attack { get; private set; }
+        /// <summary>전투 스킬 (A / RT) — 그대로 · ↑ · ↓ 로 현재 무기의 스킬 3개</summary>
         public InputAction Skill { get; private set; }
+        /// <summary>교체 스킬 (S / LT) — ↑ 슈퍼 점프(검) · ←→ 창 돌진 · 홀드 파쇄(망치). 쓰면 그 무기로 바뀜</summary>
+        public InputAction Swap { get; private set; }
         public InputAction Grapple { get; private set; }
 
         public InputAction Pause { get; private set; }
@@ -100,6 +104,7 @@ namespace Exiled
             Dash = Map.FindAction("Dash", true);
             Attack = Map.FindAction("Attack", true);
             Skill = Map.FindAction("Skill", true);
+            Swap = Map.FindAction("Swap", true);
             Grapple = Map.FindAction("Grapple", true);
 
             UiMap = Asset.FindActionMap("UI", false);
@@ -225,6 +230,7 @@ namespace Exiled
                     Dash.Disable();
                     Attack.Disable();
                     Skill.Disable();
+                    Swap.Disable();
                     Grapple.Disable();
                 }
             }
@@ -308,7 +314,8 @@ namespace Exiled
             AddButton(map, "Dash", "<Keyboard>/c", "<Gamepad>/leftShoulder");
             AddButton(map, "Attack", "<Keyboard>/z", "<Gamepad>/rightShoulder");
             AddButton(map, "Skill", "<Keyboard>/a", "<Gamepad>/rightTrigger");
-            AddButton(map, "Grapple", "<Keyboard>/s", "<Gamepad>/leftTrigger");
+            AddButton(map, "Swap", "<Keyboard>/s", "<Gamepad>/leftTrigger");
+            map.AddAction("Grapple", InputActionType.Button); // 미확정 — 교체 스킬에 자리를 내주고 지금은 키 없음
 
             AddUiMap(asset);
             return asset;

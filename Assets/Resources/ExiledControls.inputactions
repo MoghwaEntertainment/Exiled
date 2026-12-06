@@ -51,6 +51,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Swap",
+                    "type": "Button",
+                    "id": "5856dd36-21fc-4333-9b31-a7f72545112b",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Grapple",
                     "type": "Button",
                     "id": "d433ef23-f6ab-492c-8889-3a37625bee0a",
@@ -217,6 +226,17 @@
                 },
                 {
                     "name": "",
+                    "id": "b29dd615-9ecf-4911-832d-c6d44596b563",
+                    "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Swap",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "446ea8d4-5308-4302-9af1-d9e1198d96b6",
                     "path": "<Gamepad>/rightTrigger",
                     "interactions": "",
@@ -228,23 +248,12 @@
                 },
                 {
                     "name": "",
-                    "id": "5c84cb74-151f-48a0-adba-d4586e6ee9e5",
-                    "path": "<Keyboard>/s",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Grapple",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "d661c0a4-1e1f-4002-84a7-ebea0a67c0ca",
+                    "id": "1dc99405-0385-4a5a-b057-4a26d510952a",
                     "path": "<Gamepad>/leftTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
-                    "action": "Grapple",
+                    "action": "Swap",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

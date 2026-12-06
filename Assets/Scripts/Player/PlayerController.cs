@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Exiled
 {
-    public enum PlayerState { Normal, Dash, AirDash, Grapple, Rush, SuperJumpWindup, Frozen }
+    public enum PlayerState { Normal, Dash, AirDash, Grapple, Rush, SuperJumpWindup, Frozen, SkillMove }
 
     /// <summary>
     /// 플레이어 이동. 1 유닛 = 1m, 피벗 = 발 바닥.
@@ -51,6 +51,14 @@ namespace Exiled
         public Vector2 FeetPosition => rb != null ? rb.position : (Vector2)transform.position;
         public float BodyHeight => col != null ? col.size.y : 1.8f;
         public GrapplePoint GrappleCandidate { get; private set; }
+        /// <summary>전투 스킬이 잡아 둔 제자리 고정 중 (걷기 · 방향 전환 없음. 점프 · 대시 · 돌진 등을 하면 풀리고 RootBroken)</summary>
+        public bool IsRooted => Time.time < rootUntil;
+        /// <summary>Root 를 걸 때마다 증가 — 스킬이 자기 고정인지 확인용</summary>
+        public int RootId { get; private set; }
+        /// <summary>마지막 고정이 다른 행동(점프 · 대시 등)으로 풀렸는지</summary>
+        public bool RootBroken { get; private set; }
+        /// <summary>파고베기 · 물러찌르기 같은 스킬 이동 중</summary>
+        public bool IsSkillMoving => State == PlayerState.SkillMove;
 
         // 실측값 (HUD에서 수치 검증용)
         public float LastJumpHeight { get; private set; }
@@ -98,6 +106,11 @@ namespace Exiled
         float grappleTimer;
         float hookLength;
         bool hookAttached;
+
+        // 스킬 고정 / 이동 / 행동 잠금 (PlayerCombat)
+        float rootUntil = -10f;
+        float actionLockUntil = -10f;
+        float skillMoveSpeed;
 
         // 기타
         float stateTimer;
@@ -181,6 +194,7 @@ namespace Exiled
                 case PlayerState.Rush: TickRush(dt, now); break;
                 case PlayerState.SuperJumpWindup: TickSuperJumpWindup(dt, now); break;
                 case PlayerState.Frozen: TickFrozen(dt); break;
+                case PlayerState.SkillMove: TickSkillMove(dt, now); break;
             }
         }
 
@@ -240,7 +254,8 @@ namespace Exiled
         {
             // 슈퍼 점프로 올라가는 동안(최고점 · 천장까지)은 점프 · 돌진 · 갈고리로 캔슬 안 됨.
             // 그 사이에 누른 입력은 선입력 시간 안이면 슈퍼 점프가 끝나는 순간 나감
-            bool locked = IsSuperJumpRising;
+            // 흘려베기 실패 빈틈(LockActions) 동안도 마찬가지
+            bool locked = IsSuperJumpRising || now < actionLockUntil;
 
             // 대시 시작
             if (!locked && DashBuffered && now >= dashReadyTime)
@@ -278,6 +293,8 @@ namespace Exiled
             float maxSpeed = IsRunning ? stats.runSpeed : stats.walkSpeed;
             float moveX = move.x != 0f ? move.x : (IsRunning ? Facing : 0f);
             float targetX = moveX * maxSpeed;
+            bool rooted = IsRooted; // 전투 스킬 준비 · 연속 동작 중: 걷기 · 방향 전환 없음 (점프 · 대시로는 풀림)
+            if (rooted) targetX = 0f;
 
             // 수평 이동 (관성 거의 없음)
             bool controlLocked = now < wallJumpLockUntil;
@@ -289,7 +306,7 @@ namespace Exiled
                     : (accelerating ? stats.airAccelTime : stats.airDecelTime);
                 float rate = t <= 0.0001f ? float.MaxValue : stats.runSpeed / t;
                 v.x = Mathf.MoveTowards(v.x, targetX, rate * dt);
-                if (move.x != 0f) Facing = move.x > 0f ? 1 : -1;
+                if (move.x != 0f && !rooted) Facing = move.x > 0f ? 1 : -1;
             }
             if (WallDirection != 0 && v.x * WallDirection > 0f) v.x = 0f; // 벽에 비비지 않기
 
@@ -381,6 +398,7 @@ namespace Exiled
 
         void StartJump(ref Vector2 v, float height)
         {
+            BreakRoot();
             v.y = JumpVelocity(height);
             jumpRising = true;
             IsSuperJumpRising = false; // 슈퍼 점프 중 점프 = 슈퍼 점프 캔슬 (머리 위 판정 끝)
@@ -437,6 +455,7 @@ namespace Exiled
 
         void StartDash(bool air)
         {
+            BreakRoot();
             moveDir = InputDirOrFacing();
             Facing = moveDir;
             State = air ? PlayerState.AirDash : PlayerState.Dash;
@@ -555,6 +574,7 @@ namespace Exiled
 
         void StartGrapple(GrapplePoint target)
         {
+            BreakRoot();
             grappleTarget = target;
             State = PlayerState.Grapple;
             hookAttached = false;
@@ -624,6 +644,7 @@ namespace Exiled
             if (IsDashing) EndDash(now);
 
             if (!IsGrounded) rushAirUsed++;
+            BreakRoot();
             moveDir = (dir != 0 && !IsWallSliding) ? (dir > 0 ? 1 : -1) : InputDirOrFacing();
             Facing = moveDir;
             State = PlayerState.Rush;
@@ -655,11 +676,82 @@ namespace Exiled
             ClampHorizontalToMoveSpeed();
         }
 
+        // ───────────────────────── 스킬 고정 · 이동 · 행동 잠금 (PlayerCombat에서 호출) ─────────────────────────
+
+        /// <summary>제자리 고정 (분쇄격 · 꿰뚫기 준비, 집중연격, 흘려베기). 점프 · 대시 · 돌진 등을 하면 풀린다</summary>
+        public void Root(float duration)
+        {
+            rootUntil = Time.time + Mathf.Max(0f, duration);
+            RootId++;
+            RootBroken = false;
+        }
+
+        public void Unroot() => rootUntil = -10f;
+
+        void BreakRoot()
+        {
+            if (Time.time >= rootUntil) return;
+            rootUntil = -10f;
+            RootBroken = true;
+        }
+
+        /// <summary>점프 · 대시 · 갈고리 잠금 (흘려베기 실패 빈틈). 이 동안 누른 입력은 선입력 시간 안이면 풀리는 순간 나감</summary>
+        public void LockActions(float duration) => actionLockUntil = Mathf.Max(actionLockUntil, Time.time + duration);
+
+        /// <summary>
+        /// 거리 기반 수평 이동 (파고베기 전진 · 물러찌르기 후퇴). 벽에 막히면 그만큼 덜 간다. 점프 · 대시로 캔슬.
+        /// 공중이면 중력은 받는다.
+        /// </summary>
+        /// <param name="keepFacing">true 면 바라보는 방향은 그대로 (뒤로 물러나며 앞을 찌를 때)</param>
+        public bool TryStartSkillMove(int dir, float distance, float speed, bool keepFacing)
+        {
+            if (stats == null || distance <= 0f || speed <= 0f) return false;
+            if (State == PlayerState.Frozen || State == PlayerState.SuperJumpWindup || IsSuperJumpRising) return false;
+            float now = Time.time;
+            if (State == PlayerState.Grapple) EndGrapple(false);
+            if (IsDashing) EndDash(now);
+            if (State == PlayerState.Rush) EndRush();
+            BreakRoot();
+            moveDir = dir >= 0 ? 1 : -1;
+            if (!keepFacing) Facing = moveDir;
+            State = PlayerState.SkillMove;
+            remaining = distance;
+            skillMoveSpeed = speed;
+            IsWallSliding = false;
+            jumpRising = false;
+            trackingApex = false;
+            ActionId++;
+            return true;
+        }
+
+        void TickSkillMove(float dt, float now)
+        {
+            if (JumpBuffered && CanAnyJump(now)) { EndSkillMove(); TickNormal(dt, now); return; }
+            if (DashBuffered && CanStartDash(now)) { EndSkillMove(); TickNormal(dt, now); return; }
+            if (remaining <= 0.0001f || WallDirection == moveDir) { EndSkillMove(); TickNormal(dt, now); return; }
+            float step = Mathf.Min(skillMoveSpeed * dt, remaining);
+            remaining -= step;
+            float vy = 0f;
+            if (!IsGrounded)
+            {
+                vy = rb.linearVelocity.y - stats.Gravity * stats.fallGravityMultiplier * dt;
+                if (vy < -stats.maxFallSpeed) vy = -stats.maxFallSpeed;
+            }
+            rb.linearVelocity = new Vector2(moveDir * step / dt, vy);
+        }
+
+        void EndSkillMove()
+        {
+            State = PlayerState.Normal;
+            ClampHorizontalToMoveSpeed();
+        }
+
         // ───────────────────────── 슈퍼 점프 — 검을 위로 찌르며 튀어오름 (PlayerCombat에서 호출) ─────────────────────────
 
         public bool TryStartSuperJump()
         {
             if (stats == null || !IsGrounded || State != PlayerState.Normal) return false;
+            BreakRoot();
             State = PlayerState.SuperJumpWindup;
             stateTimer = stats.superJumpWindup;
             rb.linearVelocity = Vector2.zero;
@@ -695,6 +787,7 @@ namespace Exiled
             if (stats == null || State == PlayerState.Frozen) return;
             if (IsSuperJumpRising) return; // 슈퍼 점프가 끝날 때까지 캔슬 안 됨
             if (State == PlayerState.Grapple) EndGrapple(false);
+            BreakRoot();
             State = PlayerState.Normal;
 
             Vector2 v = rb.linearVelocity;
@@ -713,6 +806,7 @@ namespace Exiled
         {
             if (State == PlayerState.Frozen) return;
             if (State == PlayerState.Grapple) EndGrapple(false);
+            BreakRoot();
             State = PlayerState.Frozen;
             stateTimer = stats != null ? stats.hazardRespawnFreeze : 0.3f;
             respawnPending = true;
@@ -723,6 +817,8 @@ namespace Exiled
         public void TeleportTo(Vector2 position)
         {
             if (State == PlayerState.Grapple) EndGrapple(false);
+            BreakRoot();
+            actionLockUntil = -10f;
             State = PlayerState.Normal;
             stateTimer = 0f;
             respawnPending = false;
@@ -775,6 +871,7 @@ namespace Exiled
                     case PlayerState.Rush: c = new Color(1f, 0.55f, 0.2f); break;
                     case PlayerState.SuperJumpWindup: c = new Color(1f, 0.95f, 0.3f); break;
                     case PlayerState.Frozen: c = new Color(1f, 0.3f, 0.3f); break;
+                    case PlayerState.SkillMove: c = new Color(0.95f, 0.85f, 0.6f); break;
                     default:
                         if (IsWallSliding) c = new Color(0.4f, 0.9f, 0.5f);
                         else if (IsSuperJumpRising) c = new Color(1f, 0.95f, 0.55f);

@@ -47,8 +47,8 @@ namespace Exiled
             new Row("점프", "Jump"),
             new Row("돌진 (홀드 = 달리기)", "Dash"),
             new Row("공격", "Attack"),
-            new Row("스킬 (방향 / 홀드)", "Skill"),
-            new Row("갈고리", "Grapple"),
+            new Row("전투 스킬 (그대로 / ↑ / ↓)", "Skill"),
+            new Row("교체 스킬 (방향 / 홀드)", "Swap"),
         };
 
         InputActionRebindingExtensions.RebindingOperation rebindOp;

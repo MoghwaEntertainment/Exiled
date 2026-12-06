@@ -5,16 +5,17 @@ using UnityEngine;
 namespace Exiled
 {
     /// <summary>
-    /// 무기 입력 — 스킬을 쓰면 그 스킬의 무기로 바뀌고, 이후 기본 공격도 그 무기(원소)로 나간다.
+    /// 무기 입력 — 교체 스킬을 쓰면 그 스킬의 무기로 바뀌고, 이후 기본 공격 · 전투 스킬도 그 무기(원소)로 나간다.
     ///   공격 (Z / RB)           → 현재 무기로 공격. 2모션 교대(성능 동일), 앞/위/아래, 대시 공격, 점프 공격
     ///                              공중 ↓ + 공격 = 하단 쳐내기 (포고)
-    ///   ↑ + 스킬 (A / RT)       → 검: 슈퍼 점프 (지상에서만, 위로 찌르며 튀어오름)
-    ///   ←→ + 스킬               → 창: 돌진 (완전 직선, 불) / 공중이면 공중 돌진
-    ///   스킬 홀드               → 둔기: 0.6초 모은 뒤 떼면 파쇄 (약한 벽), 일찍 떼면 내려치기 (전기)
-    /// 방향은 ↑ 이 ←→ 보다 우선. 공격은 이동을 막지 않는다. 스킬 쿨다운은 스킬별.
+    ///   전투 스킬 (A / RT)      → 현재 무기의 스킬 3개: 그대로 · ↑ · ↓  (PlayerCombat.Skills.cs)
+    ///   ↑ + 교체 (S / LT)       → 검: 슈퍼 점프 (지상에서만, 위로 찌르며 튀어오름)
+    ///   ←→ + 교체               → 창: 돌진 (완전 직선, 불) / 공중이면 공중 돌진
+    ///   교체 홀드               → 망치: 0.6초 모은 뒤 떼면 파쇄 (약한 벽), 일찍 떼면 내려치기 (전기)
+    /// 교체 방향은 ↑ 이 ←→ 보다 우선. 공격은 이동을 막지 않는다. 스킬 쿨다운은 스킬별.
     /// </summary>
     [DefaultExecutionOrder(-10)]
-    public class PlayerCombat : MonoBehaviour
+    public partial class PlayerCombat : MonoBehaviour
     {
         [Header("참조")]
         public PlayerCombatStats stats;
@@ -78,6 +79,8 @@ namespace Exiled
             public bool canPogo;
             public bool pogoDone;
             public Color color;
+            public float rehitInterval; // 0보다 크면 이 간격마다 같은 대상을 다시 때림 (집중연격)
+            public float nextRehit;
             public SpriteRenderer visual;
             public readonly HashSet<IHittable> hitTargets = new HashSet<IHittable>();
         }
@@ -132,26 +135,30 @@ namespace Exiled
             {
                 // 일시정지 · 키 배치 창이 열리거나 퀵맵을 누르는 동안(걷기만 가능)은 공격 · 스킬 없음, 차지는 발동 없이 취소
                 IsCharging = false;
+                CancelSkill();
                 UpdateVisuals();
                 return;
             }
             float now = Time.time;
             bool frozen = controller.State == PlayerState.Frozen;
 
-            if (!frozen)
+            if (!frozen && !InSkillLag) // 흘려베기 실패 빈틈 동안은 공격 · 스킬 입력 없음
             {
                 if (input.Attack.WasPressedThisFrame()) attackBufferedAt = now;
-                if (input.Skill.WasPressedThisFrame()) OnSkillPressed(now);
+                if (input.Swap.WasPressedThisFrame()) OnSwapPressed(now);
+                if (input.Skill.WasPressedThisFrame()) OnCombatSkillPressed(now);
 
                 // 기본 공격은 선입력 허용
                 if (now - attackBufferedAt <= stats.attackBufferTime && now >= attackReadyTime)
                 {
                     attackBufferedAt = -10f;
                     IsCharging = false; // 모으던 파쇄는 취소
+                    CancelSkill();      // 준비 · 연속 동작 중인 전투 스킬도 취소
                     DoAttack(now);
                 }
             }
 
+            UpdateSkill(now, frozen);
             UpdateCharge(now, frozen);
             UpdateVisuals();
         }
@@ -210,7 +217,8 @@ namespace Exiled
             LastActionName = WeaponName(w) + ": " + name + (comboIndex == 0 ? " [1]" : " [2]");
 
             bool downSlash = (flags & HitFlags.DownSlash) != 0;
-            Spawn(def, w, stats.ElementOf(w), flags, AttackColor(w, comboIndex), downSlash, null);
+            Spawn(def, w, stats.ElementOf(w), flags, AttackColor(w, comboIndex), downSlash, null,
+                1f, w == WeaponType.Spear ? stats.spearBleedPerHit : 0f, 0f, 0f);
         }
 
         static Color AttackColor(WeaponType w, int combo)
@@ -223,9 +231,9 @@ namespace Exiled
             }
         }
 
-        // ───────────────────────── 스킬 (방향으로 무기 선택) ─────────────────────────
+        // ───────────────────────── 교체 스킬 (S / LT + 방향으로 무기 선택) ─────────────────────────
 
-        void OnSkillPressed(float now)
+        void OnSwapPressed(float now)
         {
             if (IsCharging) return;
             Vector2 d = input.MoveDigital;
@@ -234,7 +242,7 @@ namespace Exiled
             BeginHammer(now);
         }
 
-        // 검: ↑ + 스킬
+        // 검: ↑ + 교체
         void DoSuperJump(float now)
         {
             if (!HasSuperJump || now < superJumpReadyTime) return;
@@ -255,7 +263,7 @@ namespace Exiled
                 () => controller.IsSuperJumpRising && controller.ActionId == id);
         }
 
-        // 창: ←→ + 스킬
+        // 창: ←→ + 교체
         void DoSpearRush(float now, int dir)
         {
             if (!HasSpear || now < spearReadyTime) return;
@@ -268,13 +276,14 @@ namespace Exiled
             LastActionName = grounded ? "창: 돌진" : "창: 공중 돌진";
             int id = controller.ActionId;
             Spawn(stats.spearRush, WeaponType.Spear, stats.spearElement, HitFlags.Rush, SpearColorA, false,
-                () => controller.State == PlayerState.Rush && controller.ActionId == id);
+                () => controller.State == PlayerState.Rush && controller.ActionId == id, 1f, stats.spearBleedPerHit, 0f, 0f);
         }
 
-        // 둔기: 스킬 홀드
+        // 망치: 교체 홀드
         void BeginHammer(float now)
         {
             if (!HasHammer || now < hammerReadyTime) return;
+            CancelSkill();
             SetWeapon(WeaponType.Hammer);
             IsCharging = true;
             chargeStartTime = now;
@@ -285,7 +294,7 @@ namespace Exiled
         {
             if (!IsCharging) return;
             if (frozen) { IsCharging = false; return; }
-            if (input.Skill.IsPressed()) return;
+            if (input.Swap.IsPressed()) return;
 
             // 떼는 순간 발동
             IsCharging = false;
@@ -300,7 +309,15 @@ namespace Exiled
 
         // ───────────────────────── 히트박스 ─────────────────────────
 
-        void Spawn(AttackDefinition def, WeaponType weapon, Element element, HitFlags flags, Color color, bool canPogo, Func<bool> sustain)
+        void Spawn(AttackDefinition def, WeaponType weapon, Element element, HitFlags flags, Color color, bool canPogo, Func<bool> sustain) =>
+            Spawn(def, weapon, element, flags, color, canPogo, sustain, 1f, 0f, 0f, 0f);
+
+        /// <param name="staggerScale">스태거 = 피해 × 무기별 스태거 비율 × 이 값</param>
+        /// <param name="bleed">타격 1회당 출혈 누적량</param>
+        /// <param name="rehitInterval">0보다 크면 이 간격마다 같은 대상을 다시 때림 (연속 공격)</param>
+        /// <param name="bonus">조건부 배율 (HitInfo.bonus 설명 참고)</param>
+        void Spawn(AttackDefinition def, WeaponType weapon, Element element, HitFlags flags, Color color, bool canPogo, Func<bool> sustain,
+            float staggerScale, float bleed, float rehitInterval, float bonus)
         {
             if (def == null) return;
             var h = pool.Count > 0 ? pool.Pop() : new ActiveHitbox();
@@ -311,10 +328,15 @@ namespace Exiled
             h.canPogo = canPogo;
             h.pogoDone = false;
             h.color = color;
+            h.rehitInterval = rehitInterval;
+            h.nextRehit = Time.time + rehitInterval;
             h.hitTargets.Clear();
             h.info = new HitInfo
             {
                 damage = def.damage,
+                stagger = def.damage * stats.StaggerRateOf(weapon) * staggerScale,
+                bleed = bleed,
+                bonus = bonus,
                 element = element,
                 flags = flags,
                 weapon = weapon,
@@ -338,6 +360,11 @@ namespace Exiled
                     Release(h);
                     active.RemoveAt(i);
                     continue;
+                }
+                if (h.rehitInterval > 0f && Time.time >= h.nextRehit)
+                {
+                    h.hitTargets.Clear();
+                    h.nextRehit += h.rehitInterval;
                 }
                 ProcessHitbox(h);
             }
@@ -385,6 +412,7 @@ namespace Exiled
             }
             h.sustain = null;
             h.def = null;
+            h.rehitInterval = 0f;
             h.hitTargets.Clear();
             pool.Push(h);
         }
@@ -412,11 +440,12 @@ namespace Exiled
 
             if (chargeBar != null)
             {
-                bool show = IsCharging;
+                bool windup = IsSkillWindup; // 분쇄격 · 꿰뚫기 준비도 같은 막대로
+                bool show = IsCharging || windup;
                 if (chargeBar.gameObject.activeSelf != show) chargeBar.gameObject.SetActive(show);
                 if (show)
                 {
-                    float r = ChargeRatio;
+                    float r = IsCharging ? ChargeRatio : WindupRatio;
                     chargeBar.transform.localScale = new Vector3(Mathf.Max(0.02f, r) * 1.2f, 0.12f, 1f);
                     chargeBar.color = r >= 1f ? new Color(1f, 0.9f, 0.2f) : new Color(0.4f, 0.8f, 1f);
                 }
