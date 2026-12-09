@@ -36,6 +36,9 @@ namespace Exiled
         /// <summary>흘려베기 성공 (인자 = FP 회복량). FP 가 생기면 여기에 연결</summary>
         public event Action<float> ParrySucceeded;
 
+        /// <summary>전투 스킬이 실제로 나간 순간 (스프라이트 애니메이션 연결용, PlayerSpriteAnimator). 지금은 파고베기만 알림</summary>
+        public event Action<CombatSkill> CombatSkillStarted;
+
         /// <summary>흘려베기 판정 시간 중 — 적 공격이 닿는 순간 적 쪽에서 TryParry 로 확인</summary>
         public bool IsParryActive => phase == SkillPhase.Parry;
         /// <summary>분쇄격 · 꿰뚫기 준비 중</summary>
@@ -219,6 +222,7 @@ namespace Exiled
 
             StartSkillCooldown(s, now, stats.swordLunge.cooldown);
             LastActionName = CombatSkillName(s);
+            CombatSkillStarted?.Invoke(s);
             int id = controller.ActionId;
             float minEnd = now + stats.swordLunge.activeTime;
             Spawn(stats.swordLunge, WeaponType.Sword, stats.swordElement, HitFlags.Skill, SwordColorB, false,

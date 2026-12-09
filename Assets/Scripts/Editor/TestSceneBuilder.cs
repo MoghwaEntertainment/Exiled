@@ -183,6 +183,8 @@ namespace Exiled.EditorTools
             combat.hitboxTemplate = hitbox;
             combat.chargeBar = charge;
 
+            PlayerSpriteSetup.Attach(go); // 임시 캐릭터 스프라이트 (Resources/PlayerAnim)
+
             return controller;
         }
 
