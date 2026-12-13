@@ -1,0 +1,551 @@
+{
+ "root": [
+  351,
+  841
+ ],
+ "nodes": [
+  {
+   "name": "Squash",
+   "parent": "PlayerRig",
+   "world": [
+    351.0,
+    841.0
+   ],
+   "sprite": false,
+   "pivot": null,
+   "flip": false,
+   "order": 0,
+   "tint": 1.0,
+   "size": null,
+   "rot": 0.0
+  },
+  {
+   "name": "Hip",
+   "parent": "Squash",
+   "world": [
+    351.0,
+    506.0
+   ],
+   "sprite": false,
+   "pivot": null,
+   "flip": false,
+   "order": 0,
+   "tint": 1.0,
+   "size": null,
+   "rot": 0.0
+  },
+  {
+   "name": "Torso",
+   "parent": "Hip",
+   "world": [
+    351.0,
+    506.0
+   ],
+   "sprite": true,
+   "pivot": [
+    91,
+    176
+   ],
+   "flip": false,
+   "order": 13,
+   "tint": 1.0,
+   "size": [
+    168,
+    232
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Neck",
+   "parent": "Torso",
+   "world": [
+    345.0,
+    365.0
+   ],
+   "sprite": false,
+   "pivot": null,
+   "flip": false,
+   "order": 0,
+   "tint": 1.0,
+   "size": null,
+   "rot": 0.0
+  },
+  {
+   "name": "Helmet",
+   "parent": "Neck",
+   "world": [
+    345.0,
+    371.0
+   ],
+   "sprite": true,
+   "pivot": [
+    145,
+    262
+   ],
+   "flip": false,
+   "order": 20,
+   "tint": 1.0,
+   "size": [
+    293,
+    305
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "ScarfWrap",
+   "parent": "Neck",
+   "world": [
+    347.0,
+    391.0
+   ],
+   "sprite": true,
+   "pivot": [
+    85,
+    48
+   ],
+   "flip": false,
+   "order": 19,
+   "tint": 1.0,
+   "size": [
+    172,
+    94
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "ScarfTail_Upper",
+   "parent": "Neck",
+   "world": [
+    287.0,
+    387.0
+   ],
+   "sprite": true,
+   "pivot": [
+    218,
+    8
+   ],
+   "flip": false,
+   "order": 0,
+   "tint": 1.0,
+   "size": [
+    233,
+    210
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "ScarfTail_Lower",
+   "parent": "Neck",
+   "world": [
+    293.0,
+    399.0
+   ],
+   "sprite": true,
+   "pivot": [
+    148,
+    6
+   ],
+   "flip": false,
+   "order": 1,
+   "tint": 1.0,
+   "size": [
+    169,
+    174
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "ShoulderCape",
+   "parent": "Neck",
+   "world": [
+    349.0,
+    373.0
+   ],
+   "sprite": true,
+   "pivot": [
+    125,
+    18
+   ],
+   "flip": false,
+   "order": 15,
+   "tint": 1.0,
+   "size": [
+    263,
+    157
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "UpperArm_Front",
+   "parent": "Torso",
+   "world": [
+    300.0,
+    394.0
+   ],
+   "sprite": true,
+   "pivot": [
+    60,
+    20
+   ],
+   "flip": false,
+   "order": 14,
+   "tint": 1.0,
+   "size": [
+    101,
+    127
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Forearm_Front",
+   "parent": "UpperArm_Front",
+   "world": [
+    278.0,
+    482.0
+   ],
+   "sprite": true,
+   "pivot": [
+    37,
+    18
+   ],
+   "flip": false,
+   "order": 21,
+   "tint": 1.0,
+   "size": [
+    73,
+    120
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Hand_Front",
+   "parent": "Forearm_Front",
+   "world": [
+    276.0,
+    568.0
+   ],
+   "sprite": true,
+   "pivot": [
+    39,
+    16
+   ],
+   "flip": false,
+   "order": 23,
+   "tint": 1.0,
+   "size": [
+    86,
+    97
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "UpperArm_Back",
+   "parent": "Torso",
+   "world": [
+    400.0,
+    394.0
+   ],
+   "sprite": true,
+   "pivot": [
+    60,
+    20
+   ],
+   "flip": true,
+   "order": 2,
+   "tint": 0.78,
+   "size": [
+    105,
+    130
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Forearm_Back",
+   "parent": "UpperArm_Back",
+   "world": [
+    422.0,
+    482.0
+   ],
+   "sprite": true,
+   "pivot": [
+    37,
+    18
+   ],
+   "flip": true,
+   "order": 3,
+   "tint": 0.78,
+   "size": [
+    70,
+    122
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Hand_Back",
+   "parent": "Forearm_Back",
+   "world": [
+    424.0,
+    568.0
+   ],
+   "sprite": true,
+   "pivot": [
+    39,
+    16
+   ],
+   "flip": true,
+   "order": 4,
+   "tint": 0.78,
+   "size": [
+    83,
+    86
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Thigh_Front",
+   "parent": "Hip",
+   "world": [
+    330.0,
+    545.0
+   ],
+   "sprite": true,
+   "pivot": [
+    60,
+    16
+   ],
+   "flip": false,
+   "order": 9,
+   "tint": 1.0,
+   "size": [
+    102,
+    149
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Shin_Front",
+   "parent": "Thigh_Front",
+   "world": [
+    308.0,
+    663.0
+   ],
+   "sprite": true,
+   "pivot": [
+    55,
+    20
+   ],
+   "flip": false,
+   "order": 10,
+   "tint": 1.0,
+   "size": [
+    91,
+    149
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Boot_Front",
+   "parent": "Shin_Front",
+   "world": [
+    293.0,
+    777.0
+   ],
+   "sprite": true,
+   "pivot": [
+    38,
+    14
+   ],
+   "flip": false,
+   "order": 11,
+   "tint": 1.0,
+   "size": [
+    112,
+    83
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Thigh_Back",
+   "parent": "Hip",
+   "world": [
+    376.0,
+    545.0
+   ],
+   "sprite": true,
+   "pivot": [
+    60,
+    16
+   ],
+   "flip": true,
+   "order": 5,
+   "tint": 0.78,
+   "size": [
+    109,
+    145
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Shin_Back",
+   "parent": "Thigh_Back",
+   "world": [
+    398.0,
+    663.0
+   ],
+   "sprite": true,
+   "pivot": [
+    55,
+    20
+   ],
+   "flip": true,
+   "order": 6,
+   "tint": 0.78,
+   "size": [
+    93,
+    142
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Boot_Back",
+   "parent": "Shin_Back",
+   "world": [
+    413.0,
+    777.0
+   ],
+   "sprite": true,
+   "pivot": [
+    38,
+    14
+   ],
+   "flip": false,
+   "order": 7,
+   "tint": 0.78,
+   "size": [
+    109,
+    82
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Tabard_Front",
+   "parent": "Hip",
+   "world": [
+    330.0,
+    545.0
+   ],
+   "sprite": true,
+   "pivot": [
+    84,
+    45
+   ],
+   "flip": false,
+   "order": 12,
+   "tint": 1.0,
+   "size": [
+    192,
+    206
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Tabard_Back",
+   "parent": "Hip",
+   "world": [
+    376.0,
+    545.0
+   ],
+   "sprite": true,
+   "pivot": [
+    124,
+    51
+   ],
+   "flip": false,
+   "order": 8,
+   "tint": 0.8,
+   "size": [
+    203,
+    206
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "WeaponSlot",
+   "parent": "Hand_Front",
+   "world": [
+    280.0,
+    602.0
+   ],
+   "sprite": false,
+   "pivot": null,
+   "flip": false,
+   "order": 0,
+   "tint": 1.0,
+   "size": null,
+   "rot": 0.0
+  },
+  {
+   "name": "Sword",
+   "parent": "WeaponSlot",
+   "world": [
+    280.0,
+    602.0
+   ],
+   "sprite": true,
+   "pivot": [
+    82,
+    69
+   ],
+   "flip": false,
+   "order": 22,
+   "tint": 1.0,
+   "size": [
+    426,
+    138
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "Spear",
+   "parent": "WeaponSlot",
+   "world": [
+    280.0,
+    602.0
+   ],
+   "sprite": true,
+   "pivot": [
+    212,
+    48
+   ],
+   "flip": false,
+   "order": 22,
+   "tint": 1.0,
+   "size": [
+    640,
+    96
+   ],
+   "rot": 15.0
+  },
+  {
+   "name": "Hammer",
+   "parent": "WeaponSlot",
+   "world": [
+    280.0,
+    602.0
+   ],
+   "sprite": true,
+   "pivot": [
+    64,
+    100
+   ],
+   "flip": false,
+   "order": 22,
+   "tint": 1.0,
+   "size": [
+    420,
+    200
+   ],
+   "rot": -75.0
+  }
+ ]
+}

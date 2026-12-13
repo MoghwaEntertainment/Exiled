@@ -39,6 +39,15 @@ namespace Exiled
         /// <summary>전투 스킬이 실제로 나간 순간 (스프라이트 애니메이션 연결용, PlayerSpriteAnimator). 지금은 파고베기만 알림</summary>
         public event Action<CombatSkill> CombatSkillStarted;
 
+        /// <summary>스킬 동작 알림 (리그 애니 연결용, PlayerRigAnimator). step: 연환참 = 1~3타, 흘려베기 = 0 자세 · 1 반격 · -1 실패, 그 외 = 0</summary>
+        public event Action<CombatSkill, int> CombatSkillMotion;
+
+        /// <summary>
+        /// 동작 알림 (리그 애니 연결용, PlayerRigAnimator). state = 리그 상태 이름, hold = 유지 시간(0 이면 클립 길이).
+        /// 기본 공격 Attack_&lt;무기&gt;_&lt;방향&gt;, 창 · 망치 스킬 Skill_*, 망치 내려치기 Swap_HammerCharge_End | _Weak
+        /// </summary>
+        public event Action<string, float> MotionRequested;
+
         /// <summary>흘려베기 판정 시간 중 — 적 공격이 닿는 순간 적 쪽에서 TryParry 로 확인</summary>
         public bool IsParryActive => phase == SkillPhase.Parry;
         /// <summary>분쇄격 · 꿰뚫기 준비 중</summary>
@@ -145,6 +154,7 @@ namespace Exiled
                         phaseUntil = now + stats.swordParryFailLag;
                         controller.LockActions(stats.swordParryFailLag);
                         LastActionName = "검: 흘려베기 실패 (빈틈)";
+                        CombatSkillMotion?.Invoke(CombatSkill.SwordParry, -1);
                     }
                     break;
 
@@ -197,12 +207,14 @@ namespace Exiled
                 case CombatSkill.HammerCrush:
                     StartSkillCooldown(s, now, stats.hammerCrush.cooldown);
                     LastActionName = CombatSkillName(s);
+                    MotionRequested?.Invoke("Skill_HammerCrush_End", 0f);
                     Spawn(stats.hammerCrush, WeaponType.Hammer, stats.hammerElement, HitFlags.Skill | HitFlags.BreakBonus, ChargedColor, false, null,
                         1f, 0f, 0f, stats.hammerCrushBrokenBonus);
                     break;
                 case CombatSkill.SpearPierce:
                     StartSkillCooldown(s, now, stats.spearPierce.cooldown);
                     LastActionName = CombatSkillName(s);
+                    MotionRequested?.Invoke("Skill_SpearPierce_End", 0f);
                     Spawn(stats.spearPierce, WeaponType.Spear, stats.spearElement, HitFlags.Skill | HitFlags.Pierce, SpearColorB, false, null,
                         1f, stats.spearBleedPerHit * stats.spearPierceBleedRate, 0f, 0f);
                     break;
@@ -223,6 +235,7 @@ namespace Exiled
             StartSkillCooldown(s, now, stats.swordLunge.cooldown);
             LastActionName = CombatSkillName(s);
             CombatSkillStarted?.Invoke(s);
+            CombatSkillMotion?.Invoke(s, 0);
             int id = controller.ActionId;
             float minEnd = now + stats.swordLunge.activeTime;
             Spawn(stats.swordLunge, WeaponType.Sword, stats.swordElement, HitFlags.Skill, SwordColorB, false,
@@ -256,6 +269,7 @@ namespace Exiled
             chainStep++;
             AttackDefinition def = chainStep == 1 ? stats.swordChain1 : chainStep == 2 ? stats.swordChain2 : stats.swordChain3;
             LastActionName = CombatSkillName(CombatSkill.SwordChain) + " " + chainStep + "타";
+            CombatSkillMotion?.Invoke(CombatSkill.SwordChain, chainStep);
             Color c = chainStep == 3 ? ChargedColor : (chainStep == 1 ? SwordColorA : SwordColorB);
             Spawn(def, WeaponType.Sword, stats.swordElement, HitFlags.Skill, c, false, null);
             chainNextAt = now + def.cooldown;
@@ -281,6 +295,7 @@ namespace Exiled
             StartSkillCooldown(s, now, stats.swordParryCooldown);
             BeginRootedPhase(SkillPhase.Parry, s, stats.swordParryWindow, stats.swordParryFailLag);
             LastActionName = CombatSkillName(s);
+            CombatSkillMotion?.Invoke(s, 0);
         }
 
         /// <summary>
@@ -296,6 +311,7 @@ namespace Exiled
             EndPhase();
             reflected = projectile;
             LastActionName = CombatSkillName(CombatSkill.SwordParry) + " 성공 — 반격";
+            CombatSkillMotion?.Invoke(CombatSkill.SwordParry, 1);
             Spawn(stats.swordCounter, WeaponType.Sword, stats.swordElement, HitFlags.Skill | HitFlags.Counter, CounterColor, false, null);
             ParrySucceeded?.Invoke(stats.swordParryFpGain);
             return true;
@@ -310,6 +326,7 @@ namespace Exiled
             if (!SkillReady(s, now)) return;
             BeginRootedPhase(SkillPhase.Windup, s, stats.hammerCrushWindup, 0.1f);
             LastActionName = CombatSkillName(s) + " 준비...";
+            MotionRequested?.Invoke("Skill_HammerCrush_Windup", stats.hammerCrushWindup + 0.1f);
         }
 
         // ↑: 올려깨기 — 아래에서 위로 크게. 스태거 비중이 높고 띄움, 비행형 스태거 2배
@@ -319,6 +336,7 @@ namespace Exiled
             if (!SkillReady(s, now)) return;
             StartSkillCooldown(s, now, stats.hammerUpper.cooldown);
             LastActionName = CombatSkillName(s);
+            MotionRequested?.Invoke("Skill_HammerUpper", 0f);
             Spawn(stats.hammerUpper, WeaponType.Hammer, stats.hammerElement, HitFlags.Skill | HitFlags.Launch, HammerColorB, false, null,
                 stats.hammerUpperStaggerScale, 0f, 0f, stats.hammerUpperFlyingBonus);
         }
@@ -331,6 +349,7 @@ namespace Exiled
             if (!controller.IsGrounded) { LastActionName = CombatSkillName(s) + " (지상에서만)"; return; }
             StartSkillCooldown(s, now, stats.hammerSlam.cooldown);
             LastActionName = CombatSkillName(s);
+            MotionRequested?.Invoke("Skill_HammerSlam", 0f);
             Spawn(stats.hammerSlam, WeaponType.Hammer, stats.hammerElement, HitFlags.Skill, HammerColorA, false, null);
             Spawn(stats.hammerShockwave, WeaponType.Hammer, stats.hammerElement, HitFlags.Skill | HitFlags.Shockwave, HammerColorB, false, null);
         }
@@ -347,6 +366,7 @@ namespace Exiled
             BeginRootedPhase(SkillPhase.Channel, s, duration, 0f);
             int token = phaseToken;
             LastActionName = CombatSkillName(s);
+            MotionRequested?.Invoke("Skill_SpearFocus", duration);
             Spawn(stats.spearFocus, WeaponType.Spear, stats.spearElement, HitFlags.Skill, SpearColorA, false,
                 () => phase == SkillPhase.Channel && phaseToken == token,
                 1f, stats.spearBleedPerHit, Mathf.Max(0.02f, stats.spearFocusInterval), 0f);
@@ -359,6 +379,7 @@ namespace Exiled
             if (!SkillReady(s, now)) return;
             BeginRootedPhase(SkillPhase.Windup, s, stats.spearPierceWindup, 0.08f);
             LastActionName = CombatSkillName(s) + " 준비...";
+            MotionRequested?.Invoke("Skill_SpearPierce_Windup", stats.spearPierceWindup + 0.08f);
         }
 
         // ↓: 물러찌르기 — 뒤로 짧게 물러나며 앞을 찌름. 지형에 막히면 덜 물러남
@@ -371,6 +392,7 @@ namespace Exiled
 
             StartSkillCooldown(s, now, stats.spearRetreat.cooldown);
             LastActionName = CombatSkillName(s);
+            MotionRequested?.Invoke("Skill_SpearRetreat", 0f);
             int id = controller.ActionId;
             float minEnd = now + stats.spearRetreat.activeTime;
             Spawn(stats.spearRetreat, WeaponType.Spear, stats.spearElement, HitFlags.Skill, SpearColorB, false,

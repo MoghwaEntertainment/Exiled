@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "effects": [
+  {
+   "name": "Move_Dash_Dust",
+   "weapon": "",
+   "frames": 8,
+   "cols": 8,
+   "cellW": 408,
+   "cellH": 208,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    320.0,
+    120.0
+   ],
+   "box": [
+    1.6,
+    0.6
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": true
+  },
+  {
+   "name": "Move_Dash_Start",
+   "weapon": "",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 368,
+   "cellH": 408,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    280.0,
+    320.0
+   ],
+   "box": [
+    1.4,
+    1.6
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  },
+  {
+   "name": "Move_Dash_Trail",
+   "weapon": "",
+   "frames": 4,
+   "cols": 4,
+   "cellW": 528,
+   "cellH": 388,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    440.0,
+    300.0
+   ],
+   "box": [
+    2.2,
+    1.5
+   ],
+   "fps": 24,
+   "loop": true,
+   "ground": false
+  },
+  {
+   "name": "Move_DoubleJump",
+   "weapon": "",
+   "frames": 8,
+   "cols": 8,
+   "cellW": 452,
+   "cellH": 288,
+   "ppu": 200,
+   "cover": [
+    46.0,
+    44.0,
+    360.0,
+    200.0
+   ],
+   "box": [
+    1.8,
+    1.0
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  },
+  {
+   "name": "Move_DoubleJump_Swirl",
+   "weapon": "",
+   "frames": 9,
+   "cols": 8,
+   "cellW": 468,
+   "cellH": 468,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    380.0,
+    380.0
+   ],
+   "box": [
+    1.9,
+    1.9
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  }
+ ]
+}

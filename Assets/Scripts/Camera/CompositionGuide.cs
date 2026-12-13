@@ -6,7 +6,8 @@ namespace Exiled
 {
     /// <summary>
     /// 화면 구성 가이드 + 디버그 HUD (Game 뷰에 그려짐)
-    ///  F1 : 가이드 (바닥 13.3% 라인 / 가로 4:6 라인 / 캐릭터 기준 박스 6.25% x 16.7%)
+    ///  F1 : 가이드 (바닥 13.3% 라인 / 가로 4:6 라인 / 캐릭터 기준 박스 6.25% x 16.7%) — 디버그 모드(`)가 켜져 있을 때만 보임.
+    ///       디버그 모드가 꺼진 상태에서 누르면 디버그 모드를 켜고 가이드를 보여줌
     ///  F2 : 디버그 HUD (상태, 실측 점프 높이 / 대시 거리, 조작법) — 가상 UI(F3)가 켜져 있으면 그 아래에 그린다
     /// </summary>
     public class CompositionGuide : MonoBehaviour
@@ -25,7 +26,15 @@ namespace Exiled
         {
             var kb = Keyboard.current;
             if (kb == null) return;
-            if (kb.f1Key.wasPressedThisFrame) showGuide = !showGuide;
+            if (kb.f1Key.wasPressedThisFrame)
+            {
+                if (DebugMode.On) showGuide = !showGuide;
+                else
+                {
+                    DebugMode.Set(true);
+                    showGuide = true;
+                }
+            }
             if (kb.f2Key.wasPressedThisFrame) showHud = !showHud;
         }
 
@@ -38,7 +47,7 @@ namespace Exiled
             float scale = Screen.height / 1080f;
             style.fontSize = Mathf.Max(10, Mathf.RoundToInt(17f * scale));
 
-            if (showGuide && framing != null) DrawGuide(scale);
+            if (showGuide && DebugMode.On && framing != null) DrawGuide(scale);
             if (showHud && player != null) DrawHud(scale);
         }
 
@@ -77,7 +86,8 @@ namespace Exiled
         void DrawHud(float scale)
         {
             sb.Clear();
-            sb.AppendLine("[F1] 화면 구성 가이드   [F2] 디버그 HUD   [F3] 가상 UI   [F4] 입력 표시   [F5/F6] 테스트 룸 이동");
+            sb.Append("[F1] 화면 구성 가이드   [F2] 디버그 HUD   [F3] 가상 UI   [F4] 입력 표시   [F5/F6] 테스트 룸 이동   [")
+              .Append(DebugMode.KeyLabel).Append("] 디버그 모드 (판정 · 캐릭터 박스) ").AppendLine(DebugMode.On ? "ON" : "OFF");
             sb.Append("상태: ").Append(player.State)
               .Append("   지상: ").Append(player.IsGrounded ? "O" : "X")
               .Append("   벽: ").Append(player.IsWallSliding ? "슬라이드" : (player.WallDirection != 0 ? "접촉" : "-"))

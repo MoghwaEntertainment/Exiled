@@ -68,6 +68,7 @@ namespace Exiled
 
         public event Action Respawned;
         public event Action SuperJumpLaunched;
+        public event Action WallJumpLaunched;
 
         Rigidbody2D rb;
         CapsuleCollider2D col;
@@ -415,6 +416,7 @@ namespace Exiled
             v.x = -wallDir * stats.wallJumpHorizontalSpeed;
             Facing = -wallDir;
             wallJumpLockUntil = now + stats.wallJumpControlLockTime;
+            WallJumpLaunched?.Invoke();
             lastWallTime = -10f;
         }
 

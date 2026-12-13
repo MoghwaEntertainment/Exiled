@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exiled · 주인공 동작 비교</title>
+<style>
+body{margin:5vh auto;background:#15181c;color:#f3eee6;font:16px system-ui;width:min(96%,990px)}small{letter-spacing:.22em;color:#d0b788}h1{font-size:1.65rem}main,nav{display:flex;gap:12px}section{flex:1;min-width:0;background:linear-gradient(#353c46,#626875 89%,#454c55 89.4%);border-radius:12px;position:relative}b{position:absolute;left:5%;top:5%;font-size:clamp(11px,2vw,16px)}canvas{width:100%;display:block}nav{align-items:center;flex-wrap:wrap;margin-top:20px}button,select{background:#292f36;color:white;border:1px solid #626975;border-radius:7px;padding:10px 14px;cursor:pointer}input{flex:1;min-width:130px;accent-color:#e4bf82}output{font-variant-numeric:tabular-nums}p{color:#a9b1bb;font-size:14px}
+</style>
+<small>EXILED　 /　 MOTION STUDY</small><h1>주인공 동작 비교</h1>
+<main><section><b>대기　64f</b><canvas width="448" height="448"></canvas></section><section><b>걷기　32f</b><canvas width="448" height="448"></canvas></section></main>
+<nav><button id="play">일시정지</button><button id="prev" aria-label="이전 프레임">◀</button><button id="next" aria-label="다음 프레임">▶</button><input type="range" min="0" max="63" value="0" aria-label="프레임"><output></output><select aria-label="속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></nav>
+<p>30 fps 기준으로 대기 한 주기 동안 두 번 걷습니다. 스페이스로 재생을 전환하고 방향키로 한 프레임씩 확인하세요.</p>
+<script>
+const q=s=>document.querySelector(s),bar=q('input'),ctx=[...document.querySelectorAll('canvas')].map(c=>c.getContext('2d'))
+let running=true,t=0,last=0
+const sheets=['Idle','Walk'].map(n=>{let i=new Image;i.src=n+'.png';return i})
+function draw(){let f=Math.floor(t);bar.value=f;q('output').value=(f+1)+' / 64';ctx.forEach((c,i)=>{let k=f%(64>>i);c.clearRect(0,0,448,448);c.drawImage(sheets[i],448*(k%8),448*Math.floor(k/8),448,448,0,0,448,448)})}
+function run(on){running=on;q('#play').textContent=on?'일시정지':'재생'}
+function seek(n){run(false);t=(n+64)%64;draw()}
+q('#play').onclick=()=>run(!running);bar.oninput=()=>seek(+bar.value)
+q('#prev').onclick=()=>seek(Math.floor(t)-1);q('#next').onclick=()=>seek(Math.floor(t)+1)
+onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();if(e.code==='Space')run(!running);else seek(Math.floor(t)+(e.code==='ArrowLeft'?-1:1))}}
+function loop(now){if(running){t=(t+Math.min(100,now-last)*.03*q('select').value)%64;draw()}last=now;requestAnimationFrame(loop)}
+Promise.all(sheets.map(i=>i.decode())).then(()=>{draw();requestAnimationFrame(loop)})
+</script></html>

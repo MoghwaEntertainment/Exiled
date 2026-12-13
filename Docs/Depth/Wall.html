@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exiled · 벽 짚기와 벽 점프</title>
+<style>
+*{box-sizing:border-box}
+body{background:#091221;color:#e6effb;font:16px/1.5 system-ui,"Malgun Gothic",sans-serif;margin:0}
+main{width:min(94%,880px,119vh);margin:4vh auto 6vh}
+header,nav,label{display:flex;gap:12px;align-items:center}
+header{justify-content:space-between;flex-wrap:wrap;margin-bottom:15px}
+h1{font-size:clamp(1.25rem,3vw,1.8rem);margin:0}
+small{color:#90dcca;letter-spacing:.08em}
+img{display:block;width:100%;border-radius:10px}
+nav{flex-wrap:wrap;margin:15px 0 32px}
+strong{color:#f5d89a;min-width:7em}
+button{background:#172d49;color:white;cursor:pointer;font:inherit;font-size:.92rem;padding:7px 12px;border-radius:7px;border:1px solid #466180}
+button:hover{background:#25466d}
+label{flex:1;min-width:200px}
+input{width:100%;accent-color:#96e8d2}
+output{font-variant-numeric:tabular-nums;white-space:nowrap}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+figure{margin:0}
+figcaption{margin-top:6px;color:#c3d0e2}
+a{color:#a6d6fc}
+@media(max-width:560px){main{width:94%}section{grid-template-columns:1fr}label{min-width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>벽 짚기와 벽 점프</h1><small>EXILED　/　UNITY　·　30 FPS</small></header>
+<img id="wall" src="Film/000.jpg" alt="목화밭의 왼쪽 벽을 짚고 오른쪽으로 뛰어오르는 기사">
+<nav aria-label="재생 제어">
+<strong id="moment">벽 짚기</strong>
+<button id="play">일시정지</button><button id="slow">0.5배속</button>
+<label><input id="frame" type="range" min="0" max="39" value="0" aria-label="프레임 선택"><output id="count">1 / 40</output></label>
+</nav>
+<section aria-label="확대 장면">
+<figure><a href="Brace.png"><img src="Brace.png" alt="머리 높이에 손을 대고 한 다리를 길게 내린 모습"></a><figcaption>01　벽 짚기</figcaption></figure>
+<figure><a href="Kick.png"><img src="Kick.png" alt="발로 벽을 밀고 손을 떼는 모습"></a><figcaption>02　벽 밀어내기</figcaption></figure>
+<figure><a href="Rise.png"><img src="Rise.png" alt="팔을 내리며 공중에 뜬 모습"></a><figcaption>03　공중으로 이동</figcaption></figure>
+</section>
+</main>
+<script src="Wall.js"></script>
+</body>
+</html>

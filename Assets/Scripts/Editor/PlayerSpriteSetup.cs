@@ -17,12 +17,12 @@ namespace Exiled.EditorTools
         const string FrameFolder = "Assets/Resources/" + PlayerSpriteAnimator.ResourceRoot;
 
         /// <summary>
-        /// 임시 리소스(파고베기 시트) 기준: 서 있는 키 125px = 1.5m → 83.
-        /// 정식 리소스(4K 기준 PPU 180)로 바꾸면 이 값을 고치고 메뉴로 다시 연결(재임포트)한다.
+        /// 4K 기준: 서 있는 키 270px = 1.5m → 180. 프레임은 Tools/ArtPipeline/sprite_sheet.py 로 이 크기에 맞춰 넣는다.
+        /// 값을 바꾸면 GetVersion 도 올려서 다시 임포트되게 한다.
         /// </summary>
-        public const float PixelsPerUnit = 83f;
+        public const float PixelsPerUnit = 180f;
 
-        public override uint GetVersion() => 1;
+        public override uint GetVersion() => 2;
 
         void OnPreprocessTexture()
         {
@@ -50,7 +50,7 @@ namespace Exiled.EditorTools
         public static void AttachToOpenScene()
         {
             ReimportFrames();
-            var player = Object.FindFirstObjectByType<PlayerController>();
+            var player = Object.FindAnyObjectByType<PlayerController>();
             if (player == null)
             {
                 EditorUtility.DisplayDialog("Exiled", "플레이어가 있는 씬(MovementTest)을 열고 실행하세요.", "확인");
@@ -107,8 +107,9 @@ namespace Exiled.EditorTools
         internal static bool AutoAttach(bool forceSave)
         {
             if (PlayerSpriteAnimator.LoadFrames(PlayerSpriteAnimator.IdleClip) == null) return false;
-            var player = Object.FindFirstObjectByType<PlayerController>();
+            var player = Object.FindAnyObjectByType<PlayerController>();
             if (player == null || player.GetComponent<PlayerSpriteAnimator>() != null) return false;
+            if (player.GetComponent<PlayerRigAnimator>() != null) return false; // 리그 모델을 쓰는 중 (PlayerRigBuilder.cs)
             var scene = player.gameObject.scene;
             if (string.IsNullOrEmpty(scene.path)) return false; // 저장 안 된 새 씬은 건드리지 않음
             bool wasDirty = scene.isDirty;

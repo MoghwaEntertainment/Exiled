@@ -1,0 +1,555 @@
+{
+ "version": 1,
+ "effects": [
+  {
+   "name": "Enemy_Area",
+   "weapon": "",
+   "frames": 8,
+   "cols": 5,
+   "cellW": 688,
+   "cellH": 248,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    600.0,
+    160.0
+   ],
+   "box": [
+    3.0,
+    0.8
+   ],
+   "fps": 12,
+   "loop": true,
+   "ground": true
+  },
+  {
+   "name": "Enemy_Armor_Hit",
+   "weapon": "",
+   "frames": 5,
+   "cols": 5,
+   "cellW": 268,
+   "cellH": 268,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    180.0,
+    180.0
+   ],
+   "box": [
+    0.9,
+    0.9
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Bite",
+   "weapon": "",
+   "frames": 5,
+   "cols": 5,
+   "cellW": 248,
+   "cellH": 208,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    160.0,
+    120.0
+   ],
+   "box": [
+    0.8,
+    0.6
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  },
+  {
+   "name": "Enemy_ChargeUp",
+   "weapon": "",
+   "frames": 8,
+   "cols": 8,
+   "cellW": 408,
+   "cellH": 408,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    320.0,
+    320.0
+   ],
+   "box": [
+    1.6,
+    1.6
+   ],
+   "fps": 20,
+   "loop": true,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Charge_Stop",
+   "weapon": "",
+   "frames": 8,
+   "cols": 8,
+   "cellW": 452,
+   "cellH": 248,
+   "ppu": 200,
+   "cover": [
+    46.0,
+    44.0,
+    360.0,
+    160.0
+   ],
+   "box": [
+    1.8,
+    0.8
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": true
+  },
+  {
+   "name": "Enemy_Charge_Trail",
+   "weapon": "",
+   "frames": 4,
+   "cols": 4,
+   "cellW": 568,
+   "cellH": 408,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    480.0,
+    320.0
+   ],
+   "box": [
+    2.4,
+    1.6
+   ],
+   "fps": 24,
+   "loop": true,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Counter",
+   "weapon": "",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 488,
+   "cellH": 328,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    240.0
+   ],
+   "box": [
+    2.0,
+    1.2
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Dive_Impact",
+   "weapon": "",
+   "frames": 9,
+   "cols": 6,
+   "cellW": 608,
+   "cellH": 328,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    520.0,
+    240.0
+   ],
+   "box": [
+    2.6,
+    1.2
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": true
+  },
+  {
+   "name": "Enemy_Dive_Trail",
+   "weapon": "",
+   "frames": 4,
+   "cols": 4,
+   "cellW": 408,
+   "cellH": 568,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    320.0,
+    480.0
+   ],
+   "box": [
+    1.6,
+    2.4
+   ],
+   "fps": 24,
+   "loop": true,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Explosion",
+   "weapon": "",
+   "frames": 9,
+   "cols": 7,
+   "cellW": 568,
+   "cellH": 568,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    480.0,
+    480.0
+   ],
+   "box": [
+    2.4,
+    2.4
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": true
+  },
+  {
+   "name": "Enemy_Grab",
+   "weapon": "",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 408,
+   "cellH": 328,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    320.0,
+    240.0
+   ],
+   "box": [
+    1.6,
+    1.2
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Guard",
+   "weapon": "",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 288,
+   "cellH": 368,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    200.0,
+    280.0
+   ],
+   "box": [
+    1.0,
+    1.4
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Mark",
+   "weapon": "",
+   "frames": 8,
+   "cols": 8,
+   "cellW": 488,
+   "cellH": 248,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    160.0
+   ],
+   "box": [
+    2.0,
+    0.8
+   ],
+   "fps": 15,
+   "loop": true,
+   "ground": true
+  },
+  {
+   "name": "Enemy_Orb",
+   "weapon": "",
+   "frames": 8,
+   "cols": 8,
+   "cellW": 368,
+   "cellH": 368,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    280.0,
+    280.0
+   ],
+   "box": [
+    1.4,
+    1.4
+   ],
+   "fps": 20,
+   "loop": true,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Orb_Burst",
+   "weapon": "",
+   "frames": 9,
+   "cols": 7,
+   "cellW": 568,
+   "cellH": 568,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    480.0,
+    480.0
+   ],
+   "box": [
+    2.4,
+    2.4
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Shot",
+   "weapon": "",
+   "frames": 4,
+   "cols": 4,
+   "cellW": 288,
+   "cellH": 172,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    46.0,
+    200.0,
+    80.0
+   ],
+   "box": [
+    1.0,
+    0.4
+   ],
+   "fps": 20,
+   "loop": true,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Shot_Hit",
+   "weapon": "",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 248,
+   "cellH": 248,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    160.0,
+    160.0
+   ],
+   "box": [
+    0.8,
+    0.8
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Shot_Muzzle",
+   "weapon": "",
+   "frames": 5,
+   "cols": 5,
+   "cellW": 228,
+   "cellH": 208,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    140.0,
+    120.0
+   ],
+   "box": [
+    0.7,
+    0.6
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Slash",
+   "weapon": "",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 408,
+   "cellH": 288,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    320.0,
+    200.0
+   ],
+   "box": [
+    1.6,
+    1.0
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Slash_Combo",
+   "weapon": "",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 488,
+   "cellH": 328,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    240.0
+   ],
+   "box": [
+    2.0,
+    1.2
+   ],
+   "fps": 30,
+   "loop": true,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Slash_Heavy",
+   "weapon": "",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 568,
+   "cellH": 452,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    46.0,
+    480.0,
+    360.0
+   ],
+   "box": [
+    2.4,
+    1.8
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": true
+  },
+  {
+   "name": "Enemy_Smash",
+   "weapon": "",
+   "frames": 8,
+   "cols": 8,
+   "cellW": 488,
+   "cellH": 328,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    240.0
+   ],
+   "box": [
+    2.0,
+    1.2
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": true
+  },
+  {
+   "name": "Enemy_Tell",
+   "weapon": "",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 268,
+   "cellH": 268,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    180.0,
+    180.0
+   ],
+   "box": [
+    0.9,
+    0.9
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Tell_Unblockable",
+   "weapon": "",
+   "frames": 8,
+   "cols": 8,
+   "cellW": 308,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    220.0,
+    220.0
+   ],
+   "box": [
+    1.1,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  },
+  {
+   "name": "Enemy_Thrust",
+   "weapon": "",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 488,
+   "cellH": 208,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    120.0
+   ],
+   "box": [
+    2.0,
+    0.6
+   ],
+   "fps": 30,
+   "loop": false,
+   "ground": false
+  }
+ ]
+}

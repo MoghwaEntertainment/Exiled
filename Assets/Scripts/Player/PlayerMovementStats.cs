@@ -4,7 +4,8 @@ namespace Exiled
 {
     /// <summary>
     /// 이동 수치. 1 유닛 = 1m.
-    /// 값의 원본은 Assets/Table/ActionConfig.xlsm (GameConfig 시트). 엑셀에서 고치고 저장하면 이 에셋에 자동 반영된다.
+    /// 값의 원본은 Assets/Table/ActionConfig.xlsm (ActionConfig 시트, [TableKey]). 엑셀에서 고치고 저장하면 이 에셋에 자동 반영된다.
+    /// 창 돌진 · 슈퍼 점프의 거리 · 속도 · 준비 시간은 스킬 행에 있다: Assets/Table/SKILL.xlsm ([SkillKey]).
     /// 인스펙터에서 바꾼 값은 다음 반영 때 테이블 값으로 덮인다.
     /// </summary>
     [CreateAssetMenu(menuName = "Exiled/Player Movement Stats", fileName = "PlayerMovementStats")]
@@ -76,15 +77,15 @@ namespace Exiled
         [TableKey("Pogo_ResetsAirMoves")] public bool pogoResetsAirMoves = true;
 
         [Header("창 돌진 - 완전 직선")]
-        [TableKey("Rush_Distance")] public float rushDistance = 6f;
-        [TableKey("Rush_Speed")] public float rushSpeed = 24f;
+        [SkillKey("SWAP_SPEAR_RUSH", "Move_Distance")] public float rushDistance = 6f;
+        [SkillKey("SWAP_SPEAR_RUSH", "Move_Speed")] public float rushSpeed = 24f;
         [Tooltip("공중에서 쓸 수 있는 횟수 (착지 시 회복)")]
         [TableKey("Rush_AirCount")] public int rushAirUses = 1;
 
         [Header("슈퍼 점프 (검)")]
-        [TableKey("SuperJump_Height")] public float superJumpHeight = 8f;
+        [SkillKey("SWAP_SUPER_JUMP", "Move_Distance")] public float superJumpHeight = 8f;
         [Tooltip("바닥 내려찍는 짧은 정지")]
-        [TableKey("SuperJump_Windup")] public float superJumpWindup = 0.12f;
+        [SkillKey("SWAP_SUPER_JUMP", "Hit_Time")] public float superJumpWindup = 0.12f;
 
         [Header("위험 지형 (가시)")]
         [TableKey("Hazard_RespawnFreeze")] public float hazardRespawnFreeze = 0.35f;

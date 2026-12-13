@@ -5,22 +5,26 @@
   analyze  <sheet.png> <work_dir> [--flip]
       알파 정리 + 프레임 검출 + 발 위치 측정 -> work_dir/frames.npy, work_dir/report.txt
       --flip : 캐릭터가 왼쪽을 보는 시트면 좌우 반전해서 오른쪽 보기로 맞춤
-  export   <work_dir> <out_root> <Clip> --keys R1C1,R1C2,...|all --ref <KEY> [--height 125] [--anchor mid|front] [--scale S]
+  export   <work_dir> <out_root> <Clip> --keys R1C1,R1C2,...|all --ref <KEY> [--height 270] [--anchor mid|front] [--scale S]
       정렬된 프레임 PNG -> out_root/<Clip>/<Clip>_<NN>_<KEY>.png
       피벗 = 이미지 아래 가운데 (발 바닥 = 맨 아래 줄, 몸 중심 = 가로 가운데)
       --ref    : 서 있는 자세 프레임. 이 프레임의 키가 --height(px)이 되도록 전체 배율을 정함
       --anchor : mid = 두 발 가운데 고정(제자리 동작), front = 앞발 고정(공격 등 발을 벌리는 동작)
-  sheet    <work_dir> <out.png> --ref <KEY> [--height 125] [--anchor mid|front] [--cols 10]
+  sheet    <work_dir> <out.png> --ref <KEY> [--height 270] [--anchor mid|front] [--cols 10]
       전체 프레임을 같은 칸 크기로 정렬한 시트 (나중에 프레임을 다시 고를 때 참고용)
+  enhance  <in_dir> <out_dir> [--scale S]
+      정렬된 프레임을 S배 확대(Lanczos, 알파 곱셈 상태) + 선명화 + 외곽 알파 또렷하게. 피벗(아래 가운데) 유지
+      새 디테일이 생기지는 않음 — 화면에서 늘어날 때 덜 흐려지게 하는 용도
   preview  <out.gif> <png_dir>:<fps> [<png_dir>:<fps> ...] [--scale 2]
       폴더별 PNG 를 이어 붙인 미리보기 GIF (바닥선 포함)
 """
 import argparse, glob, json, os, sys
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as ndi
 
 ALPHA_FLOOR = 16      # 이 값 미만 알파 = 노이즈로 보고 제거
+STAND_HEIGHT = 270    # 서 있는 키(px) = 1.5m, PPU 180 (4K 기준)
 ALPHA_SOLID = 236     # 이 값 이상 = 완전 불투명으로
 BIG_COMPONENT = 1500  # 프레임 본체로 볼 최소 픽셀 수
 
@@ -215,6 +219,32 @@ def sheet(work, out, ref, height, anchor, cols):
     print(json.dumps(dict(sheet=out, cell=[W, H], scale=round(s, 4)), ensure_ascii=False))
 
 
+# ───────────────────────── enhance ─────────────────────────
+
+def enhance_image(im, scale):
+    im = im.convert('RGBA')
+    if scale != 1.0:
+        W, H = im.size
+        nw = max(2, int(round(W * scale / 2)) * 2)   # 짝수 폭 = 가운데 피벗 유지
+        nh = max(1, int(round(H * scale)))
+        im = im.convert('RGBa').resize((nw, nh), Image.LANCZOS).convert('RGBA')
+    arr = np.array(im).astype(np.float32)
+    rgb = Image.fromarray(arr[..., :3].astype(np.uint8)).filter(ImageFilter.UnsharpMask(radius=1.4, percent=70, threshold=2))
+    al = arr[..., 3] / 255.0
+    al = np.clip((al - 0.5) * 1.6 + 0.5, 0, 1) * 255
+    out = np.dstack([np.array(rgb).astype(np.float32), al]).astype(np.uint8)
+    out[out[..., 3] < ALPHA_FLOOR] = 0
+    return Image.fromarray(out)
+
+
+def enhance(inp, out, scale):
+    os.makedirs(out, exist_ok=True)
+    files = sorted(glob.glob(os.path.join(inp, '*.png')))
+    for f in files:
+        enhance_image(Image.open(f), scale).save(os.path.join(out, os.path.basename(f)))
+    print(json.dumps(dict(enhanced=len(files), scale=scale, size=list(Image.open(os.path.join(out, os.path.basename(files[0]))).size))))
+
+
 # ───────────────────────── preview ─────────────────────────
 
 def preview(out, segs, zoom):
@@ -244,11 +274,12 @@ def main():
     p = sp.add_parser('analyze'); p.add_argument('sheet'); p.add_argument('work'); p.add_argument('--flip', action='store_true')
     p = sp.add_parser('export'); p.add_argument('work'); p.add_argument('out_root'); p.add_argument('clip')
     p.add_argument('--keys', required=True); p.add_argument('--ref', required=True)
-    p.add_argument('--height', type=float, default=125); p.add_argument('--anchor', choices=['mid', 'front'], default='mid')
+    p.add_argument('--height', type=float, default=STAND_HEIGHT); p.add_argument('--anchor', choices=['mid', 'front'], default='mid')
     p.add_argument('--scale', type=float, default=None)
     p = sp.add_parser('sheet'); p.add_argument('work'); p.add_argument('out'); p.add_argument('--ref', required=True)
-    p.add_argument('--height', type=float, default=125); p.add_argument('--anchor', choices=['mid', 'front'], default='mid')
+    p.add_argument('--height', type=float, default=STAND_HEIGHT); p.add_argument('--anchor', choices=['mid', 'front'], default='mid')
     p.add_argument('--cols', type=int, default=10)
+    p = sp.add_parser('enhance'); p.add_argument('inp'); p.add_argument('out'); p.add_argument('--scale', type=float, default=1.0)
     p = sp.add_parser('preview'); p.add_argument('out'); p.add_argument('segs', nargs='+'); p.add_argument('--scale', type=int, default=2)
     a = ap.parse_args()
     if a.cmd == 'analyze':
@@ -257,6 +288,8 @@ def main():
         export(a.work, a.out_root, a.clip, a.keys, a.ref, a.height, a.anchor, a.scale)
     elif a.cmd == 'sheet':
         sheet(a.work, a.out, a.ref, a.height, a.anchor, a.cols)
+    elif a.cmd == 'enhance':
+        enhance(a.inp, a.out, a.scale)
     else:
         preview(a.out, a.segs, a.scale)
 

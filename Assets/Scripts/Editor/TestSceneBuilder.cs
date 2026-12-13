@@ -106,7 +106,7 @@ namespace Exiled.EditorTools
         [MenuItem("Exiled/카메라 테스트 룸 추가 · 갱신 (현재 씬)", priority = 1)]
         public static void RebuildCameraRoom()
         {
-            var player = Object.FindFirstObjectByType<PlayerController>();
+            var player = Object.FindAnyObjectByType<PlayerController>();
             Camera cam = Camera.main;
             if (player == null || cam == null || cam.GetComponent<CameraFraming>() == null)
             {
@@ -134,9 +134,31 @@ namespace Exiled.EditorTools
 
         // ───────────────────────── 플레이어 ─────────────────────────
 
-        static PlayerController BuildPlayer(PlayerMovementStats moveStats, PlayerCombatStats combatStats)
+        internal static PlayerController BuildMapPlayer(Transform parent, Sprite sprite, PhysicsMaterial2D material)
+        {
+            var movement = AssetDatabase.LoadAssetAtPath<PlayerMovementStats>(MoveStatsPath);
+            var combat = AssetDatabase.LoadAssetAtPath<PlayerCombatStats>(CombatStatsPath);
+            if (!movement || !combat || !AssetDatabase.LoadAssetAtPath<InputActionAsset>(ControlsPath)
+                || !AssetDatabase.LoadAssetAtPath<GameObject>(PlayerRigBuilder.PrefabPath))
+                throw new System.InvalidOperationException("주인공 이동·전투 설정, 입력 또는 PlayerRig 프리팹이 없습니다.");
+            var oldSprite = white;
+            var oldMaterial = noFriction;
+            try
+            {
+                white = sprite;
+                noFriction = material;
+                var player = BuildPlayer(movement, combat, parent);
+                if (!PlayerRigSetup.Attach(player.gameObject))
+                    throw new System.InvalidOperationException("주인공 리그 연결 실패");
+                return player;
+            }
+            finally { white = oldSprite; noFriction = oldMaterial; }
+        }
+
+        static PlayerController BuildPlayer(PlayerMovementStats moveStats, PlayerCombatStats combatStats, Transform parent = null)
         {
             var go = new GameObject("Player");
+            if (parent) go.transform.SetParent(parent, false);
             go.transform.position = new Vector3(0f, 0.02f, 0f);
 
             var rb = go.AddComponent<Rigidbody2D>();
@@ -183,7 +205,7 @@ namespace Exiled.EditorTools
             combat.hitboxTemplate = hitbox;
             combat.chargeBar = charge;
 
-            PlayerSpriteSetup.Attach(go); // 임시 캐릭터 스프라이트 (Resources/PlayerAnim)
+            if (!parent) PlayerSpriteSetup.Attach(go); // 임시 캐릭터 스프라이트 (Resources/PlayerAnim)
 
             return controller;
         }
@@ -230,6 +252,13 @@ namespace Exiled.EditorTools
         static void SetupCameraSystems(Camera cam, PlayerController player, Transform[] spawns)
         {
             var framing = cam.GetComponent<CameraFraming>();
+            var director = ConfigureMapCamera(cam, player, MapCameraImporter.Import(false));
+            ConfigureRoomMenu(cam, player, spawns, framing, director);
+        }
+
+        internal static MapCameraDirector ConfigureMapCamera(Camera cam, PlayerController player, MapCameraTable table)
+        {
+            var framing = cam.GetComponent<CameraFraming>();
             // 카메라 기획서 수치 (씬에 저장된 예전 값을 덮어씀)
             framing.horizontalRatio = 0.4f;
             framing.turnTime = 0.5f;
@@ -247,11 +276,17 @@ namespace Exiled.EditorTools
 
             var director = GetOrAdd<MapCameraDirector>(cam.gameObject);
             director.target = player;
-            director.table = MapCameraImporter.Import(false);
+            director.table = table;
             framing.director = director;
 
             GetOrAdd<ScreenFader>(cam.gameObject);
 
+            return director;
+        }
+
+        static void ConfigureRoomMenu(Camera cam, PlayerController player, Transform[] spawns,
+            CameraFraming framing, MapCameraDirector director)
+        {
             var menu = GetOrAdd<TestRoomMenu>(cam.gameObject);
             menu.setupVersion = CameraSetupVersion;
             menu.player = player;

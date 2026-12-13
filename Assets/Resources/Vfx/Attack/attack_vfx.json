@@ -1,0 +1,1349 @@
+{
+ "version": 1,
+ "effects": [
+  {
+   "name": "Attack_Hammer_Air",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_AirDown",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 328,
+   "cellH": 480,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    45.0,
+    240.0,
+    390.0
+   ],
+   "box": [
+    1.2,
+    1.95
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_AirDown_L",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 328,
+   "cellH": 480,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    45.0,
+    240.0,
+    390.0
+   ],
+   "box": [
+    1.2,
+    1.95
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_AirUp",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 348,
+   "cellH": 348,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    260.0,
+    260.0
+   ],
+   "box": [
+    1.3,
+    1.3
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_AirUp_L",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 348,
+   "cellH": 348,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    260.0,
+    260.0
+   ],
+   "box": [
+    1.3,
+    1.3
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_Air_L",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_Dash",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 528,
+   "cellH": 288,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    440.0,
+    200.0
+   ],
+   "box": [
+    2.2,
+    1.0
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_Dash_L",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 528,
+   "cellH": 288,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    440.0,
+    200.0
+   ],
+   "box": [
+    2.2,
+    1.0
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_Down",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 408,
+   "cellH": 228,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    320.0,
+    140.0
+   ],
+   "box": [
+    1.6,
+    0.7
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_Down_L",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 408,
+   "cellH": 228,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    320.0,
+    140.0
+   ],
+   "box": [
+    1.6,
+    0.7
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_Fwd_1",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_Fwd_1_L",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_Fwd_2",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_Fwd_2_L",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_Up",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 348,
+   "cellH": 348,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    260.0,
+    260.0
+   ],
+   "box": [
+    1.3,
+    1.3
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Hammer_Up_L",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 348,
+   "cellH": 348,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    260.0,
+    260.0
+   ],
+   "box": [
+    1.3,
+    1.3
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_Air",
+   "weapon": "Spear",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_AirDown",
+   "weapon": "Spear",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 328,
+   "cellH": 480,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    45.0,
+    240.0,
+    390.0
+   ],
+   "box": [
+    1.2,
+    1.95
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_AirDown_L",
+   "weapon": "Spear",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 328,
+   "cellH": 480,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    45.0,
+    240.0,
+    390.0
+   ],
+   "box": [
+    1.2,
+    1.95
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_AirUp",
+   "weapon": "Spear",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 348,
+   "cellH": 348,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    260.0,
+    260.0
+   ],
+   "box": [
+    1.3,
+    1.3
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_AirUp_L",
+   "weapon": "Spear",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 348,
+   "cellH": 348,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    260.0,
+    260.0
+   ],
+   "box": [
+    1.3,
+    1.3
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_Air_L",
+   "weapon": "Spear",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_Dash",
+   "weapon": "Spear",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 528,
+   "cellH": 288,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    440.0,
+    200.0
+   ],
+   "box": [
+    2.2,
+    1.0
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_Dash_L",
+   "weapon": "Spear",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 528,
+   "cellH": 288,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    440.0,
+    200.0
+   ],
+   "box": [
+    2.2,
+    1.0
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_Down",
+   "weapon": "Spear",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 408,
+   "cellH": 228,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    320.0,
+    140.0
+   ],
+   "box": [
+    1.6,
+    0.7
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_Down_L",
+   "weapon": "Spear",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 408,
+   "cellH": 228,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    320.0,
+    140.0
+   ],
+   "box": [
+    1.6,
+    0.7
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_Fwd_1",
+   "weapon": "Spear",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_Fwd_1_L",
+   "weapon": "Spear",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_Fwd_2",
+   "weapon": "Spear",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_Fwd_2_L",
+   "weapon": "Spear",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_Up",
+   "weapon": "Spear",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 348,
+   "cellH": 348,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    260.0,
+    260.0
+   ],
+   "box": [
+    1.3,
+    1.3
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Spear_Up_L",
+   "weapon": "Spear",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 348,
+   "cellH": 348,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    260.0,
+    260.0
+   ],
+   "box": [
+    1.3,
+    1.3
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_Air",
+   "weapon": "Sword",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_AirDown",
+   "weapon": "Sword",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 328,
+   "cellH": 480,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    45.0,
+    240.0,
+    390.0
+   ],
+   "box": [
+    1.2,
+    1.95
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_AirDown_L",
+   "weapon": "Sword",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 328,
+   "cellH": 480,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    45.0,
+    240.0,
+    390.0
+   ],
+   "box": [
+    1.2,
+    1.95
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_AirUp",
+   "weapon": "Sword",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 348,
+   "cellH": 348,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    260.0,
+    260.0
+   ],
+   "box": [
+    1.3,
+    1.3
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_AirUp_L",
+   "weapon": "Sword",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 348,
+   "cellH": 348,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    260.0,
+    260.0
+   ],
+   "box": [
+    1.3,
+    1.3
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_Air_L",
+   "weapon": "Sword",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_Dash",
+   "weapon": "Sword",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 528,
+   "cellH": 288,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    440.0,
+    200.0
+   ],
+   "box": [
+    2.2,
+    1.0
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_Dash_L",
+   "weapon": "Sword",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 528,
+   "cellH": 288,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    440.0,
+    200.0
+   ],
+   "box": [
+    2.2,
+    1.0
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_Down",
+   "weapon": "Sword",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 408,
+   "cellH": 228,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    320.0,
+    140.0
+   ],
+   "box": [
+    1.6,
+    0.7
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_Down_L",
+   "weapon": "Sword",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 408,
+   "cellH": 228,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    320.0,
+    140.0
+   ],
+   "box": [
+    1.6,
+    0.7
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_Fwd_1",
+   "weapon": "Sword",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_Fwd_1_L",
+   "weapon": "Sword",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_Fwd_2",
+   "weapon": "Sword",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_Fwd_2_L",
+   "weapon": "Sword",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_Up",
+   "weapon": "Sword",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 348,
+   "cellH": 348,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    260.0,
+    260.0
+   ],
+   "box": [
+    1.3,
+    1.3
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Attack_Sword_Up_L",
+   "weapon": "Sword",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 348,
+   "cellH": 348,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    260.0,
+    260.0
+   ],
+   "box": [
+    1.3,
+    1.3
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Skill_HammerCrush_End",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 488,
+   "cellH": 452,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    46.0,
+    400.0,
+    360.0
+   ],
+   "box": [
+    2.0,
+    1.8
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Skill_HammerSlam",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 368,
+   "cellH": 288,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    280.0,
+    200.0
+   ],
+   "box": [
+    1.4,
+    1.0
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Skill_HammerSlam_Wave",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 568,
+   "cellH": 188,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    480.0,
+    100.0
+   ],
+   "box": [
+    2.4,
+    0.5
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Skill_HammerUpper",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 452,
+   "cellH": 568,
+   "ppu": 200,
+   "cover": [
+    46.0,
+    44.0,
+    360.0,
+    480.0
+   ],
+   "box": [
+    1.8,
+    2.4
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Skill_SpearFocus",
+   "weapon": "Spear",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 568,
+   "cellH": 248,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    480.0,
+    160.0
+   ],
+   "box": [
+    2.4,
+    0.8
+   ],
+   "fps": 30,
+   "loop": true
+  },
+  {
+   "name": "Skill_SpearPierce_End",
+   "weapon": "Spear",
+   "frames": 7,
+   "cols": 3,
+   "cellW": 1088,
+   "cellH": 188,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    1000.0,
+    100.0
+   ],
+   "box": [
+    5.0,
+    0.5
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Skill_SpearRetreat",
+   "weapon": "Spear",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 528,
+   "cellH": 228,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    440.0,
+    140.0
+   ],
+   "box": [
+    2.2,
+    0.7
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Skill_SwordChain_1",
+   "weapon": "Sword",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Skill_SwordChain_2",
+   "weapon": "Sword",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 488,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    400.0,
+    220.0
+   ],
+   "box": [
+    2.0,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Skill_SwordChain_3",
+   "weapon": "Sword",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 548,
+   "cellH": 328,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    460.0,
+    240.0
+   ],
+   "box": [
+    2.3,
+    1.2
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Skill_SwordLunge",
+   "weapon": "Sword",
+   "frames": 6,
+   "cols": 6,
+   "cellW": 452,
+   "cellH": 308,
+   "ppu": 200,
+   "cover": [
+    46.0,
+    44.0,
+    360.0,
+    220.0
+   ],
+   "box": [
+    1.8,
+    1.1
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Skill_SwordParry_Counter",
+   "weapon": "Sword",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 528,
+   "cellH": 328,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    440.0,
+    240.0
+   ],
+   "box": [
+    2.2,
+    1.2
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Swap_HammerCharge_End",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 528,
+   "cellH": 488,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    440.0,
+    400.0
+   ],
+   "box": [
+    2.2,
+    2.0
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Swap_HammerCharge_Weak",
+   "weapon": "Hammer",
+   "frames": 7,
+   "cols": 7,
+   "cellW": 408,
+   "cellH": 408,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    320.0,
+    320.0
+   ],
+   "box": [
+    1.6,
+    1.6
+   ],
+   "fps": 30,
+   "loop": false
+  },
+  {
+   "name": "Swap_SpearRush",
+   "weapon": "Spear",
+   "frames": 4,
+   "cols": 4,
+   "cellW": 368,
+   "cellH": 288,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    280.0,
+    200.0
+   ],
+   "box": [
+    1.4,
+    1.0
+   ],
+   "fps": 20,
+   "loop": true
+  },
+  {
+   "name": "Swap_SuperJump",
+   "weapon": "Sword",
+   "frames": 4,
+   "cols": 4,
+   "cellW": 348,
+   "cellH": 328,
+   "ppu": 200,
+   "cover": [
+    44.0,
+    44.0,
+    260.0,
+    240.0
+   ],
+   "box": [
+    1.3,
+    1.2
+   ],
+   "fps": 20,
+   "loop": true
+  }
+ ]
+}

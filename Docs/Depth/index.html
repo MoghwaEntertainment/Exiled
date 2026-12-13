@@ -1,0 +1,38 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exiled | 목화밭의 길과 벽</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.75 system-ui,"Malgun Gothic",sans-serif;background:#091221;color:#dfebfb;word-break:keep-all}main{width:min(1100px,92%);margin:5vh auto 9vh}small,em{font-style:normal;color:#8de3cf;letter-spacing:.1em}h1{font-size:clamp(28px,4.4vw,48px);margin:.25em 0}h2{margin-top:2em;font-size:24px}h3{margin:.25em 0;color:#f3dfae}a{color:#9cd4ff}p{margin:.35em 0 1em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}section,article{padding:20px;background:#111f34;border:1px solid #253856;border-radius:14px}section{margin:20px 0}img{width:100%;display:block;border-radius:9px}figure{margin:0}figcaption{margin:9px 0;color:#bdcce0}button{cursor:pointer;border:1px solid #436481;padding:8px 15px;font:inherit;border-radius:8px;background:#173249;color:white}button:hover{background:#265069}label{display:grid;grid-template-columns:120px 1fr 50px;gap:10px;align-items:center;margin:.7em 0}input{width:100%;accent-color:#80ddce}output{font-variant-numeric:tabular-nums;text-align:right}code{color:#9ee3de}#preview{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#153353}#preview img{position:absolute;border-radius:0}#preview .sky{height:100%}.moon{left:13%;top:8%;width:16%}.farm{width:32%;right:4%;bottom:23%}.field{bottom:1%;height:38%}.hill{left:32%;bottom:-2%;width:65%;height:71%}.ledge{left:43%;bottom:35%;width:42%;height:19%}.cliff{left:0;bottom:13%;width:32%;height:54%}.floor{bottom:-10%;height:43%}.front{width:21%;left:83%;bottom:-12%}.plant{width:8%;bottom:13%;left:37%}#preview img{filter:saturate(var(--sat,1))}strong{color:#f8d995}li{margin:.6em 0}@media(max-width:720px){.grid{grid-template-columns:1fr}article,section{padding:13px}label{grid-template-columns:106px 1fr 46px;gap:4px}}
+</style>
+<main><small>EXILED　 /　 COTTON FIELD　 ·　 ART &amp; GAMEPLAY</small>
+<h1>발판 아래로 지나갈 수 있을까?</h1>
+<p>바닥까지 수직으로 이어지면 막힌 절벽이다. 경사진 언덕 앞에는 지나갈 길이 있고, 얇은 발판에만 충돌이 있다. 흑백으로 보아도 두 형태를 구분할 수 있어야 한다.</p>
+<div class="grid"><figure><img src="Cliff.png" alt="수직으로 막힌 절벽"><figcaption><strong>1 · 막힘</strong>　수직 옆면과 윗면이 실제 충돌체의 경계를 보여 준다.</figcaption></figure><figure><img src="Hill.png" alt="통과 가능한 배경 언덕"><figcaption><strong>2 · 통과</strong>　발판 아래 언덕에는 충돌체가 없다. 얇은 윗판 자체는 기존 충돌을 유지한다.</figcaption></figure></div>
+<h2>01　게임마다 어떻게 구분하나</h2>
+<div class="grid">
+<article><h3>Hollow Knight</h3>Team Cherry는 손으로 그린 PNG를 3D 공간에 여러 겹으로 배치하고 별도의 도형으로 조명을 연출했다. 여기서 참고한 부분은 장면을 거리별로 나누는 방식이다. <a href="https://unity.com/made-with-unity/hollow-knight">Unity 제작 사례</a></article>
+<article><h3>Dead Cells</h3>업데이트 29.1에서는 전경과 배경 사이의 색 필터를 조정할 수 있게 했다. 목화밭에서는 뒤쪽만 따로 조절한다는 아이디어를 채택하고, 색의 선명도만 바꾼다. <a href="https://deadcells.com/patchnotes/29">개발팀 패치 노트</a></article>
+<article><h3>Prince of Persia · The Lost Crown</h3>고대비 접근성 설정에서 배경 색을 빼고 플레이어와 적, 함정을 강조할 수 있다. 기본 미술 설정과 구별되는 선택 기능이다. <a href="https://www.ubisoft.com/en-us/game/prince-of-persia/the-lost-crown/news-updates/5nGZiBSFtcEzFd93QlTotS/prince-of-persia-the-lost-crown-accessibility-spotlight">Ubisoft 접근성 소개</a></article>
+<article><h3>Exiled에 적용한 기준</h3>충돌 여부는 먼저 외곽선으로, 거리는 채도와 이동 속도로 표시한다. L1은 선명한 색을 유지한다. 언덕의 알파를 낮춰 농가나 목화가 비치게 하지 않는다. 아래 숫자는 이 프로젝트에서 정한 시작값이다.</article></div>
+<h2>02　채도만 바꿔 보기</h2>
+<section><div class="grid"><div><div id="preview"></div><p>원본 그림을 조합한 비교용 모형이다. 오른쪽 아래 큰 목화는 L0을 보여 주기 위한 예시다. 브라우저의 채도 계산은 Unity 조명 결과와 조금 다르다. 슬라이더를 움직여도 게임 파일은 바뀌지 않는다.</p></div><div id="controls"></div></div></section>
+<h2>03　Unity에서 수정하기</h2>
+<ol><li><code>MovementTest_Cotton</code> 또는 <code>CottonNight_Hills</code>를 열고 <strong>Exiled → 레이어별 채도</strong>를 선택한다.</li>
+<li>각 슬라이더의 1은 원래 색, 0은 무채색이다. 두 씬과 같은 머티리얼을 사용하는 그림에 함께 반영된다. Ctrl+Z로 되돌릴 수 있다. 작업 후 머티리얼 저장을 누른다. 왼쪽 L 버튼으로 해당 파일을 찾을 수 있다.</li>
+<li>새 스프라이트에는 <code>Assets/Art/Depth</code>의 해당 머티리얼을 지정한다. 화면 순서는 SpriteRenderer의 Order in Layer로 별도 조정한다. L0은 앞 장식을 위한 예약 번호다. 목화밭 두 씬에서는 비어 있다. L1Cliff는 불투명한 암석 면을 위한 L1 전용 변형으로 같은 슬라이더에 연결된다.</li>
+<li>이 번호는 미술 작업용 구분이다. Unity 물리 Layer, 충돌 마스크, 벽타기 가능 여부는 바뀌지 않는다. 레이어 번호가 작을수록 카메라에 가까운 그림이다.</li></ol>
+<p>예시 위치는 기초 방의 X 14~22m 구간과 X −7~−4m 구간이다. 전자는 지면에서 꼭대기까지 막혀 있고 후자는 아래로 지나갈 수 있다. 엑셀 목화밭에서도 같은 기준을 사용한다. 직접 수정한 튜토리얼 복제본은 엑셀 갱신 대상이 아니다.</p>
+<h2 id="wall-motion">04　벽 짚기와 벽 점프</h2>
+<div class="grid"><figure><img id="wall" src="Film/000.jpg" alt="왼쪽 벽을 딛고 반대편으로 뛰는 플레이 영상"><figcaption>Unity 플레이 모드 · 동작 확인용 확대 카메라</figcaption></figure>
+<article><h3 id="moment">벽 짚기</h3><p>벽 쪽 손을 머리 높이로 들어 짚고, 같은 쪽 다리는 길게 내린다. 반대쪽 무릎은 앞으로 접고 검은 대각선 위로 든다.</p>
+<button id="play">일시정지</button> <button id="slow">0.5배속</button>
+<label>프레임<input id="frame" type="range" value="0" min="0" max="39"><output id="count">1/40</output></label>
+<p>슬라이더를 움직이면 원하는 순간에 멈춘다. 기존 리그를 사용하는 씬에 동작이 공통으로 적용된다.</p><p><a href="Wall.html">벽 동작만 크게 보기 ↗</a></p></article></div>
+<p>기초 방 시작점에서 왼쪽의 벽타기 가능 벽으로 간다. 점프한 다음 벽 쪽 입력을 유지하며 내려오면 손과 장화가 벽에 닿는다. 이때 점프하면 짚은 손을 떼고 벽을 밀어 반대쪽으로 뛰어오른다. 3번 비등반벽과 높은 길막 절벽에서는 벽타기가 발동하지 않는다.</p>
+<p>기존 파츠와 Unity Animator의 WallSlide·WallJump 클립을 사용한다. 동작 원본은 <code>Tools/ArtPipeline/rig/motions_extra.py</code>에 있다. 캐릭터의 시선과 기존 공격 방향은 벽 반대쪽을 유지한다.</p></main>
+<script>
+const img=[['Sky','sky',5],['Moon','moon',5],['Farm','farm',4],['Field','field',3],['Hill','hill',2],['Ledge','ledge',1],['SolidCliff','cliff',1],['Turf','floor',1],['Cotton','plant',1],['Cotton','front',0]];
+for(const [file,cls,i] of img){const a=document.createElement('img');a.alt='';a.className=cls+' l'+i;a.src='../../Assets/Art/'+(['Hill','SolidCliff'].includes(file)?'CottonTrial':'CottonNight')+'/'+file+'.png';document.querySelector('#preview').append(a)}
+const levels=['앞 장식','캐릭터·지형','언덕','목화밭','농가','하늘·달'],defaults=[.85,1,.38,.55,.48,.85],controls=document.querySelector('#controls');
+const inputs=levels.map((name,i)=>{const l=document.createElement('label');l.innerHTML='<span>L'+i+' '+name+'</span><input type="range" min="0" max="1.5" step=".01"><output></output>';controls.append(l);const r=l.querySelector('input');r.oninput=()=>{l.lastChild.value=Math.round(r.value*100)+'%';for(const a of document.querySelectorAll('.l'+i))a.style.setProperty('--sat',r.value)};r.value=defaults[i];r.oninput();return r});
+for(const [title,values] of [['원색',levels.map(()=>1)],['흑백',levels.map(()=>0)],['적용값',defaults]]){let b=document.createElement('button');b.textContent=title;b.onclick=()=>inputs.forEach((r,i)=>{r.value=values[i];r.oninput()});controls.append(b,' ')}
+</script><script src="Wall.js"></script></html>

@@ -1,0 +1,128 @@
+{
+ "Helmet": {
+  "sheetX": 239,
+  "sheetY": 8,
+  "w": 293,
+  "h": 305
+ },
+ "ScarfTail_Upper": {
+  "sheetX": 843,
+  "sheetY": 73,
+  "w": 233,
+  "h": 210
+ },
+ "ScarfTail_Lower": {
+  "sheetX": 1126,
+  "sheetY": 108,
+  "w": 169,
+  "h": 174
+ },
+ "ScarfWrap": {
+  "sheetX": 598,
+  "sheetY": 167,
+  "w": 172,
+  "h": 94
+ },
+ "Torso": {
+  "sheetX": 248,
+  "sheetY": 310,
+  "w": 168,
+  "h": 232
+ },
+ "Tabard_Front": {
+  "sheetX": 823,
+  "sheetY": 332,
+  "w": 192,
+  "h": 206
+ },
+ "Tabard_Back": {
+  "sheetX": 1095,
+  "sheetY": 332,
+  "w": 203,
+  "h": 206
+ },
+ "ShoulderCape": {
+  "sheetX": 498,
+  "sheetY": 347,
+  "w": 263,
+  "h": 157
+ },
+ "UpperArm_Front": {
+  "sheetX": 263,
+  "sheetY": 561,
+  "w": 101,
+  "h": 127
+ },
+ "UpperArm_Back": {
+  "sheetX": 838,
+  "sheetY": 562,
+  "w": 105,
+  "h": 130
+ },
+ "Forearm_Front": {
+  "sheetX": 455,
+  "sheetY": 568,
+  "w": 73,
+  "h": 120
+ },
+ "Forearm_Back": {
+  "sheetX": 1031,
+  "sheetY": 568,
+  "w": 70,
+  "h": 122
+ },
+ "Hand_Front": {
+  "sheetX": 620,
+  "sheetY": 588,
+  "w": 86,
+  "h": 97
+ },
+ "Hand_Back": {
+  "sheetX": 1197,
+  "sheetY": 595,
+  "w": 83,
+  "h": 86
+ },
+ "Thigh_Front": {
+  "sheetX": 255,
+  "sheetY": 716,
+  "w": 102,
+  "h": 149
+ },
+ "Shin_Front": {
+  "sheetX": 438,
+  "sheetY": 717,
+  "w": 91,
+  "h": 149
+ },
+ "Thigh_Back": {
+  "sheetX": 829,
+  "sheetY": 721,
+  "w": 109,
+  "h": 145
+ },
+ "Shin_Back": {
+  "sheetX": 1015,
+  "sheetY": 724,
+  "w": 93,
+  "h": 142
+ },
+ "Boot_Front": {
+  "sheetX": 594,
+  "sheetY": 784,
+  "w": 112,
+  "h": 83
+ },
+ "Boot_Back": {
+  "sheetX": 1180,
+  "sheetY": 784,
+  "w": 109,
+  "h": 82
+ },
+ "Sword": {
+  "sheetX": 495,
+  "sheetY": 883,
+  "w": 426,
+  "h": 138
+ }
+}

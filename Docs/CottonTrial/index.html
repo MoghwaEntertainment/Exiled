@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exiled · 목화밭 튜토리얼</title><style>
+body{margin:0;background:#080e1c;color:#d6e5fb;font:16px/1.7 system-ui,sans-serif}main{width:min(1152px,94%);margin:5vh auto}small{letter-spacing:.22em;color:#8dd7ea}h1{font-size:clamp(24px,4vw,40px);margin:0}nav{display:flex;gap:7px;flex-wrap:wrap;margin:22px 0 12px}button{padding:10px 16px;border:1px solid #405576;border-radius:22px;color:inherit;background:#141e33;cursor:pointer}button[aria-pressed=true]{background:#b9e7ef;color:#0c2333}img{width:100%;display:block;border-radius:8px}p{color:#b5c6de}code{color:#95e4ea}footer{border-top:1px solid #293956;padding-top:12px;margin-top:28px;color:#94a6bd}
+</style><main><small>EXILED　 /　 COTTON TRIAL</small><h1>달빛 아래 목화밭</h1>
+<p><a style="color:#8dd7ea" href="../Depth/index.html">새 절벽과 벽 점프, 레이어별 채도 보기 →</a></p><nav></nav><img alt="Unity 플레이 화면" src="TrialHill.png"><p id="caption" aria-live="polite"></p>
+<footer>Unity에서 <code>MovementTest_Cotton</code>을 단독으로 열면 기존 튜토리얼 동선을 이용할 수 있습니다. <code>CottonNight_Hills</code>는 목화밭의 공중 발판 3곳에 언덕을 더한 별도 씬입니다. 두 씬은 수작업 복제본으로 엑셀 재생성 대상에 포함되지 않습니다.</footer></main>
+<script>
+const shots=[
+["Hill","언덕과 발판","지면부터 발판까지 이어지는 언덕에는 충돌 판정이 없습니다. 기존 발판에만 착지합니다."],
+["Spikes","쇠가시","가시밭은 세 구간입니다. 공중에서 아래 방향 공격으로 튕길 수 있습니다."],
+["Wood","나무와 바위","기초 방의 X 71m에 나무, X 77m에 금이 간 바위가 있습니다. 일반 공격으로는 파괴되지 않습니다."],
+["Fire","연소","창의 불 속성 공격을 받으면 불길이 위로 번집니다. 0.4초 후 길이 열리고 잿가루와 불씨가 흩어집니다."],
+["Shards","파쇄","망치 차지 공격으로 내구도가 소진되면 바위 조각이 흩어지고 바닥에 튕긴 뒤 사라집니다."],
+["Gate","전기문","X 83m의 번개 문양 장치에 전기 공격을 가하세요. 오른쪽 철문과 연결되어 있습니다."],
+["Open","개방 후","전원이 들어오면 원래 문 충돌이 해제되고 철문 그림이 위로 올라갑니다."]];
+const nav=document.querySelector('nav');
+for(const [id,title,caption] of shots){const b=document.createElement('button');b.textContent=title;nav.append(b);b.onclick=()=>{for(const el of nav.children)el.setAttribute('aria-pressed',el===b);document.querySelector('img').src='Trial'+id+'.png';document.querySelector('#caption').textContent=caption}}
+nav.firstChild.click()
+</script></html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exiled · 엑셀 맵 생성 설계</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#203242;font:16px/1.75 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:975px;margin:auto;padding:40px 25px 75px}header{background:#142e40;color:white;padding:30px;border-radius:12px}header p{margin:0;color:#d5e5ef}small{font-weight:bold;letter-spacing:.12em;color:#86e5c6}h1{margin:8px 0;font-size:clamp(26px,4vw,38px);line-height:1.35}h2{margin:34px 0 12px;font-size:22px}h3{font-size:17px;margin:0 0 6px}
+section,figure{background:white;padding:20px;border:1px solid #dbe3e9;border-radius:10px;margin:0}p{margin:8px 0}code{background:#eaf0f4;color:#214965;padding:2px 4px;font-size:.92em}ol,ul{margin:5px 0;padding-left:22px}li+li{margin-top:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}figure{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;border-bottom:1px solid #e2e9ec;padding:9px}th{color:#31546b;background:#eaf0f4}tr:last-child td{border:none}
+.sheet{width:auto;margin:0 auto 14px;font: bold 14px/1 Arial,sans-serif}.sheet td,.sheet th{text-align:center;min-width:32px;height:32px;padding:0;border:1px solid #d8e2e8;color:#6f8291}.sheet .name{color:#162f42;text-align:left;padding-left:9px}.sheet .g,.sheet .w,.sheet .n,b{color:white}.g{background:#52627a}.w{background:#08775f}.n{background:#a84425}b{display:inline-block;text-align:center;border-radius:4px;width:24px;line-height:24px}figcaption,footer{color:#506678;font-size:14px}aside{padding:12px 16px;margin-top:14px;background:#fff3df;border-left:4px solid #b06516}footer{margin-top:22px}
+@media(max-width:790px){.pair{grid-template-columns:1fr}main{padding:18px 12px}section,figure{padding:12px}}@media print{body{background:white;font-size:11pt}*{print-color-adjust:exact}main{padding:0}h2{break-after:avoid}section,figure,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><small>EXILED &nbsp; / &nbsp; UNITY 2D &nbsp; · &nbsp; 설계 및 사용법</small>
+<h1>엑셀로 그리는 맵</h1>
+<p>기존 엑셀 리더와 2D 충돌 판정으로 구현할 수 있다. A1에 씬 이름을 적고 A2부터 지형을 그리면 Unity 에디터가 같은 배치로 지형을 만든다.</p></header>
+<section><h2>샘플 실행하기</h2>
+<ol><li>Unity 편집 모드에서 이름 없는 씬은 저장하거나 닫고 프리팹 편집을 종료한 뒤 <strong>Exiled → 엑셀 맵 생성 · 갱신</strong>을 선택한다.</li>
+<li><a href="../Maps/ExcelMapDemo.xlsx">ExcelMapDemo.xlsx</a>를 선택한다. 32×16칸, 블록 10개와 시작점 D15가 표시되면 생성을 누른다. 현재 씬을 유지하면서 <code>Assets/Scenes/ExcelMaps/ExcelMapDemo.unity</code>를 추가로 열고 최초 한 번 저장한다.</li>
+<li>Scene 뷰에서 지형을 확인한다. 기존 씬과 겹쳐 보이면 다른 씬을 숨긴다. 플레이 테스트 전에는 생성된 씬만 단독으로 열어 다른 씬의 카메라와 플레이어가 동시에 실행되지 않게 한다. 샘플에서 E13:I13 발판의 윗면은 5m다. G13을 0으로 바꾸고 엑셀을 저장한 뒤 다시 가져오면 가운데가 한 칸 빈다.</li>
+<li>갱신은 Ctrl+Z로 취소할 수 있다. 결과를 검토한 다음 대상 씬을 직접 저장한다. A1을 바꾸면 별도 이름의 씬을 대상으로 한다.</li></ol>
+<aside>갱신할 때 <code>[Exiled.ExcelMap] Generated Terrain</code>과 그 아래의 오브젝트를 모두 교체한다. 수동 배치물은 이 루트 밖에 둔다. 기존 대상 씬에 같은 이름의 루트가 없거나 여러 개면 갱신을 중단한다.</aside></section>
+<section><h2>푸른 밤의 목화밭</h2>
+<img src="CottonNight.png" alt="달빛 아래 목화밭과 풀로 덮인 발판" style="width:100%;border-radius:10px">
+<p><a href="../Maps/CottonNight.xlsx">목화밭 엑셀</a> · <a href="../Assets/Scenes/ExcelMaps/CottonNight.unity">Unity 테스트 씬</a> · <a href="../Assets/Art/CottonNight/">원본 스프라이트 7종</a></p>
+<p>Unity에서 CottonNight 씬만 열고 Play를 누른다. 좌우로 이동하면 밤하늘, 달, 농가, 먼 목화밭, 가까운 목화밭이 서로 다른 속도로 움직인다. 바닥과 발판에 심은 목화 9송이는 통과할 수 있고 기본 공격으로 제거된다. 배경의 목화는 공격할 수 없다.</p>
+<p>Decor 시트 A1의 CottonNight가 테마를 켠다. A2부터 한 행에 하나씩 Map의 빈칸 주소를 적는다. 아래에 지형이 있어야 하며 시작점과 겹치면 안 된다. 코드 1 중 맵 아래에 붙은 두 칸 이하의 바닥은 풀밭으로 그린다. 지면에서 떨어진 한 칸 두께 발판에는 충돌 없는 배경 언덕을 붙인다. 두꺼운 길막 지형과 2·3번 벽은 선명한 절벽 그림을 사용한다. 2·3번의 벽타기 규칙은 그대로다. <a href="Depth/index.html">레이어별 채도와 벽 동작 보기</a> 양쪽 맵 끝에는 보이지 않는 경계가 있다. 테마는 시작점 10이 있는 맵에서 사용한다.</p>
+<p>수정 후 Exiled → 엑셀 맵 생성 · 갱신에서 파일을 다시 선택하고 씬을 저장한다. 사본을 만들 때는 Map!A1도 변경한다. 카메라 구역은 기존 1010을 사용한다.</p></section><h2>01 &nbsp; 엑셀에서 방 하나 그리기</h2>
+<p>프로젝트 샘플 <a href="../Maps/ExcelMapDemo.xlsx">Maps/ExcelMapDemo.xlsx</a>의 <code>Map</code> 시트는 A1이 <code>ExcelMapDemo</code>이고 A2:AF17이 32×16칸이다. 아래 그림은 입력법을 보여 주는 별도의 작은 예시다.</p>
+<div class="pair">
+<figure>
+<table class="sheet" aria-label="왼쪽 등반벽과 오른쪽 비등반벽 사이에 발판 하나가 있는 예시">
+<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead>
+<tbody>
+<tr><th>1</th><td colspan="8" class="name">Cave_01</td></tr>
+<tr><th>2</th><td class="w">2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="n">3</td></tr>
+<tr><th>3</th><td class="w">2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="n">3</td></tr>
+<tr><th>4</th><td class="w">2</td><td>0</td><td>0</td><td class="g">1</td><td class="g">1</td><td class="g">1</td><td>0</td><td class="n">3</td></tr>
+<tr><th>5</th><td class="w">2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="n">3</td></tr>
+<tr><th>6</th><td class="w">2</td><td style="background:#2262c5;color:white">10</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="n">3</td></tr>
+<tr><th>7</th><td class="g">1</td><td class="g">1</td><td class="g">1</td><td class="g">1</td><td class="g">1</td><td class="g">1</td><td class="g">1</td><td class="g">1</td></tr>
+</tbody></table>
+<figcaption>예시 범위 A2:H7은 가로 8칸, 세로 6칸이다. 채워진 21칸을 왼쪽 벽, 오른쪽 벽, 발판, 바닥까지 4개 블록으로 합칠 수 있다.</figcaption>
+</figure>
+<section>
+<h3>입력 규칙</h3>
+<p>A1에 확장자 없는 이름을 입력한다. 예시의 <code>Cave_01</code>은 <code>Cave_01.unity</code>에 대응한다. 1행의 나머지 셀은 비워 둔다.</p>
+<table><thead><tr><th>값</th><th>지형</th><th>동작</th></tr></thead><tbody>
+<tr><td>0</td><td>빈칸</td><td>충돌 없이 통과</td></tr>
+<tr><td><b class="g">1</b></td><td>바닥</td><td>위에 서는 단단한 발판</td></tr>
+<tr><td><b class="w">2</b></td><td>등반벽</td><td>능력 보유 시 벽 슬라이드·벽 점프 가능</td></tr>
+<tr><td><b style="background:#2262c5">10</b></td><td>주인공 시작점</td><td>플레이어와 추적 카메라 생성</td></tr><tr><td><b class="n">3</b></td><td>비등반벽</td><td>옆면에서 벽 동작 차단</td></tr>
+</tbody></table>
+</section>
+</div>
+<p>엑셀의 행 높이와 열 너비는 단위가 다르므로 드래그할 때 표시되는 픽셀 수를 같게 맞춘다. 예를 들어 가로·세로 모두 32px로 설정하고 조건부 서식으로 숫자마다 색을 준다. 변환기는 셀 주소와 값만 읽는다.</p>
+<h2>02 &nbsp; 좌표와 충돌 판정</h2>
+<section>
+<h3>기본 설정</h3>
+<p><code>Map</code> 시트를 사용하고 실제 빈 셀도 0으로 본다. A2부터 값이 있는 마지막 행·열까지 읽고, 끝의 여백을 유지하려면 오른쪽 아래 셀에 0을 적는다. 서식만 남은 셀은 범위에서 뺀다.</p>
+<p>한 칸의 한 변을 1m로 두고 지도의 왼쪽 아래 모서리를 (0, 0)으로 잡는다. 마지막 행 번호가 R, 현재 행 번호가 r, A부터 0으로 세는 열 번호가 c라면 셀 중심은 <code>(c + 0.5, R − r + 0.5)</code>이다. 예시의 A2는 (0.5, 5.5), H7은 (7.5, 0.5)다. 마지막 행이 바뀌면 기존 지형의 높이도 달라진다.</p>
+<h3>기존 캐릭터와 맞추기</h3>
+<p>각 블록에 <code>SpriteRenderer</code>와 트리거를 끈 <code>BoxCollider2D</code>를 둔다. 기존 흰색 스프라이트에 유형별 색을 입히고 <code>NoFriction</code> 물리 재질을 지정한다. 3번 블록에만 <code>NonClimbable</code>을 추가한다.</p>
+<aside>기존 판정에서 1번 바닥의 옆면도 벽 동작이 가능하다. 오를 수 없는 절벽은 노출된 측면을 3으로 그린다. 2와 3의 윗면 모두 착지할 수 있다. 1은 아래에서 통과하는 발판이 아니다.</aside>
+</section>
+<h2>03 &nbsp; 생성과 재생성 절차</h2>
+<section>
+<ol>
+<li><strong>읽기</strong> &nbsp; 엑셀을 저장한 뒤 Unity 에디터 메뉴에서 변환을 실행한다. 기존 <code>XlsxReader.ReadSheet</code>로 셀을 읽는다. 행은 1부터, 열은 0부터 시작한다. 수식은 저장된 계산값에 의존하므로 숫자 직접 입력을 권장한다.</li>
+<li><strong>먼저 검증</strong> &nbsp; 시트 누락, 빈 이름, 경로 문자, 잘못된 값, 지형이 없는 맵은 생성 전에 중단한다. 오류에는 파일과 셀 주소를 표시한다. 예를 들어 <code>Map!D4 — 값 9, 허용 값 0~3, 10</code>으로 알린다.</li>
+<li><strong>블록 합치기</strong> &nbsp; 각 행에서 같은 숫자가 가로로 이어진 구간을 찾는다. 바로 다음 행에도 시작 열·끝 열·숫자가 같은 구간이 있으면 높이를 늘린다. 0은 건너뛰고 서로 다른 값은 분리해 벽 속성을 보존한다.</li>
+<li><strong>씬에 반영</strong> &nbsp; 새 씬은 전용 폴더에 만든다. 기존 씬은 도구가 관리하는 지형 루트만 교체하고 수동 배치한 오브젝트는 보존한다. 같은 이름의 다른 씬이나 미저장 작업은 덮어쓰지 않는다. 기존 씬은 검토 후 직접 저장한다.</li>
+</ol>
+<section><h2>주인공 시작 위치 정하기</h2>
+<p>샘플의 <strong>D15</strong>에 파란색 <b style="background:#2262c5">10</b>이 있다. 이 칸은 비어 있고, 바로 아래 D16은 바닥이며 D14는 머리가 들어갈 빈칸이다. 발은 D15의 아래쪽 중앙에서 0.02m 위인 <code>(3.5, 2.02)</code>에 놓인다. 위의 작은 예시에서는 B6이 시작점이다.</p>
+<ol><li>위치를 옮기려면 기존 D15를 0으로 바꾸고 새 위치 한 곳에 10을 입력한다. 예를 들어 J15로 옮기면 발의 X좌표는 9.5m가 된다.</li>
+<li>아래 칸은 1·2·3 중 하나, 위 칸은 0 또는 빈칸으로 둔다. 시작점 중복, 발밑 지형 누락, 머리 위 지형은 갱신 전에 오류로 표시된다. 검사는 엑셀 지형만 대상으로 한다.</li>
+<li>엑셀 저장 후 다시 생성한다. 생성된 씬을 저장하고 단독으로 열어 Play를 누른다. 기존 캐릭터 리그와 입력·이동·전투 설정을 사용하며 Main Camera가 주인공을 따라간다.</li></ol>
+<aside>10을 모두 지우고 갱신하면 자동 생성한 주인공과 카메라도 사라진다. 수동으로 배치한 PlayerController 또는 MainCamera가 생성 루트 밖에 있으면 중복 생성을 중단한다. 수동 배치 방식은 10 없이 사용한다.</aside>
+<p>Map 시트에서 지원하는 코드는 0, 1, 2, 3, 10이다. 체크포인트, 몬스터, 포털 및 방 전환은 지원하지 않는다.</p></section>
+</section>
+<section><h2>기존 UI 사용하기</h2>
+<p>시작점 10이 있는 맵을 생성하거나 갱신한 뒤 저장하고, 그 씬만 열어 Play를 누른다. 별도 UI 셀은 필요 없다. 기존 일시정지 스킨과 입력 설정을 사용한다.</p>
+<table><tr><th>기본 키</th><th>기능</th></tr>
+<tr><td>Enter / 패드 Start</td><td>일시정지 메뉴 열기·닫기. Q와 E로 스탯, 소지품, 몬스터 정보, 맵, 설정 탭 이동</td></tr>
+<tr><td>Tab 누르고 있기</td><td>퀵맵</td></tr>
+<tr><td>F3 / F4</td><td>가상 HUD / 입력 표시 전환. HUD만 기본으로 켜진다.</td></tr>
+<tr><td>F1 / F2</td><td>화면 구도 가이드 / 디버그 정보 전환. 둘 다 기본으로 꺼진다. 가이드(캐릭터 기준 박스 포함)는 디버그 모드에서만 보이며, 디버그 모드가 꺼져 있을 때 F1을 누르면 디버그 모드도 함께 켜진다.</td></tr>
+<tr><td>` (숫자 1 왼쪽)</td><td>디버그 모드 전환. 켜면 공격 판정 박스와 F1 가이드가 보인다. 처음에는 꺼져 있고, 마지막 상태가 다음 Play에도 유지된다. 에디터와 Development Build에서만 동작한다.</td></tr></table>
+<p>VirtualHud의 HP, FP, 버프와 적 정보는 기존 배치 확인용 예시 값이다. 테스트 룸 이동 메뉴는 생성하지 않는다.</p></section>
+<section><h2>카메라 구역과 이동 범위</h2>
+<p>Map에 10을 놓으면 기존 테스트 씬의 추적 설정, MapCameraDirector와 ScreenFader를 함께 사용한다. 입장 시 암전이 풀린다. 퇴장과 사망 시점은 실제 전환 이벤트에서 호출해야 한다.</p>
+<p><a href="../Assets/Table/MapCamera.xlsm">MapCamera.xlsm</a>에서 오프셋, 방향별 보정, Trigger_Index, CamArea_Index를 조정한다. Unity가 이 값을 MapCameraTable.asset에 반영한다. 수동 반영은 Exiled → 테이블 → 게임 반영 (MapCamera)에서 한다. 영역 번호나 범위를 바꾸면 맵도 갱신한다.</p>
+<p>맵 파일의 <strong>Camera</strong> 시트에서 A~E열에 아래와 같이 입력한다. From과 To는 Map 시트에서 캐릭터가 구역에 들어가는 범위다. AreaFrom과 AreaTo는 카메라가 보여줄 수 있는 범위다. 왼쪽 위와 오른쪽 아래 셀을 모두 포함한다.</p>
+<table><tr><th>Index</th><th>From</th><th>To</th><th>AreaFrom</th><th>AreaTo</th></tr>
+<tr><td>1010</td><td>A2</td><td>AF17</td><td></td><td></td></tr>
+<tr><td>1011</td><td>M2</td><td>W17</td><td>I4</td><td>Z17</td></tr>
+<tr><td>1012</td><td>X2</td><td>AF17</td><td>O2</td><td>AF17</td></tr></table>
+<ul><li>전체 필드 1010 안에서 더 작은 1011과 1012가 우선한다. 같은 넓이의 구역은 겹치지 않게 배치한다. 구역 사이에 빈틈이 있으면 직전 설정을 유지하므로 전체 필드 한 행을 먼저 두는 편이 좋다.</li>
+<li>CamArea_Index가 있는 행에서 D·E를 비우면 구역 자체를 이동 범위로 사용한다. 같은 영역 번호는 같은 범위를 지정한다. 기본 영역은 항상 맵 전체다. Camera 시트가 없는 기존 파일에는 1010이 등록되어 있으면 맵 전체에 적용한다.</li>
+<li>캐릭터가 아레나에 들어오면 1011 설정이 적용된다. 기존 게임 트리거 1이 켜지면 해당 영역 제한이 해제된다. 스위치는 별도로 배치해야 한다.</li></ul>
+<aside>화면보다 좁은 영역은 기존 카메라가 중앙에 맞추므로 경계 밖이 보일 수 있다. 기본 16:9 화면에서는 가로 16칸, 세로 9칸 이상을 확보한다. 지형 크기를 바꾸면 Camera의 셀 주소도 확인한다.</aside></section><h2>04 &nbsp; 구현 근거와 확인 항목</h2>
+<section>
+<table><thead><tr><th>프로젝트 파일</th><th>확인한 동작</th></tr></thead><tbody>
+<tr><td><a href="../Assets/Scripts/Editor/ActionConfigImporter.cs">ActionConfigImporter.cs</a></td><td>내장 엑셀 리더가 ZIP과 XML에서 시트별 셀 값을 읽는다.</td></tr>
+<tr><td><a href="../Assets/Scripts/Editor/TestSceneBuilder.cs">TestSceneBuilder.cs</a></td><td>MovementTest의 지형·플레이어 생성 방식을 참고할 수 있다. 기존 테스트 씬 전체를 다시 만드는 명령은 호출하지 않는다.</td></tr>
+<tr><td><a href="../Assets/Scripts/Player/PlayerController.cs">PlayerController.cs</a></td><td>UpdateContacts가 아래 방향의 충돌을 확인한다. CheckWall은 좌우 충돌체와 부모에서 <a href="../Assets/Scripts/World/NonClimbable.cs">NonClimbable</a>을 찾는다.</td></tr>
+</tbody></table>
+<ul>
+<li>위 8×6칸 예시에서 좌우가 바뀌지 않고 발판의 윗면 높이가 4m인지 확인한다.</li>
+<li>벽 능력을 활성화하고 왼쪽과 오른쪽을 각각 시험한다. 2와 3이 맞닿는 경계도 검사한다.</li>
+<li>같은 파일을 두 번 반영해 중복이 없는지 확인한다. D4를 0으로 바꿔 한 칸만 사라지는지, 잘못된 값으로 바꾸면 이전 씬이 유지되는지 확인한다.</li>
+</ul>
+</section>
+<footer>Exiled · Unity 6000.6.8f1 기준 설계 검토 &nbsp; / &nbsp; 샘플 512칸 중 지형 127칸 → 블록 10개. 판독과 병합을 검증했고 별도 Unity 프로젝트에서 생성·갱신·수동 배치물 보존·실행 취소를 확인했다. Unity 내 플레이 검증은 별도 진행이 필요하다.</footer>
+</main>
+</body>
+</html>
+
+

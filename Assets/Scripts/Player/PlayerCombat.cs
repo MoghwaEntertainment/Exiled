@@ -26,7 +26,12 @@ namespace Exiled
         [Header("디버그 표시")]
         public SpriteRenderer hitboxTemplate;
         public SpriteRenderer chargeBar;
+        [Tooltip("디버그 모드(` 키)가 켜져 있을 때 공격 판정 박스를 그림. 끄면 디버그 모드에서도 안 그림")]
         public bool showHitboxes = true;
+
+        [Header("공격 범위 — 범위 증가 어빌리티용 (기본 공격만, 1 = 그대로)")]
+        [Tooltip("판정 크기와 몸(허리 높이)에서의 거리를 함께 늘림. 공격 이펙트도 같이 커지고, 일정 배율 이상이면 큰 이펙트로 바뀜 (PlayerAttackVfx)")]
+        [Range(0.5f, 2f)] public float attackRangeScale = 1f;
 
         /// <summary>지금 들고 있는 무기 — 기본 공격의 원소와 색이 이걸 따른다</summary>
         public WeaponType CurrentWeapon { get; private set; } = WeaponType.Sword;
@@ -39,6 +44,8 @@ namespace Exiled
 
         /// <summary>무기가 바뀐 순간 (새 무기)</summary>
         public event Action<WeaponType> WeaponChanged;
+        /// <summary>판정이 생긴 순간 — 공격 이펙트용 (PlayerAttackVfx). 이름 = 이펙트 이름(동작 이름과 같음), 크기 · 위치는 범위 배율이 들어간 실제 판정</summary>
+        public event Action<AttackVfxRequest> HitboxSpawned;
 
         public bool HasSpear => abilities == null || abilities.spear;
         public bool HasHammer => abilities == null || abilities.hammer;
@@ -82,6 +89,7 @@ namespace Exiled
             public float rehitInterval; // 0보다 크면 이 간격마다 같은 대상을 다시 때림 (집중연격)
             public float nextRehit;
             public SpriteRenderer visual;
+            public Vector2 offset, size; // 범위 배율이 들어간 판정 (발 기준 오프셋, x는 바라보는 방향 기준)
             public readonly HashSet<IHittable> hitTargets = new HashSet<IHittable>();
         }
 
@@ -98,6 +106,8 @@ namespace Exiled
         int comboIndex;
         float attackBufferedAt = -10f;
         float chargeStartTime;
+        string pendingVfx;              // 다음 Spawn 의 이펙트 이름 (기본 공격만 미리 정함, 나머지는 판정 정의로 찾음)
+        float pendingRangeScale = 1f;   // 다음 Spawn 의 범위 배율
 
         static readonly Color SwordColorA = new Color(1f, 1f, 1f, 0.35f);
         static readonly Color SwordColorB = new Color(0.75f, 0.9f, 1f, 0.35f);
@@ -215,8 +225,15 @@ namespace Exiled
             attackReadyTime = now + def.cooldown;
             WeaponType w = CurrentWeapon;
             LastActionName = WeaponName(w) + ": " + name + (comboIndex == 0 ? " [1]" : " [2]");
+            string dir = y > 0f ? (grounded ? "Up" : "AirUp")
+                : y < 0f ? (grounded ? "Down" : "AirDown")
+                : dashAttack ? "Dash"
+                : grounded ? (comboIndex == 0 ? "Fwd_1" : "Fwd_2") : "Air";
+            MotionRequested?.Invoke("Attack_" + w + "_" + dir, 0f);
 
             bool downSlash = (flags & HitFlags.DownSlash) != 0;
+            pendingVfx = "Attack_" + w + "_" + dir;
+            pendingRangeScale = attackRangeScale;
             Spawn(def, w, stats.ElementOf(w), flags, AttackColor(w, comboIndex), downSlash, null,
                 1f, w == WeaponType.Spear ? stats.spearBleedPerHit : 0f, 0f, 0f);
         }
@@ -303,6 +320,7 @@ namespace Exiled
             hammerCooldownLength = def.cooldown;
             hammerReadyTime = now + hammerCooldownLength;
             LastActionName = charged ? "둔기: 파쇄" : "둔기: 내려치기";
+            MotionRequested?.Invoke(charged ? "Swap_HammerCharge_End" : "Swap_HammerCharge_Weak", 0f);
             Spawn(def, WeaponType.Hammer, stats.hammerElement, charged ? HitFlags.Charged : HitFlags.None,
                 charged ? ChargedColor : HammerColorA, false, null);
         }
@@ -319,9 +337,17 @@ namespace Exiled
         void Spawn(AttackDefinition def, WeaponType weapon, Element element, HitFlags flags, Color color, bool canPogo, Func<bool> sustain,
             float staggerScale, float bleed, float rehitInterval, float bonus)
         {
+            float rangeScale = pendingRangeScale;
+            string vfx = pendingVfx ?? VfxNameOf(def);
+            pendingVfx = null;
+            pendingRangeScale = 1f;
             if (def == null) return;
             var h = pool.Count > 0 ? pool.Pop() : new ActiveHitbox();
             h.def = def;
+            // 범위 배율: 허리 높이를 기준으로 판정 위치와 크기를 함께 늘림
+            Vector2 anchor = new Vector2(0f, controller.BodyHeight * 0.5f);
+            h.offset = anchor + (def.hitboxOffset - anchor) * rangeScale;
+            h.size = def.hitboxSize * rangeScale;
             h.facing = controller.Facing;
             h.endTime = Time.time + def.activeTime;
             h.sustain = sustain;
@@ -345,6 +371,12 @@ namespace Exiled
             h.visual = showHitboxes ? GetVisual() : null;
             active.Add(h);
             LastWeapon = weapon;
+            if (vfx != null)
+                HitboxSpawned?.Invoke(new AttackVfxRequest
+                {
+                    name = vfx, weapon = weapon, offset = h.offset, size = h.size, facing = h.facing,
+                    rangeScale = rangeScale, alive = sustain,
+                });
 
             ProcessHitbox(h); // 선딜 없이 즉시 1회 판정
         }
@@ -370,17 +402,40 @@ namespace Exiled
             }
         }
 
-        Vector2 HitboxCenter(AttackDefinition def, int facing, Vector2 feet) =>
-            feet + new Vector2(def.hitboxOffset.x * facing, def.hitboxOffset.y);
+        static Vector2 HitboxCenter(ActiveHitbox h, Vector2 feet) =>
+            feet + new Vector2(h.offset.x * h.facing, h.offset.y);
+
+        /// <summary>판정 정의 → 이펙트 이름 (동작 이름과 같게). 기본 공격은 DoAttack 에서 정함</summary>
+        string VfxNameOf(AttackDefinition def)
+        {
+            if (def == null || stats == null) return null;
+            if (def == stats.superJumpHead) return "Swap_SuperJump";
+            if (def == stats.spearRush) return "Swap_SpearRush";
+            if (def == stats.hammerSmash) return "Swap_HammerCharge_Weak";
+            if (def == stats.hammerChargedSmash) return "Swap_HammerCharge_End";
+            if (def == stats.swordLunge) return "Skill_SwordLunge";
+            if (def == stats.swordChain1) return "Skill_SwordChain_1";
+            if (def == stats.swordChain2) return "Skill_SwordChain_2";
+            if (def == stats.swordChain3) return "Skill_SwordChain_3";
+            if (def == stats.swordCounter) return "Skill_SwordParry_Counter";
+            if (def == stats.hammerCrush) return "Skill_HammerCrush_End";
+            if (def == stats.hammerUpper) return "Skill_HammerUpper";
+            if (def == stats.hammerSlam) return "Skill_HammerSlam";
+            if (def == stats.hammerShockwave) return "Skill_HammerSlam_Wave";
+            if (def == stats.spearFocus) return "Skill_SpearFocus";
+            if (def == stats.spearPierce) return "Skill_SpearPierce_End";
+            if (def == stats.spearRetreat) return "Skill_SpearRetreat";
+            return null;
+        }
 
         void ProcessHitbox(ActiveHitbox h)
         {
             Vector2 feet = rb.position;
-            Vector2 center = HitboxCenter(h.def, h.facing, feet);
-            Vector2 dir = new Vector2(h.def.hitboxOffset.x * h.facing, h.def.hitboxOffset.y - controller.BodyHeight * 0.5f);
+            Vector2 center = HitboxCenter(h, feet);
+            Vector2 dir = new Vector2(h.offset.x * h.facing, h.offset.y - controller.BodyHeight * 0.5f);
             dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : new Vector2(h.facing, 0f);
 
-            int n = Physics2D.OverlapBox(center, h.def.hitboxSize, 0f, hitFilter, overlaps);
+            int n = Physics2D.OverlapBox(center, h.size, 0f, hitFilter, overlaps);
             for (int i = 0; i < n; i++)
             {
                 Collider2D c = overlaps[i];
@@ -421,20 +476,23 @@ namespace Exiled
         {
             if (hitboxTemplate == null) return null;
             SpriteRenderer sr = visualPool.Count > 0 ? visualPool.Pop() : Instantiate(hitboxTemplate, transform);
-            sr.enabled = true;
+            sr.enabled = DebugMode.On;
             return sr;
         }
 
         void UpdateVisuals()
         {
             Vector2 feet = transform.position; // 보간된 위치로 그려야 떨리지 않음
+            bool debug = DebugMode.On; // 판정 박스는 디버그 모드에서만 보임 (판정 자체는 그대로)
             for (int i = 0; i < active.Count; i++)
             {
                 var h = active[i];
                 if (h.visual == null) continue;
+                if (h.visual.enabled != debug) h.visual.enabled = debug;
+                if (!debug) continue;
                 Transform t = h.visual.transform;
-                t.position = HitboxCenter(h.def, h.facing, feet);
-                t.localScale = new Vector3(h.def.hitboxSize.x, h.def.hitboxSize.y, 1f);
+                t.position = HitboxCenter(h, feet);
+                t.localScale = new Vector3(h.size.x, h.size.y, 1f);
                 h.visual.color = h.color;
             }
 
