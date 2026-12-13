@@ -75,7 +75,7 @@ namespace Exiled
                 {
                     itemsLoaded = true;
                     items = Resources.Load<ItemTable>(ItemTable.ResourcePath);
-                    if (items == null) Debug.LogWarning("[Exiled] Resources/" + ItemTable.ResourcePath + " 가 없습니다. (메뉴 Exiled > 테이블 → 게임 반영 (아이템 · 어빌리티 · 로컬))");
+                    if (items == null) Debug.LogWarning("[Exiled] Resources/" + ItemTable.ResourcePath + " 가 없습니다. (메뉴 Exiled > 테이블 → 게임 반영 (전체))");
                 }
                 return items;
             }
@@ -89,7 +89,7 @@ namespace Exiled
                 {
                     abilitiesLoaded = true;
                     abilities = Resources.Load<AbilityTable>(AbilityTable.ResourcePath);
-                    if (abilities == null) Debug.LogWarning("[Exiled] Resources/" + AbilityTable.ResourcePath + " 가 없습니다. (메뉴 Exiled > 테이블 → 게임 반영 (아이템 · 어빌리티 · 로컬))");
+                    if (abilities == null) Debug.LogWarning("[Exiled] Resources/" + AbilityTable.ResourcePath + " 가 없습니다. (메뉴 Exiled > 테이블 → 게임 반영 (전체))");
                 }
                 return abilities;
             }

@@ -11,7 +11,7 @@ namespace Exiled.EditorTools
     /// MONSTER 테이블 → Assets/Resources/Tables/MonsterTable.asset (런타임: MonsterTable.Instance).
     ///   Assets/Table/MONSTER.xlsm 의 Monster 시트 (1행 = 몬스터 하나) + Monster_Moveset 시트 (1행 = 무브셋 노드 하나)
     ///   + Monster_Group 시트 (1행 = 무리의 한 마리, 소환 패널 무리 소환)
-    /// 엑셀에서 저장한 뒤 Unity 로 돌아오면 자동으로 다시 반영된다. 수동: 메뉴 Exiled > 테이블 → 게임 반영 (MONSTER).
+    /// 엑셀에서 저장한 뒤 Unity 로 돌아오면 자동으로 다시 반영된다. 수동: 메뉴 Exiled > 테이블 → 게임 반영 (전체).
     ///   is_use = None 인 행은 빠진다. ~Name 은 소환 패널 표시용 이름으로 담는다.
     ///   Body_Type · AI_Mode 는 밑줄을 빼고 이름을 맞춘다: SKILL_LOOP → MonsterAiMode.SkillLoop
     ///   무브셋의 Skill_Id 가 SKILL 테이블에 없으면 (is_use None 포함) 경고만 하고 넣어 둔다 — 몬스터가 쓸 때 건너뜀.
@@ -33,7 +33,7 @@ namespace Exiled.EditorTools
             }
         }
 
-        [MenuItem("Exiled/테이블 → 게임 반영 (MONSTER)", priority = 21)]
+        [MenuItem("Exiled/테이블 개별 반영/MONSTER", priority = 44)]
         static void ImportFromMenu() => Import(true);
 
         /// <summary>MonsterTable 에셋이 아직 없으면 (처음 열 때) 한 번 반영해 둔다</summary>
@@ -66,7 +66,7 @@ namespace Exiled.EditorTools
             }
             catch (IOException e)
             {
-                Debug.LogWarning($"[Exiled] {TablePath} 를 읽지 못했습니다. 엑셀이 저장 중이면 잠시 뒤 메뉴(Exiled > 테이블 → 게임 반영 (MONSTER))로 다시 실행하세요.\n{e.Message}");
+                Debug.LogWarning($"[Exiled] {TablePath} 를 읽지 못했습니다. 엑셀이 저장 중이면 잠시 뒤 메뉴(Exiled > 테이블 → 게임 반영 (전체))로 다시 실행하세요.\n{e.Message}");
                 return;
             }
             catch (Exception e)

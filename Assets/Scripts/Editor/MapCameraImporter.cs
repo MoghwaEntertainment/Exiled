@@ -15,7 +15,7 @@ namespace Exiled.EditorTools
     ///   CamArea_Index = 카메라 이동 영역 (예전 열 이름 CamBlocker_Index 도 읽음)
     ///   X = 월드 기준, X_Facing = 바라보는 방향 기준 (예전 열 이름 X(ABS) 도 읽음)
     ///   → Assets/Data/MapCameraTable.asset
-    /// 엑셀에서 저장한 뒤 Unity 로 돌아오면 자동으로 다시 반영된다. 수동: 메뉴 Exiled > 테이블 → 게임 반영 (MapCamera).
+    /// 엑셀에서 저장한 뒤 Unity 로 돌아오면 자동으로 다시 반영된다. 수동: 메뉴 Exiled > 테이블 → 게임 반영 (전체).
     ///   is_use = None → 그 행은 건너뜀,  '~' 로 시작하는 열은 설명용
     /// </summary>
     public class MapCameraImporter : AssetPostprocessor
@@ -34,7 +34,7 @@ namespace Exiled.EditorTools
             }
         }
 
-        [MenuItem("Exiled/테이블 → 게임 반영 (MapCamera)", priority = 21)]
+        [MenuItem("Exiled/테이블 개별 반영/MapCamera", priority = 45)]
         static void ImportFromMenu() => Import(true);
 
         /// <summary>테이블을 읽어 에셋에 반영하고 에셋을 돌려준다 (테이블이 없거나 읽기 실패면 기존 에셋 그대로)</summary>
@@ -56,7 +56,7 @@ namespace Exiled.EditorTools
             }
             catch (IOException e)
             {
-                Debug.LogWarning($"[Exiled] {TablePath} 를 읽지 못했습니다. 엑셀이 저장 중이면 잠시 뒤 메뉴(Exiled > 테이블 → 게임 반영 (MapCamera))로 다시 실행하세요.\n{e.Message}");
+                Debug.LogWarning($"[Exiled] {TablePath} 를 읽지 못했습니다. 엑셀이 저장 중이면 잠시 뒤 메뉴(Exiled > 테이블 → 게임 반영 (전체))로 다시 실행하세요.\n{e.Message}");
                 return asset;
             }
             catch (Exception e)

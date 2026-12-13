@@ -78,7 +78,7 @@ namespace Exiled
 
         static MonsterTable instance;
 
-        /// <summary>Resources/Tables/MonsterTable. 없으면 null (Exiled > 테이블 → 게임 반영 (MONSTER) 을 먼저 실행)</summary>
+        /// <summary>Resources/Tables/MonsterTable. 없으면 null (Exiled > 테이블 → 게임 반영 (전체) 을 먼저 실행)</summary>
         public static MonsterTable Instance
         {
             get

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exiled · 검 캐릭터 동작실</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:#142d35;font:16px/1.65 "Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}main,header div{width:min(1120px,93%);margin:auto}header{background:#112a32;color:#fffdf2;border-top:4px solid #f6ce83}header div,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header div{padding:18px 0}header b,small{font:700 14px Consolas,monospace;letter-spacing:.1em;color:#f6ce83}a{color:#116356;text-underline-offset:4px}header a{color:#fffdf2}h1{font-size:clamp(23px,3.5vw,38px);margin:0;letter-spacing:-.06em}h2{margin:0;font-size:25px}.bar{margin:22px 0 16px}button,select{cursor:pointer;background:#fffef8;color:inherit;font:inherit;border:1px solid #bacbc8;border-radius:7px;padding:7px 13px}button:hover,select:hover{border-color:#12665f}button[aria-pressed=true],#play{background:#105d58;color:white;border-color:#105d58}nav{justify-content:start;gap:8px}section{display:grid;grid-template-columns:minmax(0,1fr) 320px;background:white;border:1px solid #c7d2cd;border-radius:14px;overflow:hidden}aside{padding:22px}canvas{display:block;width:100%;height:100%;min-height:440px;background:#9aafba}#clips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}#clips button{text-align:left;padding:9px 12px;font-weight:bold}button span{display:block;font:14px/1.4 Consolas,monospace;opacity:.85}input[type=range]{width:100%;accent-color:#105d58;margin:14px 0}label{display:inline-flex;align-items:center;gap:5px}input{accent-color:#105d58}p{color:#52666b;margin:8px 0}aside p{font-size:14px}#count{font:15px Consolas,monospace}#play{min-width:92px}#tip{min-height:47px}hr{border:0;border-top:1px solid #d9e2de;margin:18px 0}details{margin:20px 0}summary{cursor:pointer;font-weight:bold}#sizes{display:flex;gap:12px;align-items:flex-end;overflow:auto;margin:20px 0}figure{margin:0}figure canvas{min-height:0;width:auto;height:auto}figcaption{font-size:14px}footer{margin:20px 0 48px}code{overflow-wrap:anywhere}#error{color:#ab492b}
+@media(max-width:800px){section{display:block}canvas{min-height:0;aspect-ratio:1.38}aside{padding:14px}#clips{grid-template-columns:repeat(3,1fr);margin:10px 0}#clips button{padding:6px}#tip{min-height:auto}.bar{margin:14px 0}}
+#tabs{gap:6px;justify-content:start;margin:0 0 15px}#tabs button{font-size:14px;padding:6px 10px}
+#clips button[hidden]{display:none}#clips button{padding:8px 9px;font-size:15px}#clips button span{font-size:12px}
+#clips{gap:6px;margin:12px 0}aside{padding:16px}#tip{min-height:46px}
+@media(max-width:800px){#clips{grid-template-columns:repeat(2,1fr)}}
+</style>
+<header><div><b>EXILED　 /　 SWORD 45</b><a href="../index.html">문서 홈</a><a href="../ResourceSpec.html">4K 제작 규격서 ↗</a></div></header>
+<main>
+<div class="bar"><h1>검 캐릭터 동작실</h1><nav><button id="mirror" aria-pressed="false">좌우 반전</button><button id="bones" aria-pressed="false">관절 보기</button><button id="plain" aria-pressed="false">단색 배경</button></nav></div>
+<section>
+<canvas id="screen" width="1440" height="960" aria-label="검 캐릭터 동작 확대 미리보기"></canvas>
+<aside><nav id="tabs"><button>이동</button><button>검 스킬</button><button>단계별</button></nav>
+<h2 id="name">대기</h2>
+<div id="info"></div>
+<div id="clips"></div>
+<nav><button id="play">일시정지</button><select id="rate" aria-label="재생 속도"><option value=".25">0.25배속</option><option value=".5">0.5배속</option><option value="1" selected>1배속</option></select><output id="count"></output></nav>
+<input id="frame" type="range" min="0" max="144" value="0" aria-label="동작 프레임">
+<p id="tip"></p><hr><nav><a href="parts.png">분절 파츠</a><a href="Movement.gif">이동 GIF</a><a href="Skills.gif">스킬 GIF</a></nav>
+</aside></section>
+<p id="error" role="alert"></p>
+<p>21개 파츠 · 480 PPU · 60 fps　|　Unity와 같은 관절 데이터를 재생합니다. 무대의 이동은 방향을 확인하기 위한 연출이며 단발 스킬도 비교를 위해 반복합니다. 검 스킬 탭은 연속 입력과 성공·실패 분기를 보여 줍니다.</p>
+<details open><summary>출력 해상도별 대기 자세</summary>
+<p>기본 카메라에서 화면에 그려지는 크기를 비교합니다. 가로로 스크롤해 4K까지 볼 수 있습니다. 브라우저 배율과 기기 픽셀 비율에 따라 물리 크기는 달라집니다.</p><div id="sizes"></div></details>
+<footer>Unity에서 <strong>Exiled → 검 45도 → 미리보기</strong>를 여세요. 새 프리팹은 <code>Assets/Art/Player/Sword45/PlayerRig.prefab</code>에 있습니다.</footer>
+</main>
+<script src="data.js"></script><script src="render.js"></script>
+<script>
+const el=k=>document.getElementById(k),rig=window.swordRig,imgs={},screenCanvas=el('screen'),opts={}
+let idx=0,time=0,last=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+const tips=['양발을 고정하고 호흡에 따라 투구와 목도리가 움직입니다.','앞발과 뒷발이 반 주기씩 번갈아 지면을 딛습니다.','상체를 숙이고 옷자락이 뒤늦게 따라옵니다. 0.25배속으로 살펴보세요.','걷기보다 상체를 기울이고 두 발이 함께 뜨는 시간을 둡니다.','벽 쪽 어깨와 팔꿈치를 들어 투구 상단 높이에 손을 댑니다. 검을 든 팔은 직각을 유지합니다.','벽을 짚던 손을 떼며 발을 밀어낸 뒤 팔을 내립니다.','앞으로 파고들어 벤 뒤 검을 낮추며 회복합니다.','높이 든 검으로 사선을 따라 내려벱니다.','검을 아래에서 위로 올려 다음 타격을 준비합니다.','무게중심을 낮춰 강하게 내려벤 후 일어납니다.','0.20초 동안 검을 세워 흘려베기를 준비합니다.','몸을 잠시 뒤로 물린 뒤 앞으로 반격합니다.','균형이 무너진 뒤 0.30초 동안 자세를 회복합니다.','몸을 낮추며 두 다리에 체중을 싣습니다.','검을 들어 올리고 한쪽 무릎을 접어 상승합니다.','0.15초 간격으로 3타를 연결합니다. 3타 후에는 대기 자세로 돌아옵니다.','판정 구간 끝에 성공했다고 가정하고 반격을 연결합니다.','판정 구간을 넘기면 검을 내리고 빈틈이 생깁니다.','교체 스킬의 준비와 상승을 이어 봅니다. 실제 점프 높이는 이동 코드가 결정합니다.']
+function controls(){
+ el('play').textContent=playing?'일시정지':'재생'
+ el('frame').value=Math.round(time*60)
+ el('count').value=el('frame').value+' / '+el('frame').max
+}
+function select(i){
+ idx=i;time=0;last=0
+ el('name').textContent=labels[i];el('tip').textContent=tips[i]
+ el('frame').max=Math.round(duration(i)*60)
+ el('info').textContent=duration(i).toFixed(2)+'초 · '+(sequences[i]?'연속 재생':rig.motions[i].loop?'반복':'단발')
+ const group=i<6?0:i===6||i>=15?1:2
+ Array.from(el('tabs').children).forEach((b,k)=>b.setAttribute('aria-pressed',k===group))
+ Array.from(el('clips').children).forEach((b,j)=>{
+  b.hidden=group!==(j<6?0:j===6||j>=15?1:2)
+  b.setAttribute('aria-pressed',i===j)
+ })
+ controls()
+}
+Array.from(el('tabs').children).forEach((b,k)=>b.onclick=()=>select([0,15,7][k]))
+labels.forEach((label,i)=>{
+ const b=document.createElement('button');b.innerHTML=labels[i]+'<span>'+(i<6?rig.motions[i].name:duration(i).toFixed(2)+'초')+'</span>';b.onclick=()=>select(i);el('clips').append(b)
+})
+el('play').onclick=()=>{playing=!playing;last=0;controls()}
+el('frame').oninput=e=>{playing=false;time=+e.target.value/60;controls()}
+for(const [id,option] of [['mirror','left'],['bones','debug'],['plain','plain']])el(id).onclick=()=>{
+ opts[option]=!opts[option];el(id).setAttribute('aria-pressed',opts[option])
+}
+function tick(now){
+ const length=duration(idx)
+ if(playing&&last){time+=Math.min(.1,(now-last)*.001)*Number(el('rate').value);if(time>length+(idx>=5?.16:0))time%=length+(idx>=5?.16:0)}
+ last=now
+ const w=screenCanvas.clientWidth,h=screenCanvas.clientHeight
+ if(!w||!h){requestAnimationFrame(tick);return}
+ const ratio=Math.min(2,Math.max(1,devicePixelRatio))
+ if(screenCanvas.width!==Math.round(w*ratio)||screenCanvas.height!==Math.round(h*ratio)){
+ screenCanvas.width=Math.round(w*ratio);screenCanvas.height=Math.round(h*ratio)}
+ const c=screenCanvas.getContext('2d'),s=Math.min(screenCanvas.width/1150,screenCanvas.height/975)
+ c.setTransform(s,0,0,s,screenCanvas.width*.5,screenCanvas.height*.88)
+ stage(c,rig,imgs,idx,Math.min(length,time),opts)
+ controls();requestAnimationFrame(tick)
+}
+async function start(){
+ if(location.hash==='#skills')el('rate').value='.5'
+ select(location.hash==='#wall'?4:location.hash==='#skills'?15:0)
+ await Promise.all(rig.nodes.filter(n=>n.sprite).map(async n=>{
+ const im=new Image();im.src='Parts/'+n.name+'.png';await im.decode()
+ const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height
+ const c=cv.getContext('2d');c.filter='brightness('+n.tint+')';c.drawImage(im,0,0);imgs[n.name]=cv
+ }))
+ for(const res of [720,900,1080,1440,2160]){
+ const h=res/6,fig=document.createElement('figure'),cv=document.createElement('canvas'),caption=document.createElement('figcaption')
+ cv.width=Math.ceil(h*1.12)+8;cv.height=h+10
+ const c=cv.getContext('2d');c.fillStyle='#c6cace';c.fillRect(0,0,cv.width,cv.height)
+ c.translate(cv.width/2,h+4);c.scale(h/720,h/720);c.imageSmoothingQuality='high';draw(c,rig,imgs,rig.motions[0],0)
+ caption.textContent=res+'p · '+h+' px';fig.append(cv,caption);el('sizes').append(fig)
+ }
+ requestAnimationFrame(tick)
+}
+start().catch(e=>el('error').textContent='파츠를 불러올 수 없습니다. '+e)
+</script></html>

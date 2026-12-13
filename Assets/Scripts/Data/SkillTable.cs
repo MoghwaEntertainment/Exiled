@@ -120,7 +120,7 @@ namespace Exiled
 
         static SkillTable instance;
 
-        /// <summary>Resources/Tables/SkillTable. 없으면 null (Exiled > 테이블 → 게임 반영 (SKILL) 을 먼저 실행)</summary>
+        /// <summary>Resources/Tables/SkillTable. 없으면 null (Exiled > 테이블 → 게임 반영 (전체) 을 먼저 실행)</summary>
         public static SkillTable Instance
         {
             get

@@ -33,10 +33,10 @@ MonoBehaviour:
     electricNegation: 0
   - index: TEST_MONSTER
     nameKey: 0
-    name: "\uD14C\uC2A4\uD2B8 \uBAAC\uC2A4\uD130 (\uACF5\uACA9 \uD615\uD0DC \uC804\uBD80)"
+    name: "\uD14C\uC2A4\uD2B8 \uBAAC\uC2A4\uD130 (\uC9C0\uC0C1 \uACF5\uACA9 \uC804\uBD80)"
     bodyType: 0
     aiMode: 1
-    movesetId: MOVESET_TEST
+    movesetId: MS_GROUND
     size: {x: 1, y: 1.5}
     eyeHeight: 1.3
     moveSpeed: 3.5
@@ -49,28 +49,262 @@ MonoBehaviour:
     thrustNegation: 0
     fireNegation: 0
     electricNegation: 0
+  - index: TEST_GUNNER
+    nameKey: 0
+    name: "\uC5C4\uD3D0 \uC0AC\uC218"
+    bodyType: 0
+    aiMode: 1
+    movesetId: MS_GUNNER
+    size: {x: 1, y: 1.5}
+    eyeHeight: 1.3
+    moveSpeed: 3
+    hp: 60
+    staggerEndurance: 25
+    bleedThreshold: 10
+    armor: 0
+    slashNegation: 0
+    strikeNegation: 0
+    thrustNegation: 0
+    fireNegation: 0
+    electricNegation: 0
+  - index: TEST_SHIELD
+    nameKey: 0
+    name: "\uBC29\uD328\uBCD1 (\uC804\uBC29 \uBC29\uC5B4 \uD6C4 \uBC18\uACA9)"
+    bodyType: 0
+    aiMode: 1
+    movesetId: MS_SHIELD
+    size: {x: 1.1, y: 1.6}
+    eyeHeight: 1.4
+    moveSpeed: 3
+    hp: 120
+    staggerEndurance: 40
+    bleedThreshold: 12
+    armor: 0
+    slashNegation: 0
+    strikeNegation: 0
+    thrustNegation: 0
+    fireNegation: 0
+    electricNegation: 0
+  - index: TEST_ARMOR
+    nameKey: 0
+    name: "\uAC11\uC637\uBCD1"
+    bodyType: 0
+    aiMode: 1
+    movesetId: MS_ARMOR
+    size: {x: 1.2, y: 1.7}
+    eyeHeight: 1.5
+    moveSpeed: 2.8
+    hp: 150
+    staggerEndurance: 45
+    bleedThreshold: 12
+    armor: 0.6
+    slashNegation: 0
+    strikeNegation: 0
+    thrustNegation: 0
+    fireNegation: 0
+    electricNegation: 0
+  - index: TEST_DIVER
+    nameKey: 0
+    name: "\uAE09\uAC15\uD558 \uBE44\uD589\uCCB4"
+    bodyType: 1
+    aiMode: 1
+    movesetId: MS_DIVER
+    size: {x: 1, y: 1}
+    eyeHeight: 0.5
+    moveSpeed: 4
+    hp: 60
+    staggerEndurance: 20
+    bleedThreshold: 8
+    armor: 0
+    slashNegation: 0
+    strikeNegation: 0
+    thrustNegation: 0
+    fireNegation: 0
+    electricNegation: 0
+  - index: TEST_HOVER
+    nameKey: 0
+    name: "\uACE0\uACF5 \uBE44\uD589\uCCB4"
+    bodyType: 1
+    aiMode: 1
+    movesetId: MS_HOVER
+    size: {x: 1.2, y: 1}
+    eyeHeight: 0.5
+    moveSpeed: 3.5
+    hp: 60
+    staggerEndurance: 20
+    bleedThreshold: 8
+    armor: 0
+    slashNegation: 0
+    strikeNegation: 0
+    thrustNegation: 0
+    fireNegation: 0
+    electricNegation: 0
+  - index: TEST_SWARM
+    nameKey: 0
+    name: "\uC18C\uD615 \uAD70\uC9D1"
+    bodyType: 0
+    aiMode: 1
+    movesetId: MS_SWARM
+    size: {x: 0.6, y: 0.7}
+    eyeHeight: 0.6
+    moveSpeed: 5
+    hp: 10
+    staggerEndurance: 5
+    bleedThreshold: 3
+    armor: 0
+    slashNegation: 0
+    strikeNegation: 0
+    thrustNegation: 0
+    fireNegation: 0
+    electricNegation: 0
+  - index: TEST_CASTER
+    nameKey: 0
+    name: "\uD6C4\uBC29 \uC2DC\uC804\uC790 (\uC900\uBE44 \uACF5\uACA9)"
+    bodyType: 0
+    aiMode: 1
+    movesetId: MS_CASTER
+    size: {x: 1, y: 1.6}
+    eyeHeight: 1.4
+    moveSpeed: 2
+    hp: 80
+    staggerEndurance: 25
+    bleedThreshold: 10
+    armor: 0
+    slashNegation: 0
+    strikeNegation: 0
+    thrustNegation: 0
+    fireNegation: 0
+    electricNegation: 0
+  - index: TEST_TANK
+    nameKey: 0
+    name: "\uACE0\uCCB4\uB825 \uD0F1\uCEE4"
+    bodyType: 0
+    aiMode: 1
+    movesetId: MS_TANK
+    size: {x: 2.2, y: 3}
+    eyeHeight: 2.6
+    moveSpeed: 1.5
+    hp: 1000
+    staggerEndurance: 150
+    bleedThreshold: 30
+    armor: 0
+    slashNegation: 0
+    strikeNegation: 0
+    thrustNegation: 0
+    fireNegation: 0
+    electricNegation: 0
   moveset:
-  - nodeId: TEST_JAB
-    group: MOVESET_TEST
-    skillId: MON_JAB
-    weight: 1
-    prevNodeId: 
-    memo: "\uC9E7\uC740 \uACAC\uC81C \uBC18\uBCF5"
-  - nodeId: TEST_FLURRY
-    group: MOVESET_TEST
-    skillId: MON_FLURRY
-    weight: 1
-    prevNodeId: 
-    memo: "\uACE0\uC815 \uC704\uCE58 \uC5F0\uC18D \uACF5\uACA9"
-  - nodeId: TEST_HEAVY
-    group: MOVESET_TEST
-    skillId: MON_HEAVY
-    weight: 1
-    prevNodeId: 
-    memo: "\uC288\uD37C\uC544\uBA38 \uAC15\uACF5"
-  - nodeId: TEST_RUSH
-    group: MOVESET_TEST
+  - nodeId: GROUND_RUSH
+    group: MS_GROUND
     skillId: MON_RUSH
     weight: 1
     prevNodeId: 
     memo: "\uADFC\uC811 \uC815\uC9C0\uD615 \uB3CC\uC9C4"
+  - nodeId: GROUND_PIERCE_RUSH
+    group: MS_GROUND
+    skillId: MON_PIERCE_RUSH
+    weight: 1
+    prevNodeId: 
+    memo: "\uAD00\uD1B5 \uD6C4 \uC774\uD0C8\uD615 \uB3CC\uC9C4"
+  - nodeId: GROUND_JAB
+    group: MS_GROUND
+    skillId: MON_JAB
+    weight: 1
+    prevNodeId: 
+    memo: "\uC9E7\uC740 \uACAC\uC81C \uBC18\uBCF5"
+  - nodeId: GROUND_FLURRY
+    group: MS_GROUND
+    skillId: MON_FLURRY
+    weight: 1
+    prevNodeId: 
+    memo: "\uACE0\uC815 \uC704\uCE58 \uC5F0\uC18D \uACF5\uACA9"
+  - nodeId: GROUND_HEAVY
+    group: MS_GROUND
+    skillId: MON_HEAVY
+    weight: 1
+    prevNodeId: 
+    memo: "\uC288\uD37C\uC544\uBA38 \uAC15\uACF5"
+  - nodeId: GROUND_GRAB
+    group: MS_GROUND
+    skillId: MON_GRAB
+    weight: 1
+    prevNodeId: 
+    memo: "\uC7A1\uAE30"
+  - nodeId: GROUND_RETREAT_SHOT
+    group: MS_GROUND
+    skillId: MON_RETREAT_SHOT
+    weight: 1
+    prevNodeId: 
+    memo: "\uC8FC\uAE30\uC801 \uD6C4\uD1F4 \uC0AC\uACA9"
+  - nodeId: GROUND_ZONE
+    group: MS_GROUND
+    skillId: MON_ZONE
+    weight: 1
+    prevNodeId: 
+    memo: "\uC911\uAC70\uB9AC \uC555\uBC15 \uD6C4 \uADFC\uC811 \uBE48\uD2C8"
+  - nodeId: GROUND_ORB
+    group: MS_GROUND
+    skillId: MON_ORB
+    weight: 1
+    prevNodeId: 
+    memo: "\uB290\uB9B0 \uB300\uD615 \uD22C\uC0AC\uCCB4"
+  - nodeId: GROUND_MARK
+    group: MS_GROUND
+    skillId: MON_MARK
+    weight: 1
+    prevNodeId: 
+    memo: "\uCD94\uC801\uD615 \uC9C0\uC5F0 \uD3ED\uBC1C"
+  - nodeId: GUNNER_PEEK
+    group: MS_GUNNER
+    skillId: MON_PEEK
+    weight: 1
+    prevNodeId: 
+    memo: "\uC5C4\uD3D0 \uD6C4 \uC9E7\uC740 \uB178\uCD9C \uC0AC\uACA9"
+  - nodeId: SHIELD_GUARD
+    group: MS_SHIELD
+    skillId: MON_GUARD
+    weight: 1
+    prevNodeId: 
+    memo: "\uC804\uBC29 \uBC29\uC5B4 \uD6C4 \uBC18\uACA9"
+  - nodeId: ARMOR_ARMOR_SWING
+    group: MS_ARMOR
+    skillId: MON_ARMOR_SWING
+    weight: 1
+    prevNodeId: 
+    memo: "\uAC11\uC637 \xB7 \uBCF4\uD1B5 \uD718\uB450\uB974\uAE30"
+  - nodeId: ARMOR_HEAVY
+    group: MS_ARMOR
+    skillId: MON_HEAVY
+    weight: 1
+    prevNodeId: 
+    memo: "\uC288\uD37C\uC544\uBA38 \uAC15\uACF5"
+  - nodeId: DIVER_DIVE
+    group: MS_DIVER
+    skillId: MON_DIVE
+    weight: 1
+    prevNodeId: 
+    memo: "\uCC29\uC9C0\uD615 \uAE09\uAC15\uD558"
+  - nodeId: HOVER_HOVER_DROP
+    group: MS_HOVER
+    skillId: MON_HOVER_DROP
+    weight: 1
+    prevNodeId: 
+    memo: "\uACE0\uACF5 \uC815\uC9C0 + \uC544\uB798\uB85C \uACF5\uACA9"
+  - nodeId: SWARM_SWARM_BITE
+    group: MS_SWARM
+    skillId: MON_SWARM_BITE
+    weight: 1
+    prevNodeId: 
+    memo: "\uC18C\uD615 \uAD70\uC9D1 \uD3EC\uC704"
+  - nodeId: CASTER_CHARGE_BLAST
+    group: MS_CASTER
+    skillId: MON_CHARGE_BLAST
+    weight: 1
+    prevNodeId: 
+    memo: "\uD638\uC704 \uB4A4 \uC900\uBE44 \uACF5\uACA9"
+  - nodeId: TANK_TANK_SLAM
+    group: MS_TANK
+    skillId: MON_TANK_SLAM
+    weight: 1
+    prevNodeId: 
+    memo: "\uACE0\uCCB4\uB825 \uD0F1\uCEE4"

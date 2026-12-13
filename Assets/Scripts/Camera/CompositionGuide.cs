@@ -8,7 +8,7 @@ namespace Exiled
     /// 화면 구성 가이드 + 디버그 HUD (Game 뷰에 그려짐)
     ///  F1 : 가이드 (바닥 13.3% 라인 / 가로 4:6 라인 / 캐릭터 기준 박스 6.25% x 16.7%) — 디버그 모드(`)가 켜져 있을 때만 보임.
     ///       디버그 모드가 꺼진 상태에서 누르면 디버그 모드를 켜고 가이드를 보여줌
-    ///  F2 : 디버그 HUD (상태, 실측 점프 높이 / 대시 거리, 조작법) — 가상 UI(F3)가 켜져 있으면 그 아래에 그린다
+    ///  F2 : 디버그 HUD (상태, 실측 점프 높이 / 대시 거리, 조작법, 단축키 — F10 몬스터 소환 패널 포함) — 가상 UI(F3)가 켜져 있으면 그 아래에 그린다
     /// </summary>
     public class CompositionGuide : MonoBehaviour
     {
@@ -86,8 +86,9 @@ namespace Exiled
         void DrawHud(float scale)
         {
             sb.Clear();
-            sb.Append("[F1] 화면 구성 가이드   [F2] 디버그 HUD   [F3] 가상 UI   [F4] 입력 표시   [F5/F6] 테스트 룸 이동   [")
-              .Append(DebugMode.KeyLabel).Append("] 디버그 모드 (판정 · 캐릭터 박스) ").AppendLine(DebugMode.On ? "ON" : "OFF");
+            sb.Append("[F1] 화면 구성 가이드   [F2] 디버그 HUD   [F3] 가상 UI   [F4] 입력 표시   [F5/F6] 테스트 룸 이동   [F10] 몬스터 소환 ")
+              .Append(MonsterTestPanel.Visible ? "ON" : "OFF").Append("   [")
+              .Append(DebugMode.KeyLabel).Append("] 디버그 모드 (판정 · 캐릭터 박스 · 몬스터 시야) ").AppendLine(DebugMode.On ? "ON" : "OFF");
             sb.Append("상태: ").Append(player.State)
               .Append("   지상: ").Append(player.IsGrounded ? "O" : "X")
               .Append("   벽: ").Append(player.IsWallSliding ? "슬라이드" : (player.WallDirection != 0 ? "접촉" : "-"))

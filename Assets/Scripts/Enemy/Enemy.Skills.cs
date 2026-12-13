@@ -367,7 +367,8 @@ namespace Exiled
             Vector2 p = Feet;
             Vector2 to = diveTo - p;
             float step = Mathf.Max(0.1f, Casting.moveSpeed) * dt;
-            bool groundHit = to.y < 0f && FindGround(p, step + 0.05f, out float gy);
+            float gy = p.y;
+            bool groundHit = to.y < 0f && FindGround(p, step + 0.05f, out gy);
             if (to.magnitude <= step || groundHit)
             {
                 Vector2 land = groundHit ? new Vector2(p.x, gy) : diveTo;
@@ -404,7 +405,7 @@ namespace Exiled
                 if (d.sqrMagnitude > 0.01f) dir = d.normalized;
             }
             EnemyProjectile.Spawn(proj, Casting, origin, dir, this);
-            if (!string.IsNullOrEmpty(Casting.vfx)) Vfx.Play(Casting.vfx, origin, dir.x >= 0f ? 1 : -1);
+            if (!string.IsNullOrEmpty(Casting.vfx)) Vfx.Play(new VfxSpec { name = Casting.vfx, position = origin, facing = dir.x >= 0f ? 1 : -1, duration = 0.3f });
         }
 
         /// <summary>판정 가운데. side = 판정이 향하는 쪽 (BOTH 는 Facing 과 -Facing 두 번)</summary>
@@ -423,19 +424,20 @@ namespace Exiled
             for (int s = 0; s < HitboxSides; s++)
             {
                 int side = s == 0 ? Facing : -Facing;
-                PlayVfxIn(Casting.vfx, HitboxCenter(side), Casting.size, side, Casting.offset.y);
+                PlayVfxIn(Casting.vfx, HitboxCenter(side), Casting.size, side, Casting.offset.y, Mathf.Max(0.3f, Casting.activeTime));
             }
         }
 
-        /// <summary>판정 박스에 맞춰 이펙트. 세로로 긴 박스(위 · 아래 공격)는 이펙트를 세우고, 땅 이펙트는 박스 바닥에</summary>
-        static void PlayVfxIn(string name, Vector2 center, Vector2 size, int side, float offsetY)
+        /// <summary>판정 박스에 맞춰 이펙트. 세로로 긴 박스(위 · 아래 공격)는 이펙트를 세우고, 땅 이펙트는 박스 바닥에.
+        /// 반복 이펙트(장판 · 연타 등)는 duration 초 뒤 사라짐 — 안 주면 Vfx.Stop 할 때까지 남는다</summary>
+        static void PlayVfxIn(string name, Vector2 center, Vector2 size, int side, float offsetY, float duration)
         {
             if (size.y > size.x * 2f)
-                Vfx.Play(new VfxSpec { name = name, position = center, size = new Vector2(size.y, size.x), facing = 1, angle = offsetY < 0f ? -90f : 90f });
+                Vfx.Play(new VfxSpec { name = name, position = center, size = new Vector2(size.y, size.x), facing = 1, angle = offsetY < 0f ? -90f : 90f, duration = duration });
             else if (VfxLibrary.IsGround(name))
-                Vfx.Play(new VfxSpec { name = name, position = new Vector2(center.x, center.y - size.y * 0.5f), size = size, facing = side, ground = true });
+                Vfx.Play(new VfxSpec { name = name, position = new Vector2(center.x, center.y - size.y * 0.5f), size = size, facing = side, ground = true, duration = duration });
             else
-                Vfx.Play(new VfxSpec { name = name, position = center, size = size, facing = side });
+                Vfx.Play(new VfxSpec { name = name, position = center, size = size, facing = side, duration = duration });
         }
 
         /// <summary>박스 안의 플레이어 (없으면 null)</summary>

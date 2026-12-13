@@ -13,7 +13,7 @@ namespace Exiled.EditorTools
     /// SKILL 테이블 → 공격 · 스킬 수치. Assets/Table/SKILL.xlsm (1행 = 스킬 하나, 1 · 2행이 머리글: 묶음 이름 / 열 이름)
     ///   1. SKILL 시트 → [SkillKey] 가 붙은 PlayerCombatStats · PlayerMovementStats 필드 (플레이어)
     ///   2. SKILL · PROJECTILE 시트 전체 → Assets/Resources/Tables/SkillTable.asset (몬스터처럼 Index 로 찾아 쓰는 쪽)
-    /// 엑셀에서 저장한 뒤 Unity 로 돌아오면 자동으로 다시 반영된다. 수동: 메뉴 Exiled > 테이블 → 게임 반영 (SKILL).
+    /// 엑셀에서 저장한 뒤 Unity 로 돌아오면 자동으로 다시 반영된다. 수동: 메뉴 Exiled > 테이블 → 게임 반영 (전체).
     /// 흐름은 테이블 → 에셋 한 방향이라, 인스펙터에서 바꾼 값은 다음 반영 때 테이블 값으로 덮인다.
     ///   is_use = None → 그 행은 건너뜀 (플레이어 에셋 값 유지, SkillTable 에도 넣지 않음)
     ///   '~' 로 시작하는 열은 설명용 (SkillTable 에는 ~Memo 만 표시용으로 담음)
@@ -72,7 +72,7 @@ namespace Exiled.EditorTools
             }
         }
 
-        [MenuItem("Exiled/테이블 → 게임 반영 (SKILL)", priority = 20)]
+        [MenuItem("Exiled/테이블 개별 반영/SKILL", priority = 43)]
         static void ImportFromMenu() => Import(true);
 
         /// <summary>SkillTable 에셋이 아직 없으면 (처음 열 때) 한 번 반영해 둔다</summary>
@@ -104,7 +104,7 @@ namespace Exiled.EditorTools
             }
             catch (IOException e)
             {
-                Debug.LogWarning($"[Exiled] {TablePath} 를 읽지 못했습니다. 엑셀이 저장 중이면 잠시 뒤 메뉴(Exiled > 테이블 → 게임 반영 (SKILL))로 다시 실행하세요.\n{e.Message}");
+                Debug.LogWarning($"[Exiled] {TablePath} 를 읽지 못했습니다. 엑셀이 저장 중이면 잠시 뒤 메뉴(Exiled > 테이블 → 게임 반영 (전체))로 다시 실행하세요.\n{e.Message}");
                 return;
             }
             catch (Exception e)

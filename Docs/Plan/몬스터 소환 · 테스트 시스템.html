@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몬스터 소환 · 테스트 시스템</title>
+<meta name="claude:search" content="2D 메트로배니아 게임의 몬스터 소환 · 테스트 시스템 정리 페이지. 소환 패널 사용 순서, 테스트 몬스터 10종, 적 공격 형태 18종, 스킬 진행 흐름, 피격 규칙과 임시값을 표와 단계 도식으로 보여준다. 게임 개발 기획 문서, 테스트 툴 설명서.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6eb,#262c36);--card:light-dark(#f6f7f9,#161b23);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.15;margin:0 0 .5em}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:26px;margin-top:0}h3{font-size:18px}
+section{padding:48px 16px;border-top:1px solid var(--line)}.w{max-width:1240px;margin:0 auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}.scroll{overflow-x:auto}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{padding:40px 16px 32px}
+.lead{font-size:18px;max-width:760px;color:var(--mute)}
+.metro{position:relative;margin-top:28px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.metro::before{content:"";position:absolute;left:4%;right:4%;top:21px;height:8px;border-radius:4px;background:var(--red)}
+.st{position:relative;text-align:center}
+.st b{display:block;width:50px;height:50px;margin:0 auto 10px;border-radius:50%;background:var(--bg);border:8px solid var(--red);font:800 18px/34px Figtree}
+.st span{display:block;font-weight:800}.st small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.badge{display:inline-block;margin-top:18px;padding:4px 10px;border-radius:99px;background:var(--amber);color:#111;font-weight:600;font-size:14px}
+@media(max-width:700px){.metro{grid-template-columns:minmax(0,1fr);gap:14px}.metro::before{left:21px;right:auto;top:8px;bottom:8px;width:8px;height:auto}.st{display:grid;grid-template-columns:50px 1fr;gap:12px;text-align:left;align-items:center}.st b{margin:0}}
+</style>
+<header><div class="w">
+<h1>몬스터 소환 · 테스트 시스템</h1>
+<p class="lead">도형 몬스터를 F10 패널로 소환해, 플레이어 스킬을 맞혀 보고 무기 기획서 5절의 적 공격 형태 18종을 하나씩 반복시켜 상성을 시험한다. 수치는 모두 엑셀 테이블에서 온다.</p>
+<div class="metro" id="flow"></div>
+<span class="badge">상태: 코드 작성 완료 · Unity 실행 확인 전 · 수치는 임시값</span>
+</div></header>
+
+<style>.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.box{background:var(--card);border-radius:10px;padding:18px;border-left:8px solid var(--c)}.box h3{margin-bottom:6px}.box p{margin:0;font-size:15px}</style>
+<section><div class="w">
+<h2>모드 3가지 — 소환한 뒤 목록에서 골라 바로 바꾼다</h2>
+<div class="cols" id="modes"></div>
+</div></section>
+
+<section><div class="w">
+<h2>구성과 수치의 출처</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>부분</th><th>무엇</th><th>어디</th></tr></thead><tbody id="parts"></tbody></table></div>
+</div></section>
+
+<section><div class="w">
+<h2>테스트 몬스터 10종</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>몬스터</th><th>몸</th><th>반복시킬 수 있는 공격</th></tr></thead><tbody id="mons"></tbody></table></div>
+<p class="mute">무리: 호위 뒤 준비 공격 = 방패병 앞 5 · 6.5m + 시전자 10m / 소형 군집 포위 = 소형 군집 앞 3.5 · 5m, 뒤 3.5 · 5m</p>
+</div></section>
+
+<style>.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap}</style>
+<section><div class="w">
+<h2>적 공격 형태 18종 → 스킬</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>분류</th><th>공격 형태</th><th>스킬</th><th>쓰는 몬스터</th><th>동작</th></tr></thead><tbody id="atk"></tbody></table></div>
+</div></section>
+
+<style>.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}.steps div{background:var(--card);border-radius:8px;padding:8px 12px;font-weight:600}.steps i{font-style:normal;color:var(--mute)}.opt{border:2px dashed var(--line);background:none!important}</style>
+<section><div class="w">
+<h2>공격 한 번의 흐름 (SKILL 열)</h2>
+<div class="steps" id="steps"></div>
+<ul>
+<li>예고 색: <b style="color:#c99000">금색</b> = 흘려베기 가능, <b style="color:var(--red)">붉은색</b> = 불가 (잡기 · 장판 · 대형 투사체)</li>
+<li>판정 위치 <code>Hit_Origin</code>: SELF(내 발) · TARGET(플레이어 발밑, 지연 폭발) · BOTH(앞뒤 양쪽)</li>
+<li>이동 <code>Move_Type</code>: DASH(앞에서 멈춤) · DASH_THROUGH(지나쳐 감) · RETREAT(가까우면 물러남) · DIVE(급강하)</li>
+<li>특수 <code>Pattern</code>: GUARD_COUNTER(앞 방어 → 반격) · COVER_PEEK(엄폐 → 나와서 사격 → 복귀)</li>
+<li>플레이어가 맞으면 <code>Knockback</code> · <code>Stun_Time</code>(빈칸 = GameConfig), 잡기는 <code>Hold_Time</code>. 흘려베기 당한 몬스터는 끊기고 0.5초 멈춤</li>
+</ul>
+</div></section>
+
+<section><div class="w">
+<h2>몬스터가 맞을 때</h2>
+<div class="cols" id="hits"></div>
+</div></section>
+
+<section><div class="w">
+<h2>사용 순서</h2>
+<ol id="how"></ol>
+<p class="mute">테이블 에셋이 없다고 나오면: <code>Exiled &gt; 테이블 → 게임 반영</code> (SKILL · MONSTER · GameConfig)</p>
+</div></section>
+
+<section><div class="w">
+<h2>정해야 할 것 · 임시값</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>지금 (임시)</th><th>비고</th></tr></thead><tbody id="todo"></tbody></table></div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const flow=[["1","F10","패널 열기"],["2","소환","몬스터 · 거리"],["3","선택","목록에서 ▶"],["4","모드","서있기 / 전투 / 반복"],["5","공격","무브셋에서 하나"],["6","관찰","` 디버그 · 기록"]];
+$('flow').innerHTML=flow.map(f=>`<div class="st"><b>${f[0]}</b><div><span>${f[1]}</span><small>${f[2]}</small></div></div>`).join('');
+
+const modes=[["var(--blue)","서있기","제자리에서 맞기만 한다. 피해 · 초당 피해 · 스태거 · 출혈이 머리 위에 쌓임 → 내 스킬 확인용"],["var(--red)","전투","시야 앞 10 · 뒤 5m로 감지 → 추적 → 수색 / 경계 → 복귀. 무브셋에서 사거리 · 쿨다운에 맞는 공격을 고름"],["var(--amber)","스킬 반복","감지 · 이동 한계 없이 바로 쫓아와 고른 공격 하나만 반복 → 공격 형태 하나 집중 시험"]];
+$('modes').innerHTML=modes.map(m=>`<div class="box" style="--c:${m[0]}"><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('');
+
+const parts=[["테스트맵","평지 · 기둥과 높은 발판 · 단차 (100×22m)","Maps/CombatTest.xlsx"],["몬스터 수치","10종 · 무브셋 · 무리","MONSTER.xlsm"],["공격 수치","몬스터 공격 18종 · 투사체 3종","SKILL.xlsm (SKILL · PROJECTILE)"],["공통 수치","감지 · 추적 거리, 플레이어 피격, 무너짐 2초","GameConfig.xlsm"],["몬스터 코드","몸 · 이동 / 시야 · 상태 / 공격 실행 / 표시, 투사체, 엄폐물","Scripts/Enemy/"],["플레이어 피격","흘려베기 · 무적 · 잡기 · 넉백 · 경직","Scripts/Player/PlayerHurt.cs"],["테스트 도구","F10 패널, ` 디버그 그림, 머리 위 기록","MonsterTestPanel · Enemy.Debug"]];
+$('parts').innerHTML=parts.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td><code>${p[2]}</code></td></tr>`).join('');
+
+const mons=[["테스트 더미","지상, 안 움직임","없음 (서있기 전용)"],["테스트 몬스터","지상 1×1.5","돌진 2종 · 짧은 견제 반복 · 고정 위치 연속 공격 · 슈퍼아머 강공 · 잡기 · 주기적 후퇴 사격 · 중거리 압박 · 느린 대형 투사체 · 추적형 지연 폭발"],["엄폐 사수","지상","엄폐 후 짧은 노출 사격"],["방패병","지상 1.1×1.6","전방 방어 후 반격"],["갑옷병","지상, 갑옷 0.6","갑옷 휘두르기 · 슈퍼아머 강공"],["급강하 비행체","비행 4.5m","착지형 급강하"],["고공 비행체","비행 6.5m","고공 정지 + 아래로 공격"],["소형 군집","지상 0.6×0.7, 빠름","물기"],["후방 시전자","지상, 느림","호위 뒤 준비 공격"],["고체력 탱커","지상 2.2×3, 느림","느린 내려찍기"]];
+$('mons').innerHTML=mons.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td><td>${m[2]}</td></tr>`).join('');
+
+const C={"돌진":"var(--red)","근접":"#d4561c","원거리":"var(--blue)","공중":"#6a4cff","지형 · 장판":"#b8860b","방어":"var(--green)","다수":"#7a7f8c","지속":"#333a45"};
+const atk=[["돌진","근접 정지형 돌진","MON_RUSH","테스트 몬스터","긴 예고 0.8 → 플레이어 앞에서 멈추는 돌진 → 경직 1.4"],["돌진","관통 후 이탈형 돌진","MON_PIERCE_RUSH","테스트 몬스터","지나쳐 11m 달림 → 짧은 정지, 3회 → 휴식 2.2"],["근접","짧은 견제 반복","MON_JAB","테스트 몬스터","단타 3회 → 휴식 1.6"],["근접","고정 위치 연속 공격","MON_FLURRY","테스트 몬스터","1.2초 동안 0.3초마다 → 경직 1.5"],["근접","슈퍼아머 강공","MON_HEAVY","테스트 몬스터 · 갑옷병","예고 1.0, 슈퍼아머 (스태거 무너짐으로만 취소)"],["근접","잡기","MON_GRAB","테스트 몬스터","흘려베기 불가, 붙잡기 0.8초 → 3m 던짐, 후딜 1.4"],["원거리","주기적 후퇴 사격","MON_RETREAT_SHOT","테스트 몬스터","가까우면 3m 후퇴 → 사격(반사 가능) 3회 → 재장전 2.2"],["원거리","중거리 압박 후 근접 빈틈","MON_ZONE","테스트 몬스터","양쪽 3~7m 내려침, 몸 근처 안전, 3회 → 정지 2"],["원거리","느린 대형 투사체","MON_ORB","테스트 몬스터","3m/s 큰 구, 흘려베기 불가, 망치로 되받아치면 몬스터에 스태거 40"],["원거리","엄폐 후 짧은 노출 사격","MON_PEEK","엄폐 사수","엄폐물 생성 → 1.8m 나와서 사격 → 복귀, 망치로 엄폐물 파괴"],["공중","착지형 급강하","MON_DIVE","급강하 비행체","조준 → 급강하 → 땅에 박혀 1.6"],["공중","고공 정지 + 아래로 공격","MON_HOVER_DROP","고공 비행체","아래로 3회 → 휴식 2.5 동안 1.3m로 내려옴"],["지형 · 장판","추적형 지연 폭발","MON_MARK","테스트 몬스터","발밑 표시 0.9초 뒤 폭발, 4회 → 휴식 2.2"],["방어","전방 방어 후 반격","MON_GUARD","방패병","3초 앞 방어 → 막거나 다가오면 반격 → 후딜 1.4, 돌아보지 않음"],["방어","갑옷","MON_ARMOR_SWING","갑옷병","타격마다 0.6 감산"],["다수","호위 뒤 준비 공격","MON_CHARGE_BLAST","후방 시전자 (+ 방패병 무리)","2.5초 준비 → 대형 탄, 흘려베기 불가"],["다수","소형 군집 포위","MON_SWARM_BITE","소형 군집 (무리 4마리)","약하고 빠른 물기"],["지속","고체력 탱커","MON_TANK_SLAM","고체력 탱커","느린 내려찍기(슈퍼아머), HP 1000은 표시만"]];
+$('atk').innerHTML=atk.map(a=>`<tr><td><span class="tag" style="background:${C[a[0]]}">${a[0]}</span></td><td><b>${a[1]}</b></td><td><code>${a[2]}</code></td><td>${a[3]}</td><td>${a[4]}</td></tr>`).join('');
+
+const steps=[["이동","RETREAT · COVER_PEEK만",1],["예고","Hit_Time"],["판정 · 발사 · 돌진","Active_Time"],["후딜","Lag_Time"],["엄폐 복귀","COVER_PEEK만",1],["× 반복","Repeat_Count"],["휴식","Rest_Time"],["재사용 대기","Cooldown"]];
+$('steps').innerHTML=steps.map((s,i)=>`${i?'<i>→</i>':''}<div class="${s[2]?'opt':''}">${s[0]} <small class="mute">${s[1]}</small></div>`).join('');
+
+const hits=[["var(--blue)","막힘","엄폐물 뒤에 숨어 있거나, 방어 중 앞쪽에서 맞으면 막힘. 방어는 스태거만 쌓임"],["#7a7f8c","갑옷","타격마다 Armor만큼 피해 감산 (갑옷병 0.6)"],["var(--red)","무너짐","스태거가 내구에 닿으면 2초 행동 불가 · 쓰던 공격 취소 · 비행형 추락, 분쇄격 추가 피해 적용"],["var(--amber)","히트스톱","맞은 몬스터만 SKILL HitStop만큼 멈춤 (예고 · 쿨다운도 같이 멈춤)"]];
+$('hits').innerHTML=hits.map(m=>`<div class="box" style="--c:${m[0]}"><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('');
+
+const how=["Play 중 <b>F10</b> — 소환 패널 (F2 HUD 맨 윗줄에도 표시)","몬스터 · 거리를 고르고 <b>[소환]</b> → 테이블 기본 모드로 나오고 자동 선택","<b>소환된 몬스터</b> 목록에서 하나 고름 (머리 위 이름에 ▶) → 모드 버튼으로 바로 바꿈, 줄마다 [제거]","스킬 반복이면 그 몬스터의 공격 목록에서 하나를 누름","여러 마리 형태는 <b>[무리 소환]</b> (호위 뒤 준비 공격 · 소형 군집 포위)","<b>`</b> 디버그 모드: 시야 반원 · 시야 레이 · 이동 한계 15 / 20m 선 · 판정 박스 · 급강하 목표 · 엄폐물","패널 아래 플레이어 피격 기록, [모두 제거] · [기록 초기화]"];
+$('how').innerHTML=how.map(h=>`<li>${h}</li>`).join('');
+
+const todo=[["갑옷 파괴 조건","무너질 때 깨짐","기획서에 없음 — 갑옷 내구도 · 망치만 · 누적 피해 · 안 깨짐 중 결정 필요"],["후퇴 사격 조건","플레이어가 사거리 절반 안","기획서에 없음"],["엄폐물","통과 가능 · 시야 안 막음, 망치 한 방에 파괴",""],["흘려베기 당한 몬스터","0.5초 멈춤","테이블 없음 (코드 값)"],["무너짐","2초","GameConfig Stagger_BreakTime"],["비행형 휴식 높이","1.3m","올려깨기가 닿는 높이"],["되돌아간 탄","속도 1.5배",""],["아직 없음","체력 · 사망 · 일반 경직, 무너진 동안 일반 피해 증가, 공격 연계, 몬스터 그림",""]];
+$('todo').innerHTML=todo.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td class="mute">${t[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

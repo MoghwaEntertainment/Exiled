@@ -13,7 +13,7 @@ namespace Exiled.EditorTools
     ///   Assets/Table/LOCALIZE_CONTENTS.xlsm  (LOCALIZE_CONTENTS 시트)          → Assets/Resources/Tables/LocalizeTable.asset
     ///   Assets/Table/ITEM.xlsm               (Item_Master · Equip_Stats 시트)   → Assets/Resources/Tables/ItemTable.asset
     ///   Assets/Table/ABILITY.xlsm            (Ability 시트)                     → Assets/Resources/Tables/AbilityTable.asset
-    /// 엑셀에서 저장한 뒤 Unity 로 돌아오면 자동으로 다시 반영된다. 수동: 메뉴 Exiled > 테이블 → 게임 반영 (아이템 · 어빌리티 · 로컬).
+    /// 엑셀에서 저장한 뒤 Unity 로 돌아오면 자동으로 다시 반영된다. 수동: 메뉴 Exiled > 테이블 → 게임 반영 (전체).
     ///   is_use = None → 그 행은 건너뜀,  '~' 로 시작하는 열은 설명용 (읽지 않음)
     /// </summary>
     public class GameTableImporter : AssetPostprocessor
@@ -57,7 +57,14 @@ namespace Exiled.EditorTools
             };
         }
 
-        [MenuItem("Exiled/테이블 → 게임 반영 (아이템 · 어빌리티 · 로컬)", priority = 22)]
+        /// <summary>로컬 · 아이템 · 어빌리티 전부 (한꺼번에 반영 메뉴용). 결과 한 줄</summary>
+        internal static string ImportAll()
+        {
+            int loc = ImportLocalize(), items = ImportItems(), abilities = ImportAbilities();
+            return $"로컬 {loc}행 · 아이템 {items}행 · 어빌리티 {abilities}행";
+        }
+
+        [MenuItem("Exiled/테이블 개별 반영/아이템 · 어빌리티 · 로컬", priority = 46)]
         static void ImportFromMenu()
         {
             int loc = ImportLocalize(), items = ImportItems(), abilities = ImportAbilities();
@@ -329,7 +336,7 @@ namespace Exiled.EditorTools
             }
             catch (IOException e)
             {
-                Debug.LogWarning($"[Exiled] {path} 를 읽지 못했습니다. 엑셀이 저장 중이면 잠시 뒤 메뉴(Exiled > 테이블 → 게임 반영 (아이템 · 어빌리티 · 로컬))로 다시 실행하세요.\n{e.Message}");
+                Debug.LogWarning($"[Exiled] {path} 를 읽지 못했습니다. 엑셀이 저장 중이면 잠시 뒤 메뉴(Exiled > 테이블 → 게임 반영 (전체))로 다시 실행하세요.\n{e.Message}");
             }
             catch (Exception e)
             {

@@ -15,7 +15,7 @@ namespace Exiled.EditorTools
     /// 데이터 테이블 → 게임 수치. 두 테이블은 형식이 같다 (Index / is_use / Value_Type / Value).
     ///   Assets/Table/ActionConfig.xlsm 의 ActionConfig 시트 → [TableKey] 가 붙은 PlayerMovementStats · PlayerCombatStats 필드
     ///   Assets/Table/GameConfig.xlsm   의 GameConfig 시트   → [TableKey] 가 붙은 GameConfigStats 필드 (몬스터 감지 · 어그로, 타격감 등 공통 값)
-    /// 엑셀에서 저장한 뒤 Unity 로 돌아오면 자동으로 다시 반영된다. 수동: 메뉴 Exiled > 테이블 → 게임 반영 (ActionConfig / GameConfig).
+    /// 엑셀에서 저장한 뒤 Unity 로 돌아오면 자동으로 다시 반영된다. 수동: 메뉴 Exiled > 테이블 → 게임 반영 (전체).
     /// 흐름은 테이블 → 에셋 한 방향이라, 인스펙터에서 바꾼 값은 다음 반영 때 테이블 값으로 덮인다.
     ///   is_use = None  → 그 행은 건너뜀 (에셋 값 유지)
     ///   Value_Type = RATE → Value / 100000 (100000 = 1배), FLAT 또는 빈칸 → 그대로
@@ -106,10 +106,10 @@ namespace Exiled.EditorTools
             };
         }
 
-        [MenuItem("Exiled/테이블 → 게임 반영 (ActionConfig)", priority = 20)]
+        [MenuItem("Exiled/테이블 개별 반영/ActionConfig", priority = 41)]
         static void ImportFromMenu() => Import(ActionTable, true);
 
-        [MenuItem("Exiled/테이블 → 게임 반영 (GameConfig)", priority = 20)]
+        [MenuItem("Exiled/테이블 개별 반영/GameConfig", priority = 42)]
         static void ImportGameConfigFromMenu() => Import(GameTable, true);
 
         /// <summary>ActionConfig 반영</summary>
@@ -135,7 +135,7 @@ namespace Exiled.EditorTools
             }
             catch (IOException e)
             {
-                Debug.LogWarning($"[Exiled] {table.path} 를 읽지 못했습니다. 엑셀이 저장 중이면 잠시 뒤 메뉴(Exiled > 테이블 → 게임 반영 ({table.name}))로 다시 실행하세요.\n{e.Message}");
+                Debug.LogWarning($"[Exiled] {table.path} 를 읽지 못했습니다. 엑셀이 저장 중이면 잠시 뒤 메뉴(Exiled > 테이블 → 게임 반영 (전체))로 다시 실행하세요.\n{e.Message}");
                 return;
             }
             catch (Exception e)

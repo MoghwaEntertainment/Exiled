@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맵 배치 시스템</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work — 레벨 디자인 기획서, 동료가 훑어보는 문서
+   IDEA 측량 지도 / 맵 에디터의 격자: 방이 16×9 칸에 놓이고 문이 이어지는 월드 도면
+   PICTURE 첫 화면 = 방 씬 → WorldData → 지도·세이브·검증 흐름도, 층 A~E를 옅은 색 필드로 구분
+   COLOUR 지면 #fbfbf2, 잉크 #13242e, 바다 #bfe3ee 밴드, 경로 마젠타 #d6127e(문·주의), 등고선 갈색 #a8551b(경고)
+   TYPE IBM Plex Sans KR 700 제목 + 400 본문
+   LAYOUT 위: 밴드에 제목·결론, 아래 전체 폭 흐름도 / 이후 섹션은 글+그림 2단, 600px 아래 1단 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4d5d66,#9fb2ba);--rule:light-dark(#d9dccf,#25404c);--sea:light-dark(#bfe3ee,#123341);--route:light-dark(#d6127e,#ff5fae);--brown:light-dark(#a8551b,#e39a5f);--card:light-dark(#ffffff,#112630);--la:light-dark(#dceff6,#163844);--lb:light-dark(#fadbe9,#3d1a2d);--lc:light-dark(#f3e6d3,#36291b);--ld:light-dark(#e3efd3,#203219);--le:light-dark(#e7e2f2,#2a2540)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--sea);padding-bottom:28px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lead{font-size:18px;max-width:62ch;margin:0}
+.meta{color:var(--mute);font-size:14px;margin:10px 0 0}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px}
+h2 small{display:block;font-size:16px;font-weight:400;color:var(--mute);margin-top:4px}
+h3{font-size:19px;margin:28px 0 10px}
+p{margin:0 0 12px}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92em;background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:thin}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--rule);min-height:40px;display:flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--sea);outline:none}
+@media(max-width:900px){nav.toc{position:static}}
+section{border-bottom:1px solid var(--rule)}
+.hero{padding-top:24px}
+.scroll{overflow-x:auto}
+.diagram{min-width:720px}
+.diagram svg{display:block;width:100%;height:auto}
+figure{margin:0}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:8px}
+.warn{border-left:4px solid var(--route);background:color-mix(in srgb,var(--route) 8%,var(--card));padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.warn b{color:var(--route)}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.a{background:var(--la)}.b{background:var(--lb)}.c{background:var(--lc)}.d{background:var(--ld)}.e{background:var(--le)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.err{background:var(--route);color:#fff}
+.wrn{background:var(--brown);color:#fff}
+.tree{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.tree li{position:relative;padding:5px 0 5px 22px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.tree li::before{content:"";position:absolute;left:6px;top:0;bottom:0;border-left:1px solid var(--rule)}
+.tree li::after{content:"";position:absolute;left:6px;top:17px;width:10px;border-top:1px solid var(--rule)}
+.tree li.root{padding-left:0}
+.tree li.root::before,.tree li.root::after{display:none}
+.tree li.sub{margin-left:22px}
+.tree .n{font-weight:600}
+.tree .t{color:var(--mute);font-size:14px}
+.idbox{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:6px 0 14px}
+.seg{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:10px 16px 8px;text-align:center}
+.seg .v{font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.seg .l{font-size:13px;color:var(--mute)}
+.seg.k .v{color:var(--route)}
+.dash{align-self:center;font-size:30px;color:var(--mute)}
+.kinds{display:flex;flex-wrap:wrap;gap:6px}
+.kinds span{font-size:14px;border:1px solid var(--rule);border-radius:6px;padding:3px 8px;background:var(--card)}
+.kinds b{color:var(--route);margin-right:4px}
+.prio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.prio{grid-template-columns:minmax(0,1fr)}}
+.col{border-radius:10px;padding:16px;border:1px solid var(--rule)}
+.col h3{margin:0 0 10px;font-size:18px}
+.col.p1{background:var(--ld)}.col.p2{background:var(--la)}.col.p3{background:var(--le)}
+.tool{background:var(--card);border-radius:8px;padding:10px 12px;margin-top:8px;border:1px solid var(--rule)}
+.tool b{display:block;margin-bottom:2px}
+.tool span{font-size:14px;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;position:relative}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--sea);font-weight:700;margin-bottom:6px}
+.steps li.hl::before{background:var(--route);color:#fff}
+.steps b{display:block}
+.steps span{font-size:14px;color:var(--mute)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.qs li{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.qs li span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+footer{color:var(--mute);font-size:14px}
+footer a{color:var(--ink)}
+svg text{font-family:"IBM Plex Sans KR",sans-serif}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px}.stack td::before{content:attr(data-l);color:var(--mute);flex:none;max-width:40%}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>맵 배치 시스템</h1>
+<p class="lead">배치 데이터의 원본은 방 씬입니다. 방은 실제 월드 좌표에 놓아 지도 좌표와 똑같이 맞추고, 문은 서로 맞닿으면 자동으로 연결되며, 검증기가 도달할 수 없는 방과 소프트락을 찾아냅니다.</p>
+<p class="meta">v0.1 · 2026-11-28 · 모든 내용은 제안 · 전제: Tilemap 타입 레이어 + 프리팹 길막, 아트 레이어 분리, 방 규격 16 × 9m</p>
+</div>
+</header>
+
+<nav class="toc" aria-label="목차"><div class="wrap">
+<a href="#s1">1 시스템 구성</a><a href="#s2">2 방 단위 구조</a><a href="#s3">3 방 템플릿</a><a href="#s4">4 문 · 연결</a><a href="#s5">5 ID</a><a href="#s6">6 배치 규칙</a><a href="#s7">7 에디터 툴</a><a href="#s8">8 검증기</a><a href="#s9">9 지도</a><a href="#s10">10 제작 순서</a><a href="#s11">11 정할 것</a>
+</div></nav>
+
+<section id="s1" class="band hero">
+<div class="wrap">
+<h2>1. 시스템 구성<small>방 씬 세 층(A·B·C)을 저장할 때 자동으로 모아서 WorldData를 만들고, 지도·세이브·빠른 이동이 그 데이터를 씁니다.</small></h2>
+<figure>
+<div class="scroll"><div class="diagram">
+<svg viewBox="0 0 960 400" role="img" aria-label="방 씬의 RoomInfo, Door, 방 내부 배치가 WorldData로 모이고, 검증기와 지도·세이브 ID·빠른 이동이 이를 사용하는 흐름">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="currentColor" font-size="15">
+<text x="20" y="22" font-weight="700" font-size="16">방 씬 (원본)</text>
+<text x="410" y="22" font-weight="700" font-size="16">수집 · 검증</text>
+<text x="680" y="22" font-weight="700" font-size="16">활용</text>
+</g>
+<rect x="20" y="36" width="320" height="82" rx="10" style="fill:var(--la)"/>
+<rect x="20" y="130" width="320" height="82" rx="10" style="fill:var(--lb)"/>
+<rect x="20" y="224" width="320" height="82" rx="10" style="fill:var(--lc)"/>
+<g fill="currentColor">
+<text x="38" y="68" font-size="17" font-weight="700">A 월드 배치</text><text x="38" y="94" font-size="15">RoomInfo · 위치 · 크기 · 지역</text>
+<text x="38" y="162" font-size="17" font-weight="700">B 연결</text><text x="38" y="188" font-size="15">Door · 지름길 · 엘리베이터</text>
+<text x="38" y="256" font-size="17" font-weight="700">C 방 내부 배치</text><text x="38" y="282" font-size="15">지형 타일 · 길막 · 적 · 아이템 · 카메라</text>
+</g>
+<rect x="20" y="334" width="320" height="50" rx="10" fill="none" stroke="currentColor" stroke-dasharray="6 5" opacity=".7"/>
+<text x="38" y="364" font-size="15" fill="currentColor">엑셀 · 적 수치 · 카메라 값 (숫자만)</text>
+<line x1="180" y1="334" x2="180" y2="310" stroke="currentColor" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+<rect x="400" y="36" width="230" height="270" rx="10" style="fill:var(--ld)"/>
+<rect x="420" y="96" width="190" height="64" rx="8" style="fill:var(--card)" stroke="currentColor" stroke-width="1.5"/>
+<text x="515" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">WorldData.asset</text>
+<text x="515" y="146" text-anchor="middle" font-size="13" fill="currentColor">자동 생성</text>
+<rect x="420" y="216" width="190" height="64" rx="8" style="fill:var(--card)" stroke="currentColor" stroke-width="1.5"/>
+<text x="515" y="244" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">검증기</text>
+<text x="515" y="266" text-anchor="middle" font-size="13" fill="currentColor">겹침 · 끊긴 문 · 소프트락</text>
+<line x1="515" y1="160" x2="515" y2="212" stroke="currentColor" marker-end="url(#ar)"/>
+<text x="523" y="192" font-size="13" fill="currentColor">검사</text>
+<path d="M340 77 C375 77 385 118 416 122" fill="none" stroke="currentColor" marker-end="url(#ar)"/>
+<path d="M340 171 C375 171 385 132 416 130" fill="none" stroke="currentColor" marker-end="url(#ar)"/>
+<path d="M340 265 C380 265 385 146 416 140" fill="none" stroke="currentColor" marker-end="url(#ar)"/>
+<text x="352" y="330" font-size="13" fill="currentColor">씬 저장 시 수집</text>
+<rect x="670" y="36" width="270" height="270" rx="10" style="fill:var(--le)"/>
+<g fill="currentColor">
+<rect x="690" y="58" width="230" height="58" rx="8" style="fill:var(--card)" stroke="currentColor"/><text x="706" y="84" font-size="16" font-weight="700">인게임 지도</text><text x="706" y="104" font-size="13">1칸 = 방 단위, 자동 실루엣</text>
+<rect x="690" y="142" width="230" height="58" rx="8" style="fill:var(--card)" stroke="currentColor"/><text x="706" y="168" font-size="16" font-weight="700">세이브 ID</text><text x="706" y="188" font-size="13">0103-G-02 형식</text>
+<rect x="690" y="226" width="230" height="58" rx="8" style="fill:var(--card)" stroke="currentColor"/><text x="706" y="252" font-size="16" font-weight="700">빠른 이동</text><text x="706" y="272" font-size="13">거점 목록 · 해금 상태</text>
+</g>
+<path d="M610 120 C645 120 650 87 686 87" fill="none" stroke="currentColor" marker-end="url(#ar)"/>
+<path d="M610 128 C645 128 650 171 686 171" fill="none" stroke="currentColor" marker-end="url(#ar)"/>
+<path d="M610 136 C640 136 650 255 686 255" fill="none" stroke="currentColor" marker-end="url(#ar)"/>
+</svg>
+</div></div>
+<figcaption>위치 · 모양은 씬에서 직접 편집하고, 엑셀은 숫자만 맡습니다.</figcaption>
+</figure>
+<div class="warn"><b>⚠ 프로젝트 방침의 예외</b> — "엑셀 → 게임" 방침과 달리 배치 데이터는 씬이 원본입니다. 위치와 모양은 엑셀로 다루기 어렵기 때문입니다.</div>
+<div class="tw"><table class="stack">
+<thead><tr><th>층</th><th>다루는 것</th><th>원본 데이터</th></tr></thead>
+<tbody>
+<tr><td><span class="chip a">A 월드 배치</span></td><td>방의 위치 · 크기, 지역 소속</td><td>방 씬의 <code>RoomInfo</code></td></tr>
+<tr><td><span class="chip b">B 연결</span></td><td>문, 지름길, 엘리베이터</td><td>방 씬의 <code>Door</code></td></tr>
+<tr><td><span class="chip c">C 방 내부 배치</span></td><td>지형 타일, 길막 · 적 · 아이템 · 카메라</td><td>방 씬</td></tr>
+<tr><td><span class="chip d">D 수집 · 검증</span></td><td>월드 데이터 생성, 규칙 위반 탐지</td><td><code>WorldData.asset</code> (자동 생성)</td></tr>
+<tr><td><span class="chip e">E 활용</span></td><td>인게임 지도, 세이브 ID, 빠른 이동</td><td><code>WorldData.asset</code></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section id="s2" class="band">
+<div class="wrap">
+<h2>2. 방 단위 구조<small>방 하나를 씬 하나로 만들고, 실제 월드 좌표에 놓습니다.</small></h2>
+<div class="two">
+<div>
+<h3>2-1. 방 = 씬 1개 (제안)</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>방식</th><th>장점</th><th>단점</th></tr></thead>
+<tbody>
+<tr><td><b>방마다 씬</b> (제안)</td><td>메모리에 방 하나만 올림 → 4K 손그림 아트에 유리. Git 충돌이 방 단위로 좁아짐</td><td>방 사이 이동 시 로딩 → 화면 전환 암전 중에 처리</td></tr>
+<tr><td>지역마다 씬</td><td>방 사이 연결을 한눈에 보며 편집</td><td>지역 아트 전체가 메모리에 올라감, 씬 파일 충돌 잦음</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">할로우 나이트도 한 번에 방 하나만 불러오는 구조입니다.</p>
+<p><b>구성</b> — <code>Core</code> 씬(플레이어 · 카메라 · HUD · <code>GameTriggers</code> · 세이브)은 항상 유지하고, 방 씬을 추가로 불러온 뒤(Additive) 이전 방은 해제합니다.</p>
+<p><b>로딩 타이밍</b> — 퇴장 암전(0.2초) 동안 다음 방을 비동기로 불러오고, 로드가 늦으면 암전을 유지합니다.</p>
+<div class="warn"><b>⚠ 현재 구현과 다름</b> — 지금 테스트 씬은 한 씬에 여러 룸(x 0, x 300)을 둔 구조입니다. 테스트 룸은 그대로 두고, 정식 방부터 씬을 분리합니다.</div>
+</div>
+<div>
+<h3>2-2. 월드 좌표 = 지도 좌표</h3>
+<figure>
+<div class="scroll"><div style="min-width:440px">
+<svg viewBox="0 0 520 210" role="img" aria-label="16 대 9 격자 위에 크기가 다른 방 여섯 개가 놓이고, 맞닿은 경계의 문이 자동으로 연결된 예시" style="display:block;width:100%;height:auto">
+<g stroke="currentColor" opacity=".18">
+<path d="M20 20H500M20 65H500M20 110H500M20 155H500M20 200H500M20 20V200M100 20V200M180 20V200M260 20V200M340 20V200M420 20V200M500 20V200" fill="none"/>
+</g>
+<g stroke="currentColor" stroke-width="1.5">
+<rect x="20" y="20" width="160" height="90" style="fill:var(--la)"/>
+<rect x="20" y="110" width="160" height="45" style="fill:var(--la)"/>
+<rect x="180" y="65" width="80" height="90" style="fill:var(--la)"/>
+<rect x="260" y="110" width="160" height="45" style="fill:var(--la)"/>
+<rect x="260" y="65" width="80" height="45" style="fill:var(--la)"/>
+<rect x="340" y="20" width="160" height="90" style="fill:var(--la)"/>
+</g>
+<g fill="currentColor" font-size="14" font-weight="600" text-anchor="middle">
+<text x="100" y="70">0105 · 2×2</text><text x="100" y="138">0101 · 2×1</text><text x="220" y="114">0102</text><text x="340" y="138">0103 · 2×1</text><text x="300" y="93">0104</text><text x="420" y="70">0106 · 2×2</text>
+</g>
+<g style="stroke:var(--route)" stroke-width="5" stroke-linecap="round">
+<line x1="180" y1="126" x2="180" y2="140"/><line x1="260" y1="126" x2="260" y2="140"/><line x1="180" y1="80" x2="180" y2="94"/><line x1="293" y1="110" x2="307" y2="110"/><line x1="340" y1="80" x2="340" y2="94"/>
+</g>
+<text x="20" y="182" font-size="13" fill="currentColor">격자 1칸 = 16 × 9m (한 화면)</text>
+<text x="500" y="182" font-size="13" text-anchor="end" style="fill:var(--route)">■ 맞닿은 문 = 자동 연결</text>
+</svg>
+</div></div>
+<figcaption>방 원점은 왼쪽 아래 모서리, 방 단위 격자에 맞춥니다. 문을 지나면 좌표가 그대로 이어지므로 순간이동 보정이 필요 없습니다.</figcaption>
+</figure>
+<div class="warn"><b>⚠ 장르 일반과 다름</b> — 할로우 나이트 지도는 약 98%만 실제와 맞고, 겹치는 부분은 방 크기를 줄이는 식으로 속입니다. 이 게임은 지도를 자동으로 만들기 때문에 <b>100% 일치</b>를 규칙으로 하고, 방이 겹치면 검증기 오류로 잡습니다.</div>
+<h3>2-3. 그리드 규격</h3>
+<div class="tw"><table>
+<thead><tr><th>단위</th><th>크기</th><th>용도</th></tr></thead>
+<tbody>
+<tr><td>타일</td><td style="white-space:nowrap">1 × 1m</td><td>지형 · 오브젝트 스냅</td></tr>
+<tr><td>방 단위</td><td style="white-space:nowrap">16 × 9m</td><td>방 크기, 지도 1칸</td></tr>
+<tr><td>방 크기</td><td>1×1 ~ 4×3 단위</td><td>최대 64 × 27m</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">지역마다 월드 범위를 미리 할당합니다(예: 지역 01 = x 0~800, y 0~300). 지역끼리 겹치지 않게 하기 위해서입니다.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="s3" class="band">
+<div class="wrap">
+<h2>3. 방 안의 구성<small>판정은 Terrain과 Gates에만 있습니다. Art는 그림만 담당하므로, 아트 없이 그레이박스로 먼저 플레이할 수 있습니다.</small></h2>
+<div class="two">
+<div>
+<h3>방 템플릿</h3>
+<ul class="tree">
+<li class="root"><span class="n">Room_0103</span><span class="chip a">A</span><span class="t">RoomInfo — 방 ID, 지역, 크기, BGM, 환경</span></li>
+<li><span class="n">Bounds</span><span class="chip a">A</span><span class="t">방 경계 = 기본 CameraArea 자동 생성</span></li>
+<li><span class="n">Terrain (Grid)</span><span class="chip c">C</span><span class="t">타입 타일맵</span></li>
+<li class="sub"><span class="n">Ground</span><span class="t">일반 지형, 벽타기 가능</span></li>
+<li class="sub"><span class="n">NonClimbable</span><span class="t">벽타기 불가 지형</span></li>
+<li class="sub"><span class="n">OneWay</span><span class="t">아래에서 통과하는 발판</span></li>
+<li class="sub"><span class="n">Hazard</span><span class="t">가시 등 위험 지형</span></li>
+<li><span class="n">Doors</span><span class="chip b">B</span><span class="t">Door</span></li>
+<li><span class="n">Gates</span><span class="chip c">C</span><span class="t">길막 프리팹 8종 + 고리</span></li>
+<li><span class="n">Interactables</span><span class="chip c">C</span><span class="t">세이브 지점, 상인, 아이템, 스위치, 엘리베이터</span></li>
+<li><span class="n">Enemies</span><span class="chip c">C</span><span class="t">적 스폰 지점</span></li>
+<li><span class="n">Camera</span><span class="chip c">C</span><span class="t">CameraZone, CameraArea(추가 영역)</span></li>
+<li><span class="n">Triggers</span><span class="chip c">C</span><span class="t">아레나, 이벤트, 지역 이름 표시</span></li>
+<li><span class="n">Art</span><span class="t">아트 레이어, 게임 판정 없음</span></li>
+<li class="sub"><span class="n">BG_Far / BG_Mid / BG_Near</span><span class="t">패럴랙스 배경</span></li>
+<li class="sub"><span class="n">Main</span><span class="t">지형 위에 덮는 그림</span></li>
+<li class="sub"><span class="n">FG</span><span class="t">전경, 캐릭터 앞</span></li>
+</ul>
+</div>
+<div>
+<h3>3-1. 타입 타일</h3>
+<div class="tw"><table>
+<thead><tr><th>타일</th><th>충돌</th><th>벽타기</th><th>포고</th></tr></thead>
+<tbody>
+<tr><td><span class="sw" style="background:#9a9a9a"></span>Ground</td><td>있음</td><td>가능</td><td>불가</td></tr>
+<tr><td><span class="sw" style="background:#1f2a5c"></span>NonClimbable</td><td>있음</td><td>불가</td><td>불가</td></tr>
+<tr><td><span class="sw" style="background:#9ad35a"></span>OneWay</td><td>위에서만</td><td>—</td><td>불가</td></tr>
+<tr><td><span class="sw" style="background:#e03131"></span>Hazard (가시)</td><td>피해 판정</td><td>—</td><td><b>가능</b></td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">색은 그레이박스 · 디버그 표시용입니다. 같은 타일맵끼리 Composite Collider로 합칩니다. 약한 벽 · 나무처럼 <b>상태가 바뀌는 지형은 타일이 아니라 프리팹</b>(길막)으로 만듭니다.</p>
+</div>
+</div>
+<h3>3-2. 배치 오브젝트 카탈로그</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>분류</th><th>오브젝트</th><th>필수 속성</th><th>저장</th></tr></thead>
+<tbody id="catalog"></tbody></table></div>
+</div>
+</section>
+
+<section id="s4" class="band">
+<div class="wrap two">
+<div>
+<h2>4. 문 · 연결 시스템<small>문 연결은 손으로 지정하지 않습니다. 월드 좌표가 맞닿은 문끼리 자동으로 짝이 됩니다.</small></h2>
+</div>
+<div class="tw"><table class="stack">
+<thead><tr><th>항목</th><th>규칙</th></tr></thead>
+<tbody>
+<tr><td>위치</td><td>방 경계 위, 타일 격자에 맞춤</td></tr>
+<tr><td>크기</td><td>좌우 문은 높이 3m 이상, 위아래 문은 폭 3m 이상</td></tr>
+<tr><td>자동 연결</td><td>월드 좌표가 맞닿은 문끼리 자동으로 짝 지음 (2-2 좌표 규칙 덕분)</td></tr>
+<tr><td>입장 위치</td><td>문 안쪽 1.5m. 아래에서 들어오면 2m 튀어 오름 (초안 1-4)</td></tr>
+<tr><td>잠금</td><td>조건 = 플래그(예: <code>0204-G-01</code> 해제) 또는 능력(예: 둔기 보유)</td></tr>
+<tr><td>문 앞 안전 구역</td><td>문 안쪽 2m 안에는 가시 · 적 · 낙하 금지 (입장 직후 피격 방지)</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section id="s5" class="band">
+<div class="wrap two">
+<div>
+<h2>5. ID 자동 부여<small>오브젝트를 배치하는 순간 비어 있는 번호가 붙고, 한 번 붙은 ID는 세이브 호환을 위해 바꾸지 않습니다.</small></h2>
+<div class="idbox" aria-label="ID 예시 0103-G-02">
+<div class="seg"><div class="v">0103</div><div class="l">방 ID · 지역 01 + 방 03</div></div>
+<div class="dash">-</div>
+<div class="seg k"><div class="v">G</div><div class="l">종류</div></div>
+<div class="dash">-</div>
+<div class="seg"><div class="v">02</div><div class="l">번호</div></div>
+</div>
+<div class="kinds"><span><b>D</b>문</span><span><b>G</b>길막</span><span><b>T</b>트리거</span><span><b>A</b>아레나</span><span><b>S</b>세이브 지점</span><span><b>I</b>아이템</span><span><b>B</b>보스</span></div>
+</div>
+<div>
+<ul style="margin:0;padding-left:20px">
+<li>오브젝트를 지우면 그 번호는 비워 둡니다.</li>
+<li>내부적으로 GUID도 함께 저장합니다. 방 ID를 바꿔야 할 때 GUID 기준으로 일괄 변경합니다.</li>
+<li>카메라 구역 Index도 방 ID 기반으로 통일합니다. 예: 방 0103의 구역 1 = <code>01031</code></li>
+</ul>
+<div class="warn"><b>⚠ 확인 필요</b> — 현재 테스트 룸 인덱스(1010 등)와 자릿수 규칙을 맞춰야 합니다.</div>
+</div>
+</div>
+</section>
+
+<section id="s6" class="band">
+<div class="wrap">
+<h2>6. 배치 규칙<small>레벨 디자인 규격. 검증기가 자동으로 확인할 수 있는 항목은 8장에서 다시 검사합니다.</small></h2>
+<div class="tw"><table class="stack">
+<thead><tr><th style="width:9em">분류</th><th>규칙</th></tr></thead>
+<tbody>
+<tr><td>밀도</td><td>한 화면에 함정 3개 정도 (기존 기준)</td></tr>
+<tr><td>적</td><td>방 단위(16 × 9m)당 0~3마리. 플랫포밍 방과 전투 방을 번갈아 배치</td></tr>
+<tr><td>세이브</td><td>세이브 지점 사이 최대 8방, 보스방 바로 앞 1개 필수</td></tr>
+<tr><td>길막 수치</td><td>해법 없이 낼 수 있는 최대 도달보다 1.5m 이상 여유 (초안 2-2). 높이 길막 주변은 NonClimbable</td></tr>
+<tr><td>길막 학습</td><td>처음 등장할 때: 안전한 곳에서 1회 → 위험 요소와 함께 1회 → 응용 1회</td></tr>
+<tr><td>소프트락</td><td>일방향 낙하 아래에는 현재 능력으로 나갈 출구. 능력 획득 방은 그 능력으로만 나감</td></tr>
+<tr><td>수집품</td><td>숨긴 아이템도 화면 안에 일부가 보이거나, 부서지는 벽에 힌트</td></tr>
+<tr><td>지역 예고</td><td>다음 지역의 시각 요소를 가진 방을 이전 지역 경계에 1개 (할로우 나이트가 쓰는 방식)</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section id="s7" class="band">
+<div class="wrap">
+<h2>7. 에디터 툴<small>우선순위 1의 네 가지가 있으면 방 하나를 처음부터 끝까지 만들고 테스트할 수 있습니다.</small></h2>
+<div class="prio" id="tools"></div>
+</div>
+</section>
+
+<section id="s8" class="band">
+<div class="wrap two">
+<div>
+<h2>8. 검증기 검사 항목<small>결과를 클릭하면 해당 위치로 이동합니다.</small></h2>
+<p><b>진행 검사 방식</b> — 방을 점, 문을 선으로 놓고 선마다 통과 조건(능력 · 플래그)을 붙인 그래프를 만듭니다. 능력 단계마다 시작 방에서 갈 수 있는 방을 탐색하면, 락앤키 그래프(초안 3-2)를 자동으로 확인하는 셈입니다.</p>
+<p>방 안 경로(문 A에서 문 B로 가는 데 필요한 능력)는 처음에는 디자이너가 문마다 직접 입력하고, 자동 판정은 이후에 검토합니다.</p>
+</div>
+<div class="tw"><table class="stack">
+<thead><tr><th>종류</th><th>검사</th><th>심각도</th></tr></thead>
+<tbody id="checks"></tbody></table></div>
+</div>
+</section>
+
+<section id="s9" class="band">
+<div class="wrap two">
+<div>
+<h2>9. 인게임 지도 연동<small>지도 1칸 = 방 단위 1개(16 × 9m).</small></h2>
+</div>
+<ul style="margin:0;padding-left:20px">
+<li><b>방 그림</b>: Ground 타일 실루엣을 자동으로 그려 단순화합니다. 손으로 다듬은 그림으로 교체할 수 있습니다.</li>
+<li><b>표시</b>: 문 위치(통로 틈), 세이브 · 상인 · 빠른 이동 아이콘, 해제 안 한 길막 아이콘(원소 색), 획득 안 한 아이템(지도 핀 구매 시)</li>
+<li><b>방문 기록</b>: 방에 들어가는 순간 방문 처리 (초안 5-7: 기록 · 위치 표시 기본 제공)</li>
+</ul>
+</div>
+</section>
+
+<section id="s10" class="band">
+<div class="wrap">
+<h2>10. 제작 순서<small>방 하나 기준. 버티컬 슬라이스(지역 1, 12방)를 이 순서로 먼저 만들면서 툴을 다듬습니다.</small></h2>
+<ol class="steps">
+<li><b>종이 스케치</b><span>지역 전체 방 배치와 길막 위치</span></li>
+<li><b>방 블록 배치</b><span>월드 뷰에서 크기만 정한 빈 방</span></li>
+<li><b>문 배치</b><span>자동 연결 확인</span></li>
+<li><b>그레이박스</b><span>타입 타일로 지형</span></li>
+<li><b>길막 · 적 · 아이템</b><span>오브젝트 팔레트로 배치</span></li>
+<li class="hl"><b>검증기 실행</b><span>오류 0이 될 때까지</span></li>
+<li><b>여기서 플레이</b><span>능력 단계별 테스트</span></li>
+<li><b>아트 입히기</b><span>Art 레이어</span></li>
+</ol>
+</div>
+</section>
+
+<section id="s11" class="band">
+<div class="wrap">
+<h2>11. 정해야 할 것</h2>
+<ul class="qs">
+<li>방마다 씬 vs 지역마다 씬<span>제안: 방마다</span></li>
+<li>테스트 룸 인덱스 자릿수 의미<span>ID · 카메라 Index 규칙 통일</span></li>
+<li>지역별 월드 좌표 범위<span>지역끼리 겹침 방지</span></li>
+<li>방 안 경로 조건<span>직접 입력만 할지, 자동 판정까지 만들지</span></li>
+<li>에디터 툴 구현 순서<span>제안: 7장 우선순위 1부터</span></li>
+</ul>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>출처 — 할로우 나이트 지도 정합도 · 방 단위 로드: <a href="https://amara.org/videos/stk1ABNP63rg/en/4403643">"Hollow Knight's Map is Broken" 자막</a> · 지역 예고 방: <a href="https://amara.org/subtitles/1YBjcP2T6VPf/en/1/download/The%20World%20Design%20of%20Hollow%20Knight%20%20Boss%20Keys.en.txt">"The World Design of Hollow Knight | Boss Keys" 자막</a></p>
+<p>관련 문서: <code>기획-요소-초안.md</code> · <code>캐릭터-조작-화면구성-사양.md</code></p>
+</div>
+</footer>
+
+<script>
+{
+const catalog=[
+["a","연결","문","방향, 폭, 잠금 조건","잠금 해제 시 영구"],
+["a","연결","일방향 문 / 엘리베이터","열리는 쪽, 연결 층","영구"],
+["b","길막","높은 길 · 먼 거리","지형으로 표현, 표식만","—"],
+["b","길막","쳐내기 구조물","—","—"],
+["b","길막","약한 벽 · 나무 · 천장","비밀 여부","파괴 시 영구"],
+["b","길막","전력 노드","연결 대상(문 · 발판 · 조명), 영구 / 일시","영구형만"],
+["b","길막","고리","고정 / 레일 경로","—"],
+["c","탐험","세이브 지점","—","첫 이용 시 영구"],
+["c","탐험","아이템","종류(체력 조각 등)","획득 시 영구"],
+["c","탐험","빠른 이동 거점","해금 비용","해금 시 영구"],
+["d","전투","적 스폰","적 종류, 순찰 범위, 방향","세이브 지점 이용 시 초기화"],
+["d","전투","아레나","웨이브 목록, 닫을 문","클리어 시 영구"],
+["d","전투","보스","보스 종류, 보상","처치 시 영구"],
+["e","카메라","카메라 구역 · 영역","MapCamera Index","—"],
+["e","위험","복귀 금지 구역","움직이는 발판 위 등","—"]];
+document.getElementById("catalog").innerHTML=catalog.map(r=>`<tr><td><span class="chip ${r[0]}">${r[1]}</span></td><td><b>${r[2]}</b></td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("");
+
+const tools=[
+["p1","우선순위 1 · 방 하나를 만들고 테스트",[
+["새 방 만들기","메뉴 Exiled > 새 방. 지역 · 번호 · 크기 입력 → 템플릿 씬 생성, 경계 · 기본 카메라 영역 자동, 월드 좌표에 배치"],
+["타입 타일 팔레트","타일 4종 + Rule Tile(자동 모서리)"],
+["오브젝트 팔레트","카탈로그 프리팹을 타일처럼 배치(Prefab Brush), 배치 시 ID 자동 부여"],
+["여기서 플레이","씬 뷰에서 클릭한 위치에서 시작 + 능력 단계 선택(초안 3-1의 0~7단계)"]]],
+["p2","우선순위 2 · 월드 전체 관리",[
+["월드 뷰 창","모든 방 경계를 지역 색으로 표시, 방 끌어서 이동, 문 연결선, 더블클릭 시 씬 열기"],
+["검증기","8장 목록 검사, 결과 클릭 시 해당 위치로 이동"],
+["그레이박스 보기","Art 숨기고 타입 색만 표시"]]],
+["p3","우선순위 3 · 편의",[
+["지도 자동 생성","방 경계 + Ground 타일 실루엣 → 지도 그림"],
+["도달 거리 표시","선택한 발판에서 능력 단계별 점프 도달 범위를 씬 뷰에 그림"]]]];
+document.getElementById("tools").innerHTML=tools.map(c=>`<div class="col ${c[0]}"><h3>${c[1]}</h3>${c[2].map(t=>`<div class="tool"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div>`).join("");
+
+const checks=[
+["구조","방끼리 겹침, 격자 이탈, 지역 범위 밖",1],
+["연결","짝 없는 문, 문 크기 미달",1],
+["ID","중복 ID, ID 없는 오브젝트",1],
+["진행","들어갈 수는 있는데 나올 수 없는 방(소프트락)",1],
+["안전","문 앞 2m 안 함정 · 적",0],
+["진행","능력 단계별로 시작 방에서 도달할 수 없는 방 (의도한 경우 제외 표시)",0],
+["수치","길막 간격이 해법 없이 넘을 수 있는 거리",0],
+["규격","세이브 지점 사이 8방 초과, 보스방 앞 세이브 없음",0]];
+document.getElementById("checks").innerHTML=checks.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]?'<span class="chip err">오류</span>':'<span class="chip wrn">경고</span>'}</td></tr>`).join("");
+}
+</script>
+<script>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}</script>
+</body>
+</html>

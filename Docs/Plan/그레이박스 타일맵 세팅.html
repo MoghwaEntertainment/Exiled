@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그레이박스 타일맵 세팅</title>
+<meta name="claude:search" content="Unity 2D 메트로배니아 프로젝트에서 그레이박스 지형을 타일맵 4종(Ground, NonClimbable, OneWay, Hazard)으로 칠하는 세팅 가이드. 16×9칸 예시 방 그림, 타입별 지금 가능 여부와 코드 근거, 단계별 작업 순서, 타일맵별 컴포넌트 표, 일방향 발판이 코드 수정이 필요한 이유를 담은 기획 · 작업 문서.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work — 바로 따라 하는 작업 가이드, 결론 먼저
+   IDEA 맵 에디터의 타일 팔레트 / 측량 도면: 16×9 격자 위에 타입별 색 타일을 칠한 방
+   PICTURE 첫 화면 = 그레이박스 예시 방(4종 타일 + 플레이어), OneWay만 '코드 필요' 표시
+   COLOUR 지면 #fbfbf2, 잉크 #13242e, 바다 #bfe3ee 밴드, 마젠타 #d6127e(주의), 타일 디버그 색 4종
+   TYPE IBM Plex Sans KR 700 제목 + 400 본문 (기존 '맵 배치 시스템' 문서와 같은 계열)
+   LAYOUT 밴드에 제목·결론·기능 목록 위치, 아래 전체 폭 그림 / 이후 표·단계·그림, 600px 아래 1단 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4d5d66,#9fb2ba);--rule:light-dark(#d9dccf,#25404c);--sea:light-dark(#bfe3ee,#123341);--route:light-dark(#d6127e,#ff5fae);--card:light-dark(#ffffff,#112630);--ok:light-dark(#2f7d32,#7fd483);--tG:light-dark(#8a9096,#737b82);--tN:light-dark(#232f66,#4253a8);--tO:light-dark(#93d36d,#7cc25a);--tH:light-dark(#df3f37,#e8564e);--pl:#4f8ff7;--air:light-dark(#f4f6ee,#10232c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+p{margin:0 0 12px}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.9em;background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+section{border-bottom:1px solid var(--rule)}
+.scroll,.tw{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{background:var(--sea);padding-bottom:30px}
+.lead{font-size:19px;max-width:64ch;margin:0}
+.lead b{font-weight:700}
+.meta{color:var(--mute);font-size:14px;margin:12px 0 0}
+.where{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;align-items:center}
+.where span{font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);white-space:nowrap}
+.where .on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.where em{font-style:normal;font-size:14px;color:var(--mute);margin-right:4px}
+</style>
+<header class="band">
+  <div class="wrap">
+    <h1>그레이박스 타일맵 세팅</h1>
+    <p class="lead">지형 타일 4종 중 <b>Ground · NonClimbable · Hazard는 코드 수정 없이 에디터 작업만으로 지금 바로</b> 칠할 수 있습니다. <b>OneWay(일방향 발판)만 코드 수정</b>이 필요합니다.</p>
+    <p class="meta">Unity 프로젝트 코드를 직접 열어 확인 · Unity 6000.6.8f1 · 2026-12-11</p>
+    <div class="where" aria-label="맵 배치 기능 목록 중 위치">
+      <em>맵 배치 기능 목록 중</em>
+      <span class="on">① 지형</span><span>② 방</span><span>③ 연결</span><span>④ 복귀 · 리스폰</span><span>⑤ 카메라</span><span>⑥ ID · 상태</span><span>⑦ 에디터 툴</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.room{min-width:640px}
+.room svg{display:block;width:100%;height:auto;border-radius:6px}
+.room svg text{font-family:"IBM Plex Sans KR","Malgun Gothic",sans-serif}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px;margin-top:18px}
+.legend div{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.sw{flex:none;width:18px;height:18px;border-radius:3px;margin-top:2px}
+.legend b{display:block}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap;margin-left:4px}
+.yes{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.no{background:color-mix(in srgb,var(--route) 14%,transparent);color:var(--route)}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+</style>
+<section class="band" id="picture">
+  <div class="wrap">
+    <figure style="margin:0">
+      <div class="scroll"><div class="room">
+        <svg id="room" viewBox="0 0 1600 900" role="img" aria-label="16×9칸 그레이박스 예시 방: 회색 Ground 바닥·벽·천장, 오른쪽 남색 NonClimbable 벽, 바닥의 빨간 Hazard 가시, 공중의 연두 OneWay 발판, 왼쪽 파란 플레이어">
+          <rect width="1600" height="900" fill="var(--air)"/>
+          <g id="grid" stroke="var(--rule)" stroke-width="2"></g>
+          <g id="tiles"></g>
+          <rect x="150" y="650" width="100" height="150" rx="10" fill="var(--pl)"/>
+          <rect x="208" y="680" width="22" height="22" rx="4" fill="#fff"/>
+          <text x="275" y="745" font-size="36" fill="var(--ink)">플레이어 1 × 1.5m</text>
+          <text x="130" y="170" font-size="32" fill="var(--mute)">1칸 = 1m</text>
+          <text x="200" y="864" font-size="36" fill="#fff" font-weight="600">Ground — 바닥 · 벽 · 천장 (벽타기 가능)</text>
+          <text x="750" y="764" font-size="36" fill="#fff" font-weight="600" text-anchor="middle">Hazard</text>
+          <text x="1050" y="563" font-size="36" fill="#13242e" font-weight="600" text-anchor="middle">OneWay</text>
+          <text transform="translate(1512 400) rotate(-90)" font-size="38" fill="#fff" font-weight="600" text-anchor="middle">NonClimbable</text>
+          <line x1="930" y1="770" x2="930" y2="420" stroke="var(--route)" stroke-width="6" stroke-dasharray="16 12"/>
+          <path d="M906 432 L930 392 L954 432 Z" fill="var(--route)"/>
+          <rect x="980" y="400" width="200" height="54" rx="27" fill="var(--route)"/>
+          <text x="1080" y="438" font-size="32" fill="#fff" font-weight="700" text-anchor="middle">코드 필요</text>
+          <text x="400" y="470" font-size="32" fill="var(--mute)" text-anchor="middle">Ground 발판</text>
+        </svg>
+      </div></div>
+      <figcaption>예시 방 16 × 9m (한 화면). 타일은 흰 사각형 하나로 칠하고, 색은 타일맵마다 Color로 입힙니다.</figcaption>
+    </figure>
+    <div class="legend">
+      <div><span class="sw" style="background:var(--tG)"></span><span><b>Ground <span class="tag yes">지금 가능</span></b>바닥 · 벽, 벽타기 가능</span></div>
+      <div><span class="sw" style="background:var(--tN)"></span><span><b>NonClimbable <span class="tag yes">지금 가능</span></b>벽타기 · 벽 점프 불가</span></div>
+      <div><span class="sw" style="background:var(--tH)"></span><span><b>Hazard <span class="tag yes">지금 가능</span></b>닿으면 안전 발판 복귀, 포고 가능</span></div>
+      <div><span class="sw" style="background:var(--tO)"></span><span><b>OneWay <span class="tag no">코드 필요</span></b>아래에서 통과, 위에서 섬</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.tw{border:1px solid var(--rule);border-radius:8px}
+td.nw{white-space:nowrap}
+.note{font-size:15px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 6px 3px 7em}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-6.5em;color:var(--mute)}}
+</style>
+<section class="band" id="why">
+  <div class="wrap">
+    <h2>플레이어 코드가 이미 타일맵을 받아들일 수 있습니다</h2>
+    <div class="tw">
+      <table class="stack">
+        <thead><tr><th>타입</th><th>판정</th><th>지금</th><th>근거 (코드)</th></tr></thead>
+        <tbody>
+          <tr><td data-l="타입" class="nw"><b>Ground</b></td><td data-l="판정">바닥 · 벽, 벽타기 가능</td><td data-l="지금"><span class="tag yes">가능</span></td><td data-l="근거"><code>PlayerController.UpdateContacts</code>가 플레이어 레이어(Default)의 충돌 마스크로 <code>rb.Cast</code> → 종류와 상관없이 모든 Collider2D를 바닥 · 벽으로 감지</td></tr>
+          <tr><td data-l="타입" class="nw"><b>NonClimbable</b></td><td data-l="판정">벽타기 · 벽 점프 불가</td><td data-l="지금"><span class="tag yes">가능</span></td><td data-l="근거"><code>CheckWall</code>이 부딪힌 콜라이더에서 <code>GetComponentInParent&lt;NonClimbable&gt;()</code> 확인 → 타일맵 오브젝트에 컴포넌트만 붙이면 됨</td></tr>
+          <tr><td data-l="타입" class="nw"><b>Hazard</b></td><td data-l="판정">닿으면 안전 발판 복귀, 포고 가능</td><td data-l="지금"><span class="tag yes">가능</span></td><td data-l="근거"><code>Spikes</code>: 트리거에 들어오면 <code>HitHazard()</code>, 아래 베기 적중 시 포고. 안전 발판(0.2초 이상 서 있던 곳) 기록도 이미 구현됨</td></tr>
+          <tr><td data-l="타입" class="nw"><b>OneWay</b></td><td data-l="판정">아래에서 통과, 위에서 섬</td><td data-l="지금"><span class="tag no">코드 필요</span></td><td data-l="근거">바닥 · 벽 감지가 PlatformEffector2D를 무시 → <a href="#oneway">아래 설명</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">패키지: Tilemap 1.0.0 · Tilemap Extras 9.0.1 설치됨. 타일 에셋과 팔레트는 아직 하나도 없음.</p>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.steps li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.steps b{font-size:17px}
+.steps p{margin:0;color:var(--ink)}
+.path{font-weight:600;white-space:nowrap}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.tree{list-style:none;margin:0 0 18px;padding:14px 16px;background:var(--card);border:1px solid var(--rule);border-radius:8px;font-size:15px}
+.tree li{padding:4px 0}
+.tree ul{list-style:none;margin:2px 0 0;padding-left:22px;border-left:1px solid var(--rule)}
+.tree .sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin:0 8px 0 0}
+.mx th:not(:first-child),.mx td:not(:first-child){text-align:center;white-space:nowrap}
+.mx td:first-child{min-width:12em}
+.mx .y{color:var(--ok);font-weight:700}
+.mx .n{color:var(--mute)}
+.mx .c{color:var(--route);font-weight:600;font-size:13px}
+</style>
+<section class="band" id="steps">
+  <div class="wrap">
+    <h2>작업 순서 — 에디터에서 8단계</h2>
+    <div class="split">
+      <ol class="steps">
+        <li><b>새 씬으로 저장</b><p><code>MovementTest</code> 씬을 <span class="path">File &gt; Save As</span>로 다른 이름(예: <code>Graybox_01</code>)으로 저장하고 그 씬에서 작업. 원본은 '테스트 씬 생성' 메뉴나 Play 때 자동 세팅으로 다시 만들어질 수 있음</p></li>
+        <li><b>타일 만들기</b><p><span class="path">Create &gt; 2D &gt; Sprites &gt; Square</span>로 흰 사각형 → <span class="path">Window &gt; 2D &gt; Tile Palette</span>에서 새 팔레트 → 사각형을 팔레트에 끌어다 놓으면 타일 에셋 생성</p></li>
+        <li><b>Grid와 타일맵 4개</b><p>Hierarchy <span class="path">2D Object &gt; Tilemap &gt; Rectangular</span> → 타일맵을 Ground / NonClimbable / OneWay / Hazard 4개로</p></li>
+        <li><b>콜라이더 붙이기 (4개 모두)</b><p>Tilemap Collider 2D(Composite Operation = Merge) + Composite Collider 2D(Geometry Type = Polygons). 같이 붙는 Rigidbody 2D는 Body Type = Static</p></li>
+        <li><b>NonClimbable 타일맵</b><p><code>NonClimbable</code> 컴포넌트 추가</p></li>
+        <li><b>Hazard 타일맵</b><p>Composite Collider 2D의 Is Trigger 체크 + <code>Spikes</code> 컴포넌트 추가</p></li>
+        <li><b>색 구분</b><p>각 Tilemap 컴포넌트의 Color를 회색 / 남색 / 연두 / 빨강으로 → 흰 타일 하나로 4종 구분</p></li>
+        <li><b>칠하고 Play</b><p>레이어는 전부 Default 그대로. 칠할 때 Tile Palette의 Active Tilemap을 원하는 레이어로 바꾸고, Player를 지형 위로 옮긴 뒤 Play</p></li>
+      </ol>
+      <div>
+        <ul class="tree" aria-label="Hierarchy 구성">
+          <li><b>Grid</b> <span style="color:var(--mute)">(Cell Size 1 × 1 = 1m)</span>
+            <ul>
+              <li><span class="sw" style="background:var(--tG)"></span>Ground</li>
+              <li><span class="sw" style="background:var(--tN)"></span>NonClimbable <span style="color:var(--mute)">+ NonClimbable</span></li>
+              <li><span class="sw" style="background:var(--tO)"></span>OneWay <span style="color:var(--mute)">(코드 수정 후 사용)</span></li>
+              <li><span class="sw" style="background:var(--tH)"></span>Hazard <span style="color:var(--mute)">+ Spikes, Is Trigger</span></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="tw">
+          <table class="mx">
+            <thead><tr><th>컴포넌트 · 설정</th><th>Ground</th><th>NonClimbable</th><th>OneWay</th><th>Hazard</th></tr></thead>
+            <tbody>
+              <tr><td>Tilemap Collider 2D<br><small>Composite Operation = Merge</small></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+              <tr><td>Composite Collider 2D<br><small>Geometry Type = Polygons</small></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+              <tr><td>Rigidbody 2D<br><small>Body Type = Static</small></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+              <tr><td>Composite의 Is Trigger</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+              <tr><td><code>NonClimbable</code></td><td class="n">—</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td></tr>
+              <tr><td><code>Spikes</code></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+              <tr><td>PlatformEffector2D</td><td class="n">—</td><td class="n">—</td><td class="c">코드 수정 후</td><td class="n">—</td></tr>
+              <tr><td>Tilemap Color</td><td>회색</td><td>남색</td><td>연두</td><td>빨강</td></tr>
+              <tr><td>Layer</td><td>Default</td><td>Default</td><td>Default</td><td>Default</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo figure{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.duo h3{font-size:17px;margin:0 0 8px}
+.duo svg{display:block;width:100%;height:auto}
+.duo svg text{font-family:"IBM Plex Sans KR","Malgun Gothic",sans-serif}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols h3{font-size:19px;margin:0 0 10px}
+.cols ul,.cols ol{margin:0;padding-left:1.3em}
+.cols li{margin-bottom:8px}
+</style>
+<section class="band" id="oneway">
+  <div class="wrap">
+    <h2>OneWay는 몸 충돌만 통과하고, 감지는 막힌 것으로 봅니다</h2>
+    <p style="max-width:70ch">PlatformEffector2D를 붙이면 몸의 물리 충돌은 위쪽만 막힙니다. 하지만 플레이어의 바닥 · 벽 감지(<code>rb.Cast</code>) 같은 조회는 이펙터를 무시해서, 발판 속을 지나는 순간을 벽이나 바닥으로 읽습니다.</p>
+    <div class="duo">
+      <figure>
+        <h3>몸 충돌 (물리) — 통과</h3>
+        <svg viewBox="0 0 560 360" role="img" aria-label="플레이어가 아래에서 일방향 발판을 뚫고 올라가는 그림">
+          <rect x="110" y="180" width="340" height="44" rx="4" fill="var(--tO)"/>
+          <line x1="280" y1="330" x2="280" y2="282" stroke="var(--pl)" stroke-width="5" stroke-dasharray="10 8"/>
+          <rect x="245" y="150" width="70" height="130" rx="8" fill="var(--pl)" opacity=".85"/>
+          <path d="M262 132 L280 98 L298 132 Z" fill="var(--pl)"/>
+          <text x="405" y="210" font-size="24" fill="#13242e" font-weight="600" text-anchor="middle">OneWay</text>
+          <text x="280" y="76" font-size="24" fill="var(--ok)" font-weight="700" text-anchor="middle">위로 통과 OK</text>
+        </svg>
+      </figure>
+      <figure>
+        <h3>감지 조회 (<code>rb.Cast</code>) — 막힌 것으로 인식</h3>
+        <svg viewBox="0 0 560 360" role="img" aria-label="발판 속에 있는 플레이어의 좌우 감지와 아래 감지가 발판을 벽과 바닥으로 읽는 그림">
+          <rect x="110" y="180" width="340" height="44" rx="4" fill="var(--tO)"/>
+          <rect x="245" y="150" width="70" height="130" rx="8" fill="var(--pl)" opacity=".85"/>
+          <line x1="318" y1="202" x2="420" y2="202" stroke="var(--route)" stroke-width="5"/>
+          <path d="M418 190 L440 202 L418 214 Z" fill="var(--route)"/>
+          <line x1="242" y1="202" x2="140" y2="202" stroke="var(--route)" stroke-width="5"/>
+          <path d="M142 190 L120 202 L142 214 Z" fill="var(--route)"/>
+          <line x1="280" y1="284" x2="280" y2="306" stroke="var(--route)" stroke-width="5"/>
+          <path d="M268 304 L280 326 L292 304 Z" fill="var(--route)"/>
+          <text x="470" y="272" font-size="24" fill="var(--route)" font-weight="700" text-anchor="middle">벽 감지</text>
+          <text x="90" y="272" font-size="24" fill="var(--route)" font-weight="700" text-anchor="middle">벽 감지</text>
+          <text x="380" y="330" font-size="24" fill="var(--route)" font-weight="700" text-anchor="middle">바닥 감지</text>
+        </svg>
+      </figure>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>예상되는 문제 (테스트 전)</h3>
+        <ul>
+          <li>아래에서 뚫고 올라가는 중에 발판을 벽으로 인식 → 벽 슬라이드가 걸림</li>
+          <li>발판 속에서 착지로 판정 → 점프 · 공중 기술 횟수가 초기화됨</li>
+          <li>갈고리 시야(<code>HasLineOfSight</code>)가 발판에 막힘</li>
+        </ul>
+      </div>
+      <div>
+        <h3>필요한 코드 수정</h3>
+        <ol>
+          <li>OneWay 전용 레이어를 따로 만들기</li>
+          <li>벽 감지(<code>CheckWall</code>)와 갈고리 시야에서 OneWay 레이어 제외</li>
+          <li>발이 발판 윗면보다 위에 있을 때만 바닥으로 인정</li>
+          <li>아래로 내려가는 입력 — 기획 미정</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.caveats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.caveats div{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--route);border-radius:0 8px 8px 0;padding:14px 16px;font-size:15px}
+.caveats b{display:block;font-size:16px;margin-bottom:4px}
+footer.band{color:var(--mute);font-size:14px;padding-block:24px}
+</style>
+<section class="band" id="caveats" style="border-bottom:0">
+  <div class="wrap">
+    <h2>작업 전에 확인할 것</h2>
+    <div class="caveats">
+      <div><b>원본 테스트 씬에 그리지 않기</b>'테스트 씬 생성' 메뉴는 씬을 새로 만들고, Play 때 자동 세팅이 카메라 룸을 다시 만들 수 있음 → Save As한 새 씬에서 작업</div>
+      <div><b>타일이 1칸에 꽉 차는지</b>타일이 1m 칸보다 크거나 작으면 Square 스프라이트의 Pixels Per Unit을 이미지 가로 픽셀 수와 같게 맞춤</div>
+      <div><b>레이어 · 카메라</b>레이어는 Default 그대로(플레이어가 Default 충돌 마스크를 씀). 기존 테스트 룸의 카메라 영역 밖에서는 카메라가 제한 없이 따라옴</div>
+    </div>
+  </div>
+</section>
+<footer class="band"><div class="wrap">기준 문서: 맵 배치 시스템 기획 v0.2 (3-1 타입 타일) · 캐릭터 조작 · 화면구성 사양 v1.9</div></footer>
+
+<script>
+{
+  const map = [
+    "GGGGGGGGGGGGGGNN",
+    "G.............NN",
+    "G.............NN",
+    "G.............NN",
+    "G.............NN",
+    "G..GG....OOO..NN",
+    "G.............NN",
+    "G.....HHH.....NN",
+    "GGGGGGGGGGGGGGGG"
+  ];
+  const fill = {G:"var(--tG)",N:"var(--tN)",O:"var(--tO)",H:"var(--tH)"};
+  const T = 100;
+  const tiles = document.getElementById("tiles");
+  const grid = document.getElementById("grid");
+  if (tiles && grid) {
+    let g = "";
+    for (let x = 1; x < 16; x++) g += `<line x1="${x*T}" y1="0" x2="${x*T}" y2="900"/>`;
+    for (let y = 1; y < 9; y++) g += `<line x1="0" y1="${y*T}" x2="1600" y2="${y*T}"/>`;
+    grid.innerHTML = g;
+    tiles.innerHTML = map.map((row, y) => row.split("").map((c, x) => fill[c]
+      ? `<rect x="${x*T+1}" y="${y*T+1}" width="${T-2}" height="${T-2}" fill="${fill[c]}"/>`
+      : "").join("")).join("");
+  }
+}
+</script>
+</body>
+</html>

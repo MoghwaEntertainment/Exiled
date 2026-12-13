@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exiled · 개발 문서</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163139;background:#f7f7f2;font:16px/1.65 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}header{background:#112a32;color:#f9f8ee;border-top:4px solid #f6ce83}main,header div{width:min(1100px,92%);margin:auto}header div{padding:24px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}small{letter-spacing:.18em;color:#f6ce83;font:700 15px Consolas,monospace}h1,h2,h3,p{margin:0}h1{font-size:29px}h2{margin:25px 0 12px;font-size:22px}h3{font-size:17px}a{color:#0d6057;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#a15d17}header a{color:#f6ce83}main{padding-bottom:60px}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}article,details{background:white;border:1px solid #d4dfda;border-radius:12px;overflow:hidden}article div,details{padding:16px 20px}img{display:block;width:100%;height:auto}p{margin:6px 0 12px;color:#51676d;font-size:15px}nav{display:flex;gap:9px 18px;flex-wrap:wrap}nav a{font-weight:600}.button{background:#105d58;padding:7px 14px;color:white;border-radius:6px;text-decoration:none}.button:hover{background:#203c44;color:white}summary{cursor:pointer;font-weight:700}details{margin:12px 0}details a{display:block;margin:6px 0}code{overflow-wrap:anywhere}span{color:#9e5d1c;font-size:14px;margin-left:12px}@media(max-width:720px){section{grid-template-columns:1fr}article div{padding:14px}}
+</style>
+<header><div><h1><small>EXILED</small>　개발 문서</h1><nav><a href="ResourceSpec.html">4K 제작 규격서</a><a href="#plan">기획서</a></nav></div></header>
+<main>
+<h2>검 캐릭터 · Sword45 <span>제작본 · 2026.12.13</span></h2>
+<section>
+<article><a href="Sword45/index.html"><img src="Sword45/poses.png" alt="대기부터 벽 점프까지 여섯 동작"></a><div><h3>이동 6종</h3><p>대기 · 걷기 · 대시 · 달리기 · 벽타기 · 벽 점프</p><nav><a href="Sword45/index.html">동작실 열기</a><a href="Sword45/index.html#wall">벽타기</a><a href="Sword45/Movement.gif">이동 GIF</a></nav></div></article>
+<article><a href="Sword45/index.html#skills"><img src="Sword45/Skills.png" alt="검 스킬별 대표 자세"></a><div><h3>검 스킬 9개 클립</h3><p>파고베기 · 연환참 3타 · 흘려베기와 성공 및 실패 · 슈퍼 점프 준비와 상승</p><nav><a href="Sword45/index.html#skills">연속 동작과 단계별 재생</a><a href="Sword45/Skills.gif">스킬 GIF</a></nav></div></article>
+</section>
+<h2>원화와 Unity 파일</h2><p>동작실과 원화는 Docs 폴더만 복사해도 열립니다. 아래 프로젝트 원본 경로는 Unity 폴더에서 열 때 사용할 수 있습니다.</p>
+<section><article><div><h3>원화와 분절 파츠</h3><p>몸은 시트에서 가져오고 투구는 별도 원화를 씁니다. 최종 조합은 분절 파츠에서 볼 수 있습니다.</p>
+<nav><a href="Sword45/Source/original_20261213_parts_sun.png">몸 원화 시트</a><a href="Sword45/Source/original_20261213_visor.png">최종 투구</a><a href="Sword45/parts.png">파츠 21개 한눈에 보기</a><a href="Sword45/Parts/">개별 PNG</a></nav></div></article>
+<article><div><h3>Unity · 검 45도</h3><p>Unity에서 <b>Exiled → 검 45도 → 미리보기</b>를 선택하세요. 제작본의 동작을 따로 확인할 수 있습니다. 게임 연결 상태는 현재 프로젝트에서 확인하세요.</p><nav><a class="button" download href="Sword45/Sword45_Unity_20261213.zip">Unity 파일과 원본 ZIP</a><a href="Sword45/index.html#catalog">클립별 파일명과 재생 시간</a></nav></div></article></section>
+<details><summary>프로젝트 원본 경로와 재생성 방법</summary>
+<p>ZIP은 2026년 12월 13일에 따로 보관한 검 캐릭터 제작본입니다. 실제 플레이어 연결 작업과 프로젝트 전체는 포함하지 않습니다. 저장 시각과 파일별 해시는 ZIP의 Sword45_README.txt와 SHA256SUMS.txt에서 확인할 수 있습니다. Unity 참조를 유지하기 위해 작업 원본과 .meta는 아래 위치에 두었습니다. 같은 프로젝트의 Assets 안에 압축을 다시 풀면 GUID가 중복될 수 있습니다.</p>
+<a href="../Assets/Art/Player/Sword45/">프리팹 · 컨트롤러 · rig.json · 파츠</a>
+<a href="../Assets/Art/Player/Sword45/Anim/">Unity 애니메이션 15개</a>
+<a href="../ArtSource/Player/Rig/Sword45/">이전 시안과 원화</a>
+<a href="../Tools/ArtPipeline/Sword45/">생성 스크립트</a>
+<a href="ResourceSpec.html#rig">리그 재생성 절차</a></details>
+<h2>맵과 리소스</h2>
+<nav><a href="ExcelMap.html">엑셀 맵 설명서</a><a href="Depth/index.html">지형과 레이어</a><a href="CottonTrial/index.html">목화밭 테스트</a><a href="CottonNight.png">목화밭 배경</a><a href="리소스-파일-규칙.md">리소스 파일 규칙</a></nav>
+<h2 id="plan">기획서 · Plan</h2>
+<section><article><div><h3>주차별 PDF</h3>
+<p><a href="Plan/1주차_화면_캐릭터 기능.pdf">1주차 · 화면과 캐릭터</a><br><a href="Plan/2주차_카메라_기획서.pdf">2주차 · 카메라</a><br><a href="Plan/3주차_일시정지_인벤토리_기획서.pdf">3주차 · 일시정지와 인벤토리</a><br><a href="Plan/4주차_무기_시스템_기획서.pdf">4주차 · 무기 시스템</a></p></div></article>
+<article><div><h3>시스템별 기획</h3><p><a href="Plan/맵 배치 시스템.html">맵 배치</a><br><a href="Plan/그레이박스 타일맵 세팅.html">그레이박스 타일맵</a><br><a href="Plan/몬스터 소환 · 테스트 시스템.html">몬스터 소환과 테스트</a><br><a href="Plan/무기_시스템_기획_종합.html">무기 시스템 종합</a><br><a href="Plan/기획 요소 · 작업 툴.html">기획 요소와 작업 도구</a></p></div></article></section>
+</main></html>

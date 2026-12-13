@@ -65,7 +65,7 @@ namespace Exiled
                 var table = Resources.Load<LocalizeTable>(LocalizeTable.ResourcePath);
                 if (table == null)
                 {
-                    Debug.LogWarning("[Exiled] Resources/" + LocalizeTable.ResourcePath + " 가 없어 기본 한국어로 표시합니다. (메뉴 Exiled > 테이블 → 게임 반영 (아이템 · 어빌리티 · 로컬))");
+                    Debug.LogWarning("[Exiled] Resources/" + LocalizeTable.ResourcePath + " 가 없어 기본 한국어로 표시합니다. (메뉴 Exiled > 테이블 → 게임 반영 (전체))");
                     return map;
                 }
                 foreach (LocalizeTable.Row row in table.rows)

@@ -6,11 +6,12 @@ namespace Exiled
 {
     /// <summary>
     /// 몬스터 기록 · 표시 (테스트용).
-    ///   기록: 받은 피해 · 타수 · 초당 피해(최근 5초) · 스태거 게이지(Stagger_Endurance 마다 무너짐 +1) · 출혈 게이지(Bleed_Threshold 마다 발동 +1)
-    ///         체력 · 경직 · 출혈 피해는 아직 없다 — 숫자만 쌓는다
+    ///   기록: 받은 피해 · 타수 · 초당 피해(최근 5초) · 막은 타수 · 갑옷이 깎은 피해 · 스태거 게이지(Stagger_Endurance 마다 무너짐 +1) · 출혈 게이지(Bleed_Threshold 마다 발동 +1)
+    ///         체력 · 출혈 피해는 아직 없다 — 숫자만 쌓는다
     ///   머리 위 글: 디버그 모드(`) 또는 몬스터 소환 패널(F10)이 켜져 있을 때 — 이름 · 모드 · 상태 · 스킬 단계 · 예고 막대 · 기록
     ///   도형: 디버그 모드에서만 — 시야(앞 반원 · 뒤 반원 / 전투 중 해제 거리 원), 시야 세 줄(초록 = 통과 · 빨강 = 막힘),
-    ///         이동 한계(노랑 = 느려지는 거리, 빨강 = 최대 거리), 마지막으로 본 위치(수색), 공격 판정(예고 = 주황 테두리, 판정 = 빨강)
+    ///         이동 한계(노랑 = 느려지는 거리, 빨강 = 최대 거리), 마지막으로 본 위치(수색), 공격 판정(예고 = 주황 테두리, 판정 = 빨강, BOTH 는 양쪽),
+    ///         급강하 목표 지점, 엄폐물 위치
     /// 화면 그리기는 IMGUI 라 셰이더 · 머티리얼이 필요 없다.
     /// </summary>
     public partial class Enemy
@@ -19,6 +20,8 @@ namespace Exiled
 
         public float DamageTotal { get; private set; }
         public int HitsTaken { get; private set; }
+        public int HitsBlocked { get; private set; }
+        public float ArmorAbsorbed { get; private set; }
         public float StaggerGauge { get; private set; }
         public int StaggerBreaks { get; private set; }
         public float BleedGauge { get; private set; }
@@ -27,6 +30,8 @@ namespace Exiled
 
         readonly Queue<Vector2> recentDamage = new Queue<Vector2>(); // x = 시각, y = 피해
         readonly StringBuilder label = new StringBuilder();
+        readonly List<SkillTable.Row> labelSkills = new List<SkillTable.Row>();
+        readonly List<int> labelWeights = new List<int>();
         static GUIStyle labelStyle;
 
         /// <summary>최근 5초 초당 피해</summary>
@@ -41,11 +46,16 @@ namespace Exiled
             }
         }
 
-        void RecordHit(in HitInfo hit, float damage, float stagger)
+        void RecordHit(in HitInfo hit, float damage, float stagger, bool blocked, float armorCut)
         {
-            DamageTotal += damage;
-            HitsTaken++;
-            recentDamage.Enqueue(new Vector2(Time.time, damage));
+            if (blocked) HitsBlocked++;
+            else
+            {
+                DamageTotal += damage;
+                HitsTaken++;
+                ArmorAbsorbed += armorCut;
+                recentDamage.Enqueue(new Vector2(Time.time, damage));
+            }
             while (recentDamage.Count > 0 && Time.time - recentDamage.Peek().x > DpsWindow) recentDamage.Dequeue();
 
             StaggerGauge += stagger;
@@ -58,7 +68,8 @@ namespace Exiled
             if (threshold > 0f)
                 while (BleedGauge >= threshold) { BleedGauge -= threshold; BleedProcs++; }
 
-            LastHitText = $"{hit.weapon} {damage:0.##} (스태거 {stagger:0.##}, 출혈 {hit.bleed:0.##})";
+            LastHitText = blocked ? $"{hit.weapon} 막음 (스태거 {stagger:0.##})"
+                : $"{hit.weapon} {damage:0.##} (스태거 {stagger:0.##}, 출혈 {hit.bleed:0.##}{(armorCut > 0f ? $", 갑옷 -{armorCut:0.##}" : "")})";
         }
 
         /// <summary>기록 초기화 (소환 패널)</summary>
@@ -66,6 +77,8 @@ namespace Exiled
         {
             DamageTotal = 0f;
             HitsTaken = 0;
+            HitsBlocked = 0;
+            ArmorAbsorbed = 0f;
             StaggerGauge = 0f;
             StaggerBreaks = 0;
             BleedGauge = 0f;
@@ -91,8 +104,10 @@ namespace Exiled
                     default: c = baseColor; break;
                 }
             }
-            if (localTime < parriedUntil) c = new Color(0.62f, 0.32f, 0.82f);
+            if (IsBroken) c = new Color(0.3f, 0.3f, 0.34f);
+            else if (localTime < parriedUntil) c = new Color(0.62f, 0.32f, 0.82f);
             else if (ArmorActive) c = Color.Lerp(c, new Color(0.55f, 0.35f, 0.9f), 0.55f);
+            else if (Guarding) c = Color.Lerp(c, new Color(0.35f, 0.75f, 1f), 0.5f);
             return c;
         }
 
@@ -118,12 +133,19 @@ namespace Exiled
             }
         }
 
-        static string PhaseName(CastPhase p)
+        string PhaseName(CastPhase p)
         {
             switch (p)
             {
-                case CastPhase.Windup: return "예고";
-                case CastPhase.Active: return "판정";
+                case CastPhase.Move: return Casting != null && Casting.pattern == SkillPattern.CoverPeek ? "엄폐에서 나옴" : "물러남";
+                case CastPhase.Windup: return Guarding ? "방어" : "예고";
+                case CastPhase.Active:
+                    if (Casting != null && Casting.HasProjectile) return "발사";
+                    if (Casting != null && Casting.moveType == SkillMoveType.Dive) return "급강하";
+                    if (Casting != null && (Casting.moveType == SkillMoveType.Dash || Casting.moveType == SkillMoveType.DashThrough)) return "돌진";
+                    return Casting != null && Casting.pattern == SkillPattern.GuardCounter ? "반격" : "판정";
+                case CastPhase.Back: return "엄폐 복귀";
+                case CastPhase.Rest: return "휴식";
                 default: return "후딜";
             }
         }
@@ -149,19 +171,31 @@ namespace Exiled
             Vector2 top = new Vector2(sp.x, Screen.height - sp.y);
 
             label.Clear();
+            if (MonsterTestPanel.Visible && MonsterTestPanel.Selected == this) label.Append("▶ ");
             label.Append(Data.Label).Append(" · ").Append(ModeName(mode));
             if (mode != MonsterAiMode.Dummy) label.Append(" · ").Append(StateName(State));
             if (State == EnemyState.Search || State == EnemyState.Alert) label.Append($" {StateTimeLeft:0.0}초");
-            if (localTime < parriedUntil) label.Append(" · 흘려베기 당함");
+            if (IsBroken) label.Append($" · 무너짐 {BrokenLeft:0.0}초");
+            else if (localTime < parriedUntil) label.Append(" · 흘려베기 당함");
+            if (Hidden) label.Append(" · 엄폐 중");
             label.Append('\n');
             if (Casting != null)
             {
                 label.Append(Casting.index).Append(' ').Append(PhaseName(Phase));
-                if (Casting.repeatCount > 1) label.Append($" ({Casting.repeatCount - RepeatLeft + 1}/{Casting.repeatCount})");
+                if (Casting.repeatCount > 1 && Phase != CastPhase.Rest) label.Append($" ({Casting.repeatCount - RepeatLeft + 1}/{Casting.repeatCount})");
+                if (Phase == CastPhase.Rest) label.Append($" {Mathf.Max(0f, Casting.restTime - PhaseElapsed):0.0}초");
                 if (ArmorActive) label.Append(" · 슈퍼아머");
                 label.Append('\n');
             }
-            label.Append($"피해 {DamageTotal:0.##} · {HitsTaken}타 · 초당 {Dps:0.##}\n");
+            else if (mode != MonsterAiMode.Dummy && !IsBroken)
+            {
+                CollectSkills(labelSkills, labelWeights);
+                if (labelSkills.Count == 0) label.Append("쓸 스킬 없음 (무브셋 · SKILL 반영 확인)\n");
+            }
+            label.Append($"피해 {DamageTotal:0.##} · {HitsTaken}타 · 초당 {Dps:0.##}");
+            if (HitsBlocked > 0) label.Append($" · 막음 {HitsBlocked}");
+            label.Append('\n');
+            if (Data.armor > 0f) label.Append(ArmorIntact ? $"갑옷 {Data.armor:0.##} (깎은 피해 {ArmorAbsorbed:0.##})\n" : "갑옷 파괴\n");
             label.Append($"스태거 {StaggerGauge:0.#}/{Data.staggerEndurance:0.#} (무너짐 {StaggerBreaks}) · 출혈 {BleedGauge:0.#}/{Data.bleedThreshold:0.#} (발동 {BleedProcs})");
             if (mode != MonsterAiMode.Dummy) label.Append($"\n플레이어 적중 {PlayerHits} · 흘려베기 당함 {TimesParried}");
 
@@ -178,7 +212,7 @@ namespace Exiled
 
             if (Casting != null && Phase == CastPhase.Windup && Casting.hitTime > 0f)
             {
-                float t = Mathf.Clamp01((localTime - phaseStart) / Casting.hitTime);
+                float t = Mathf.Clamp01(PhaseElapsed / Casting.hitTime);
                 var bar = new Rect(top.x - 30f, top.y + 4f, 60f, 5f);
                 DrawRect(bar, new Color(0f, 0f, 0f, 0.6f));
                 Color fill = Casting.parryType == SkillParryType.Unblockable ? new Color(0.95f, 0.25f, 0.2f) : new Color(1f, 0.8f, 0.25f);
@@ -222,13 +256,15 @@ namespace Exiled
                 }
             }
 
-            if (Casting != null && Casting.size.x > 0f && Casting.size.y > 0f)
+            if (Casting != null && Casting.size.x > 0f && Casting.size.y > 0f && Phase != CastPhase.Rest)
             {
                 Color c = Phase == CastPhase.Active ? new Color(1f, 0.2f, 0.15f, 0.95f)
                         : Phase == CastPhase.Windup ? new Color(1f, 0.6f, 0.2f, 0.6f) : new Color(1f, 1f, 1f, 0.2f);
-                Box(cam, HitboxCenter(), Casting.size, c);
+                for (int s = 0; s < HitboxSides; s++) Box(cam, HitboxCenter(s == 0 ? Facing : -Facing), Casting.size, c);
                 if (Casting.hitOrigin == SkillHitOrigin.Target) Cross(cam, castTarget, 0.5f, c);
+                if (Casting.moveType == SkillMoveType.Dive && Phase == CastPhase.Windup) Cross(cam, castTarget, 0.5f, c);
             }
+            if (cover != null && !cover.Broken) Cross(cam, new Vector2(cover.X, Feet.y), 0.25f, new Color(0.7f, 0.7f, 0.75f, 0.9f));
         }
 
         // ───────────────────────── IMGUI 선 그리기 ─────────────────────────

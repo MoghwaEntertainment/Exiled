@@ -757,16 +757,78 @@ MonoBehaviour:
     parryType: 0
     repeatCount: 1
     vfx: 
+  - index: MON_RUSH
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uADFC\uC811 \uC815\uC9C0\uD615 \uB3CC\uC9C4: \uAE34 \uC608\uACE0 \u2192 \uD50C\uB808\uC774\uC5B4 \uBC29\uD5A5 \uB3CC\uC9C4 \u2192 \uADFC\uCC98\uC5D0\uC11C \uBA48\uCD94\uACE0 \uAE34 \uACBD\uC9C1. \uB9DD\uCE58 \uC720\uB9AC (\uC815\uC9C0 \uC704\uCE58\uB97C \uC77D\uACE0 \uCC28\uC9C0 \xB7 \uBD84\uC1C4\uACA9)"
+    hitTime: 0.8
+    activeTime: 0
+    hitInterval: 0
+    cooldown: 1.5
+    inputWindow: 0
+    lagTime: 1.4
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0.6, y: 0.75}
+    size: {x: 1.2, y: 1.4}
+    moveDistance: 8
+    moveSpeed: 12
+    effectiveRange: 8
+    projectileId: 
+    damageType: NONE
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 1
+    hitOrigin: 0
+    parryType: 1
+    repeatCount: 1
+    vfx: Enemy_Charge_Trail
+  - index: MON_PIERCE_RUSH
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uAD00\uD1B5 \uD6C4 \uC774\uD0C8\uD615 \uB3CC\uC9C4: \uD50C\uB808\uC774\uC5B4\uB97C \uC9C0\uB098\uCCD0 \uBA40\uB9AC\uC11C \uC9E7\uAC8C \uC815\uC9C0 \u2192 \uC7AC\uB3CC\uC9C4 3\uD68C \u2192 \uAE34 \uC815\uC9C0. \uB9DD\uCE58 \uBD88\uB9AC (\uAE34 \uC815\uC9C0 \u2192 \uB9DD\uCE58 \uCC28\uC9C0)"
+    hitTime: 0.5
+    activeTime: 0
+    hitInterval: 0
+    cooldown: 2
+    inputWindow: 0
+    lagTime: 0.35
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0.6, y: 0.75}
+    size: {x: 1.2, y: 1.4}
+    moveDistance: 11
+    moveSpeed: 15
+    effectiveRange: 9
+    projectileId: 
+    damageType: NONE
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 2
+    hitOrigin: 0
+    parryType: 1
+    repeatCount: 3
+    vfx: Enemy_Charge_Trail
   - index: MON_JAB
     skillType: MONSTER_ATK
     weaponType: NONE
-    memo: "\uC9E7\uC740 \uACAC\uC81C \uBC18\uBCF5: \uB2E8\uD0C0 3\uD68C \u2192 \uAE34 \uD734\uC2DD. \uAC80 \uC720\uB9AC / \uB9DD\uCE58 \uBD88\uB9AC (\uAE34 \uD734\uC2DD \u2192 \uB9DD\uCE58)"
+    memo: "\uC9E7\uC740 \uACAC\uC81C \uBC18\uBCF5: \uBE60\uB978 \uB2E8\uD0C0 \xB7 \uC9E7\uC740 \uBE48\uD2C8 3\uD68C \u2192 \uAE34 \uD734\uC2DD. \uAC80 \uC720\uB9AC / \uB9DD\uCE58 \uBD88\uB9AC (\uAE34 \uD734\uC2DD \u2192 \uB9DD\uCE58)"
     hitTime: 0.35
     activeTime: 0.1
     hitInterval: 0
-    cooldown: 1.8
+    cooldown: 0.5
     inputWindow: 0
-    lagTime: 0.25
+    lagTime: 0.3
     armorStart: 0
     armorEnd: 0
     offset: {x: 0.9, y: 0.75}
@@ -791,13 +853,13 @@ MonoBehaviour:
   - index: MON_FLURRY
     skillType: MONSTER_ATK
     weaponType: NONE
-    memo: "\uACE0\uC815 \uC704\uCE58 \uC5F0\uC18D \uACF5\uACA9: \uC81C\uC790\uB9AC \uC5F0\uD0C0 \u2192 \uB9C8\uC9C0\uB9C9 \uB4A4 \uAE34 \uACBD\uC9C1. \uCC3D \uC720\uB9AC"
+    memo: "\uACE0\uC815 \uC704\uCE58 \uC5F0\uC18D \uACF5\uACA9: \uC81C\uC790\uB9AC\uC5D0\uC11C \uC804\uBC29 \uC5F0\uD0C0 \u2192 \uB9C8\uC9C0\uB9C9 \uACF5\uACA9 \uB4A4 \uAE34 \uACBD\uC9C1. \uCC3D \uC720\uB9AC (\uBC94\uC704 \uBC16\uC5D0\uC11C \uC5F0\uC18D \uD0C0\uACA9)"
     hitTime: 0.5
     activeTime: 1.2
     hitInterval: 0.3
     cooldown: 1
     inputWindow: 0
-    lagTime: 1.2
+    lagTime: 1.5
     armorStart: 0
     armorEnd: 0
     offset: {x: 1, y: 0.75}
@@ -822,15 +884,15 @@ MonoBehaviour:
   - index: MON_HEAVY
     skillType: MONSTER_ATK
     weaponType: NONE
-    memo: "\uC288\uD37C\uC544\uBA38 \uAC15\uACF5: \uAE34 \uC608\uACE0 \xB7 \uC608\uACE0\uBD80\uD130 \uD310\uC815\uAE4C\uC9C0 \uC288\uD37C\uC544\uBA38 \u2192 \uAC15\uACF5 \uD6C4\uB51C. \uB9DD\uCE58 \uC720\uB9AC / \uAC80 \uBD88\uB9AC (\uD6C4\uB51C \u2192 \uAC80 \uC5F0\uD658\uCC38)"
-    hitTime: 0.9
+    memo: "\uC288\uD37C\uC544\uBA38 \uAC15\uACF5: \uAE34 \uC120\uB51C, \uB9DE\uC544\uB3C4 \uB04A\uAE30\uC9C0 \uC54A\uC74C \u2192 \uAC15\uACF5 \uD6C4\uB51C. \uB9DD\uCE58 \uC720\uB9AC (\uC2A4\uD0DC\uAC70\uB85C \uBB34\uB108\uB728\uB824 \uCDE8\uC18C) / \uAC80 \uBD88\uB9AC (\uD6C4\uB51C \u2192 \uC5F0\uD658\uCC38)"
+    hitTime: 1
     activeTime: 0.15
     hitInterval: 0
     cooldown: 2
     inputWindow: 0
-    lagTime: 0.9
+    lagTime: 1
     armorStart: 0
-    armorEnd: 1.05
+    armorEnd: 1.15
     offset: {x: 1.2, y: 0.9}
     size: {x: 2.2, y: 1.8}
     moveDistance: 0
@@ -850,22 +912,84 @@ MonoBehaviour:
     parryType: 1
     repeatCount: 1
     vfx: Enemy_Slash_Heavy
-  - index: MON_RUSH
+  - index: MON_GRAB
     skillType: MONSTER_ATK
     weaponType: NONE
-    memo: "\uADFC\uC811 \uC815\uC9C0\uD615 \uB3CC\uC9C4: \uC608\uACE0 \u2192 \uB3CC\uC9C4 \u2192 \uD50C\uB808\uC774\uC5B4 \uC55E\uC5D0\uC11C \uBA48\uCDA4 \u2192 \uAE34 \uACBD\uC9C1. \uB9DD\uCE58 \uC720\uB9AC. \uB3CC\uC9C4\uD558\uB294 \uB3D9\uC548 \uD310\uC815 \uC720\uC9C0"
-    hitTime: 0.5
-    activeTime: 0
+    memo: "\uC7A1\uAE30: \uADFC\uC811 \uBC94\uC704, \uD758\uB824\uBCA0\uAE30 \uBD88\uAC00. \uC7A1\uD788\uBA74 \uBD99\uC7A1\uD78C \uB4A4 \uB358\uC838\uC9D0, \uBE57\uB098\uAC00\uBA74 \uAE34 \uD6C4\uB51C. \uCC3D \uC720\uB9AC / \uAC80 \uBD88\uB9AC (\uD6C4\uB51C \u2192 \uAC80)"
+    hitTime: 0.6
+    activeTime: 0.2
     hitInterval: 0
-    cooldown: 1.5
+    cooldown: 2.5
     inputWindow: 0
-    lagTime: 1.2
+    lagTime: 1.4
     armorStart: 0
     armorEnd: 0
-    offset: {x: 0.6, y: 0.75}
-    size: {x: 1.2, y: 1.4}
-    moveDistance: 7
-    moveSpeed: 12
+    offset: {x: 1, y: 0.75}
+    size: {x: 1.4, y: 1.2}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 1.8
+    projectileId: 
+    damageType: NONE
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 2
+    repeatCount: 1
+    vfx: Enemy_Grab
+  - index: MON_RETREAT_SHOT
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uC8FC\uAE30\uC801 \uD6C4\uD1F4 \uC0AC\uACA9: \uC811\uADFC\uD558\uBA74 \uD6C4\uD1F4 \u2192 \uBC1C\uC0AC \uC900\uBE44 \u2192 \uD22C\uC0AC\uCCB4, 3\uBC88 \uC3DC \uB4A4 \uAE34 \uC7AC\uC7A5\uC804. \uCC3D \uC720\uB9AC / \uB9DD\uCE58 \uBD88\uB9AC (\uC7AC\uC7A5\uC804 \u2192 \uB9DD\uCE58)"
+    hitTime: 0.45
+    activeTime: 0
+    hitInterval: 0
+    cooldown: 1
+    inputWindow: 0
+    lagTime: 0.3
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0, y: 0}
+    size: {x: 0, y: 0}
+    moveDistance: 3
+    moveSpeed: 6
+    effectiveRange: 9
+    projectileId: PROJ_BOLT
+    damageType: NONE
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 3
+    hitOrigin: 0
+    parryType: 3
+    repeatCount: 3
+    vfx: Enemy_Shot_Muzzle
+  - index: MON_ZONE
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uC911\uAC70\uB9AC \uC555\uBC15 \uD6C4 \uADFC\uC811 \uBE48\uD2C8: \uC911 \xB7 \uC6D0\uAC70\uB9AC \uAD6C\uAC04(\uC591\uCABD 3~7m)\uC744 \uB0B4\uB824\uCE68, \uBAB8 \uADFC\uCC98\uB294 \uC548\uC804 \u2192 \uC7A0\uC2DC \uC815\uC9C0. \uAC80 \uC720\uB9AC / \uCC3D \uBD88\uB9AC (\uC815\uC9C0 \u2192 \uCC3D \uC9D1\uC911\uC5F0\uACA9)"
+    hitTime: 0.7
+    activeTime: 0.15
+    hitInterval: 0
+    cooldown: 1
+    inputWindow: 0
+    lagTime: 0.4
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 5, y: 1.5}
+    size: {x: 4, y: 3}
+    moveDistance: 0
+    moveSpeed: 0
     effectiveRange: 7
     projectileId: 
     damageType: NONE
@@ -876,14 +1000,324 @@ MonoBehaviour:
     breakDamageRate: 1
     flyingStaggerRate: 1
     fpGain: 0
-    moveType: 1
+    moveType: 0
+    hitOrigin: 0
+    parryType: 2
+    repeatCount: 3
+    vfx: Enemy_Area
+  - index: MON_ORB
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uB290\uB9B0 \uB300\uD615 \uD22C\uC0AC\uCCB4: \uD06C\uACE0 \uB290\uB9B0 \uAD6C, \uD758\uB824\uBCA0\uAE30 \uBD88\uAC00. \uB9DD\uCE58\uB85C \uB418\uBC1B\uC544\uCE58\uBA74 \uD070 \uC2A4\uD0DC\uAC70. \uB9DD\uCE58 \uC720\uB9AC / \uAC80 \uBD88\uB9AC (\uAC04\uACA9 \u2192 \uAC80 \uC811\uADFC)"
+    hitTime: 0.8
+    activeTime: 0
+    hitInterval: 0
+    cooldown: 3.5
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0, y: 0}
+    size: {x: 0, y: 0}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 10
+    projectileId: PROJ_ORB
+    damageType: NONE
+    motionValue: 2
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 2
+    repeatCount: 1
+    vfx: Enemy_Shot_Muzzle
+  - index: MON_PEEK
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uC5C4\uD3D0 \uD6C4 \uC9E7\uC740 \uB178\uCD9C \uC0AC\uACA9: \uC5C4\uD3D0 \u2192 \uC7A0\uAE50 \uB098\uC640\uC11C \uC0AC\uACA9 \u2192 \uB2E4\uC2DC \uC5C4\uD3D0. \uB9DD\uCE58 \uC720\uB9AC (\uC5C4\uD3D0\uBB3C\uC9F8 \uD30C\uC1C4) / \uCC3D \uBD88\uB9AC"
+    hitTime: 0.35
+    activeTime: 0
+    hitInterval: 0
+    cooldown: 1.6
+    inputWindow: 0
+    lagTime: 0.35
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0, y: 0}
+    size: {x: 0, y: 0}
+    moveDistance: 1.8
+    moveSpeed: 6
+    effectiveRange: 11
+    projectileId: PROJ_BOLT
+    damageType: NONE
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 3
+    repeatCount: 1
+    vfx: Enemy_Shot_Muzzle
+  - index: MON_DIVE
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uCC29\uC9C0\uD615 \uAE09\uAC15\uD558: \uACF5\uC911\uC5D0\uC11C \uC870\uC900 \u2192 \uAE09\uAC15\uD558 \u2192 \uC9C0\uBA74\uC5D0 \uBC15\uD600 \uAE34 \uACBD\uC9C1. \uB9DD\uCE58 \uC720\uB9AC (\uCC29\uC9C0 \uC9C0\uC810 \xB7 \uC2DC\uC810\uC744 \uC77D\uACE0 \uAC15\uD0C0)"
+    hitTime: 0.8
+    activeTime: 0
+    hitInterval: 0
+    cooldown: 1.5
+    inputWindow: 0
+    lagTime: 1.6
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0, y: 0.6}
+    size: {x: 1.4, y: 1.3}
+    moveDistance: 0
+    moveSpeed: 16
+    effectiveRange: 8
+    projectileId: 
+    damageType: NONE
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 4
     hitOrigin: 0
     parryType: 1
     repeatCount: 1
-    vfx: Enemy_Charge_Trail
+    vfx: Enemy_Dive_Trail
+  - index: MON_HOVER_DROP
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uACE0\uACF5 \uC815\uC9C0 + \uC544\uB798\uB85C \uACF5\uACA9: \uB192\uC774 \uB5A0\uC11C \uC544\uB798\uB85C 3\uD68C \uACF5\uACA9 \u2192 \uC8FC\uAE30\uC801\uC73C\uB85C \uB0AE\uAC8C \uB0B4\uB824\uC634. \uCC3D \uC720\uB9AC / \uB9DD\uCE58 \uBD88\uB9AC (\uB0AE\uAC8C \uD558\uAC15 \u2192 \uC62C\uB824\uAE68\uAE30)"
+    hitTime: 0.6
+    activeTime: 0.2
+    hitInterval: 0
+    cooldown: 1
+    inputWindow: 0
+    lagTime: 0.5
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0, y: -3.2}
+    size: {x: 1.6, y: 6}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 1.5
+    projectileId: 
+    damageType: NONE
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 1
+    repeatCount: 3
+    vfx: Enemy_Thrust
+  - index: MON_MARK
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uCD94\uC801\uD615 \uC9C0\uC5F0 \uD3ED\uBC1C: \uD50C\uB808\uC774\uC5B4 \uBC1C\uBC11 \uD45C\uC2DC \u2192 \uC7A0\uC2DC \uD6C4 \uD3ED\uBC1C, 4\uBC88 \uBC18\uBCF5 \u2192 \uC885\uB8CC \uD6C4 \uD734\uC2DD. \uAC80 \uC720\uB9AC / \uB9DD\uCE58 \uBD88\uB9AC (\uD734\uC2DD \u2192 \uB9DD\uCE58)"
+    hitTime: 0.9
+    activeTime: 0.15
+    hitInterval: 0
+    cooldown: 1
+    inputWindow: 0
+    lagTime: 0.15
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0, y: 1}
+    size: {x: 2.2, y: 2}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 10
+    projectileId: 
+    damageType: NONE
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 1
+    parryType: 2
+    repeatCount: 4
+    vfx: Enemy_Explosion
+  - index: MON_GUARD
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uC804\uBC29 \uBC29\uC5B4 \uD6C4 \uBC18\uACA9: \uC55E\uCABD \uACF5\uACA9\uC744 \uB9C9\uB2E4\uAC00 \uC811\uADFC \xB7 \uC815\uBA74 \uACF5\uACA9\uC5D0 \uBC18\uACA9 \u2192 \uBE57\uB098\uAC00\uBA74 \uCE21\uD6C4\uBA74 \uB178\uCD9C. \uAC80 \uC720\uB9AC / \uCC3D \uBD88\uB9AC (\uB178\uCD9C \u2192 \uCC3D \uC9D1\uC911\uC5F0\uACA9)"
+    hitTime: 3
+    activeTime: 0.15
+    hitInterval: 0
+    cooldown: 0.6
+    inputWindow: 0
+    lagTime: 1.4
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1.1, y: 0.8}
+    size: {x: 2, y: 1.4}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 3.5
+    projectileId: 
+    damageType: NONE
+    motionValue: 1.5
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 1
+    repeatCount: 1
+    vfx: Enemy_Counter
+  - index: MON_ARMOR_SWING
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uAC11\uC637: \uD0C0\uACA9\uB9C8\uB2E4 \uACE0\uC815 \uD53C\uD574 \uAC10\uC0B0(MONSTER Armor), \uC2A4\uD0DC\uAC70\uB85C \uBB34\uB108\uC9C0\uBA74 \uAC11\uC637 \uD30C\uAD34. \uB9DD\uCE58 \uC720\uB9AC / \uCC3D \uBD88\uB9AC (\uAC11\uC637 \uD30C\uAD34 \u2192 \uCC3D). \uACF5\uACA9\uC740 \uBCF4\uD1B5 \uD718\uB450\uB974\uAE30"
+    hitTime: 0.6
+    activeTime: 0.15
+    hitInterval: 0
+    cooldown: 1.2
+    inputWindow: 0
+    lagTime: 0.7
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1, y: 0.8}
+    size: {x: 1.8, y: 1.4}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 1.9
+    projectileId: 
+    damageType: NONE
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 1
+    repeatCount: 1
+    vfx: Enemy_Slash
+  - index: MON_CHARGE_BLAST
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uD638\uC704 \uB4A4 \uC900\uBE44 \uACF5\uACA9: \uC55E\uC758 \uC801\uB4E4\uC774 \uB9C9\uB294 \uB3D9\uC548 \uB4A4\uC5D0\uC11C \uAE34 \uC900\uBE44 \u2192 \uB300\uD615 \uD0C4. \uCC3D \uC720\uB9AC (\uAFF0\uB6AB\uAE30\uB85C \uC804\uC5F4 \uB108\uBA38 \uACF5\uACA9)"
+    hitTime: 2.5
+    activeTime: 0
+    hitInterval: 0
+    cooldown: 3
+    inputWindow: 0
+    lagTime: 1
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0, y: 0}
+    size: {x: 0, y: 0}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 14
+    projectileId: PROJ_BLAST
+    damageType: NONE
+    motionValue: 3
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 2
+    repeatCount: 1
+    vfx: Enemy_Shot_Muzzle
+  - index: MON_SWARM_BITE
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uC18C\uD615 \uAD70\uC9D1 \uD3EC\uC704: \uCCB4\uB825 \uB0AE\uC740 \uC791\uC740 \uC801 \uC5EC\uB7FF\uC774 \uB458\uB7EC\uC2F8\uACE0 \uC57D\uD558\uAC8C \uBE60\uB974\uAC8C \uACF5\uACA9. \uAC80 \uC720\uB9AC / \uCC3D \uBD88\uB9AC (\uC77C\uB82C \u2192 \uAFF0\uB6AB\uAE30)"
+    hitTime: 0.3
+    activeTime: 0.1
+    hitInterval: 0
+    cooldown: 1.2
+    inputWindow: 0
+    lagTime: 0.4
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0.5, y: 0.35}
+    size: {x: 0.8, y: 0.6}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 1
+    projectileId: 
+    damageType: NONE
+    motionValue: 0.5
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 1
+    repeatCount: 1
+    vfx: Enemy_Slash
+  - index: MON_TANK_SLAM
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uACE0\uCCB4\uB825 \uD0F1\uCEE4: \uB290\uB9AC\uACE0 \uBAB8\uC774 \uD06C\uBA70 \uC624\uB798 \uB178\uCD9C\uB428. \uB290\uB9B0 \uB0B4\uB824\uCC0D\uAE30 (\uC288\uD37C\uC544\uBA38). \uCC3D \uC720\uB9AC (\uCD9C\uD608 \uD3ED\uBC1C \uBC18\uBCF5)"
+    hitTime: 1.2
+    activeTime: 0.2
+    hitInterval: 0
+    cooldown: 2
+    inputWindow: 0
+    lagTime: 1.4
+    armorStart: 0
+    armorEnd: 1.4
+    offset: {x: 1.8, y: 1.2}
+    size: {x: 2.6, y: 2.4}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 2.9
+    projectileId: 
+    damageType: NONE
+    motionValue: 2
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 1
+    repeatCount: 1
+    vfx: Enemy_Smash
   projectiles:
   - index: PROJ_BOLT
-    memo: "\uD654\uC0B4 \xB7 \uD0C4 (\uBC18\uC0AC \uAC00\uB2A5)"
+    memo: "\uD654\uC0B4 \xB7 \uD0C4 (\uD758\uB824\uBCA0\uAE30\uB85C \uBC18\uC0AC)"
     speed: 14
     size: {x: 0.5, y: 0.25}
     lifetime: 1.5
@@ -892,11 +1326,20 @@ MonoBehaviour:
     flyVfx: Enemy_Shot
     hitVfx: Enemy_Shot_Hit
   - index: PROJ_ORB
-    memo: "\uB290\uB9B0 \uB300\uD615 \uAD6C (\uD758\uB824\uBCA0\uAE30 \uBD88\uAC00)"
+    memo: "\uB290\uB9B0 \uB300\uD615 \uAD6C (\uD758\uB824\uBCA0\uAE30 \uBD88\uAC00, \uB9DD\uCE58\uB85C \uB418\uBC1B\uC544\uCE68)"
     speed: 3
     size: {x: 1.6, y: 1.6}
     lifetime: 6
     gravity: 0
-    spawnOffset: {x: 1, y: 1}
+    spawnOffset: {x: 1.2, y: 1}
+    flyVfx: Enemy_Orb
+    hitVfx: Enemy_Orb_Burst
+  - index: PROJ_BLAST
+    memo: "\uC900\uBE44 \uACF5\uACA9 \uB300\uD615 \uD0C4 (\uBE60\uB984, \uD758\uB824\uBCA0\uAE30 \uBD88\uAC00)"
+    speed: 12
+    size: {x: 1.2, y: 1.2}
+    lifetime: 1.6
+    gravity: 0
+    spawnOffset: {x: 1, y: 1.2}
     flyVfx: Enemy_Orb
     hitVfx: Enemy_Orb_Burst

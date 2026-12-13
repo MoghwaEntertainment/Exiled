@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exiled · 4K 아트 제작 규격</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192e36;--teal:#12665f;--line:#cfdad7;--muted:#52666b;--gold:#f6ce83}
+body{margin:0;background:#f7f7f2;color:var(--ink);font:16px/1.72 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1100px;margin:auto;padding:0 32px}
+header{background:#112a32;color:#faf8ee;border-top:4px solid var(--gold);padding:40px 0 30px}
+header small,h2 span{font:700 13px/1.4 Consolas,monospace;letter-spacing:.14em}
+header small{color:var(--gold)}
+h1,h2,h3{line-height:1.35;margin:0;letter-spacing:-.04em}
+h1{font-size:clamp(30px,5vw,49px);margin:12px 0}
+header p{margin:0;color:#d3e2df;font-size:18px}
+nav{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:24px;font-size:14px}
+a{color:var(--teal);text-underline-offset:4px}
+nav a{color:#d3e2df}nav a:last-child{color:var(--gold);margin-left:auto}
+section{margin:40px 0}
+h2{font-size:25px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
+h2 span{color:var(--teal);margin-right:14px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:9px 0}
+.pair{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:24px}
+figure{margin:0}figcaption,.note,footer{font-size:14px;color:var(--muted);margin-top:8px}
+.screen{position:relative;aspect-ratio:16/9;background-color:#152f38;background-image:linear-gradient(#ffffff16 1px,transparent 1px),linear-gradient(90deg,#ffffff16 1px,transparent 1px);background-size:6.25% 11.111%;color:#f6f5e8;font:14px/1.4 Consolas,"Malgun Gothic",sans-serif;overflow:hidden}
+.screen span{position:absolute}
+.ground{left:0;right:0;height:13.3333%;bottom:0;border-top:1px solid #92ded3;background:#34797359;text-align:right;padding:1% 3%;color:#cceee9}
+.box{width:6.25%;height:16.6667%;bottom:13.3333%;left:36.875%;border:1px solid var(--gold);background:#f6ce832b}
+.box:after{content:"";position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);height:7px;width:7px;background:var(--gold);border-radius:50%}
+.measure{left:46%;bottom:18%;color:var(--gold)}
+.guide{top:0;bottom:30%;left:40%;border-left:1px dashed #f6ce83a0}
+.title{left:4%;top:6%}.view{top:6%;right:4%;color:#9cddd2}
+strong{color:var(--teal)}
+.tag{display:inline-block;background:#dcece7;color:#16584f;font-size:13px;font-weight:bold;padding:1px 8px;margin-right:6px;border-radius:4px;white-space:nowrap}
+.new{background:#f7e8cb;color:#804306}
+.scroll{overflow:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;text-align:left;background:#fff;font-size:15px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#e5ebe7;font-size:14px}
+td:first-child{font-weight:bold}
+.metrics{min-width:640px;text-align:right}.metrics tr>:first-child{text-align:left}
+.metrics tbody tr:first-child{background:#fdf2d9}
+.rules{min-width:610px;table-layout:fixed}.rules th:first-child{width:17%}.rules th:nth-child(2){width:36%}
+code{font:.92em/1.5 Consolas,monospace;color:#2d535d;background:#e9efed;padding:1px 3px}
+aside{padding:14px 18px;background:#fcf0d6;border-left:3px solid #ac731f;margin-top:16px}
+.calc{display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center;padding:14px 18px;background:#e5ede9;margin-top:16px}
+input,select{font:inherit;color:inherit;padding:4px 6px;border:1px solid #99ada9;border-radius:4px;margin-left:4px;background:white}
+input{width:85px}output{font-weight:bold;color:var(--teal)}
+ul,ol{margin:10px 0;padding-left:24px}li+li{margin-top:7px}
+footer{padding:16px 0 48px;border-top:1px solid var(--line)}
+@media(max-width:800px){.pair{grid-template-columns:1fr;gap:10px}main,header>div{padding:0 16px}header{padding:28px 0 20px}nav a:last-child{margin:0}th,td{padding:9px}.screen{font-size:12px}}
+@media print{body{font-size:10pt;background:white}*{print-color-adjust:exact}main,header>div{padding:0}nav,.calc{display:none}h2,h3{break-after:avoid}figure,tr,aside{break-inside:avoid}.scroll{overflow:visible}.metrics,.rules{min-width:0}td,th{padding:6px;font-size:9pt}}
+</style>
+</head>
+<body>
+<header><div>
+<small>EXILED &nbsp; / &nbsp; ART GUIDE &nbsp; · &nbsp; 2026.12.13</small>
+<h1>4K 아트 제작 규격</h1>
+<p>3840 × 2160에서 선명하게, 1280 × 720에서도 동작과 판정이 읽히게 만듭니다.</p>
+<nav aria-label="문서 목차"><a href="#scale">화면 환산</a><a href="#rig">검 캐릭터</a><a href="#world">리소스별 규격</a><a href="#check">납품과 검수</a><a href="Sword45/index.html">검 캐릭터 미리보기 ↗</a></nav>
+</div></header>
+<main>
+<section id="scale">
+<h2><span>01</span>16:9 화면과 월드 크기</h2>
+<div class="pair">
+<figure>
+<div class="screen" role="img" aria-label="가로 16m 세로 9m 화면에서 오른쪽을 보는 캐릭터의 발 중심은 왼쪽에서 40%, 아래에서 1.2m 지점이다.">
+<span class="title">16 × 9 m</span><span class="view">4K · 240 px/m</span>
+<span class="guide"></span><span class="ground">1.2 m · 288 px</span><span class="box"></span><span class="measure">1 × 1.5 m → 240 × 360 px</span>
+</div>
+<figcaption>격자 한 칸은 1m입니다. 점은 발 피벗, 사각형은 몸 기준입니다. 검과 옷자락은 밖으로 나올 수 있습니다.</figcaption>
+</figure>
+<div>
+<p><span class="tag">현행</span>카메라의 직교 크기(Orthographic Size)는 4.5입니다. 평지에서 우향 시 발 중앙은 가로 40%, 좌향 시 60%에 놓입니다. 공중 추적과 맵 구역 보정으로 위치가 달라질 수 있습니다.</p>
+<p><span class="tag new">제작 기준</span>출력은 아래 5종만 대상으로 합니다. 원본 한 벌을 제작하고 모든 해상도에서 같은 월드 크기와 구도를 유지합니다.</p>
+<p><strong>화면의 1m = 세로 해상도 ÷ 9</strong><br>원화의 1m는 리소스별 PPU(Pixels Per Unit)로 정합니다. 해상도 전환 때 PPU를 바꾸지 않습니다.</p>
+</div></div>
+<div class="scroll">
+<table class="metrics" aria-label="지원 해상도별 픽셀 환산">
+<thead><tr><th>출력 해상도</th><th>4K 대비</th><th>1m</th><th>몸 1 × 1.5m</th><th>발 아래 1.2m</th><th>UI 배율</th></tr></thead>
+<tbody>
+<tr><td>3840 × 2160</td><td>100%</td><td>240 px</td><td>240 × 360 px</td><td>288 px</td><td>2×</td></tr>
+<tr><td>2560 × 1440</td><td>66.7%</td><td>160 px</td><td>160 × 240 px</td><td>192 px</td><td>1.333×</td></tr>
+<tr><td>1920 × 1080</td><td>50%</td><td>120 px</td><td>120 × 180 px</td><td>144 px</td><td>1×</td></tr>
+<tr><td>1600 × 900</td><td>41.7%</td><td>100 px</td><td>100 × 150 px</td><td>120 px</td><td>0.833×</td></tr>
+<tr><td>1280 × 720</td><td>33.3%</td><td>80 px</td><td>80 × 120 px</td><td>96 px</td><td>0.667×</td></tr>
+</tbody></table></div>
+<div class="calc" role="group" aria-label="월드 길이 환산기">
+<label>길이(m) <input id="meters" type="number" step="any" min="0" value="1.5"></label>
+<label>원화 PPU <select id="density"><option>480</option><option>240</option><option>200</option><option>120</option></select></label>
+<output id="result" for="meters density" aria-live="polite">원화 720 px · 4K 360 px · 720p 120 px</output>
+</div>
+<aside><b>출력 확인</b> · 일시정지 메뉴에는 위 5개 값이 있으며 기본 선택은 1080p입니다. 현재 선택값만 변경됩니다. Unity Game 뷰에서 각각 고정 해상도(Fixed Resolution)를 지정해 캡처합니다.</aside>
+</section>
+<section id="rig">
+<h2><span>02</span>검 캐릭터 · Sword45</h2>
+<p><span class="tag new">신형</span><strong>오른쪽을 향한 45° 사선(3/4 뷰)</strong>으로 그립니다. 기본 자세에서 캐릭터의 오른발이 카메라 쪽에 오고 왼발은 뒤에 놓입니다. Front와 Back은 카메라와의 거리로 구별합니다. 좌향은 루트의 X축을 반전합니다.</p>
+<div class="scroll"><table class="rules" aria-label="플레이어 리그 비교">
+<thead><tr><th>항목</th><th>현행 게임 리그</th><th>신형 검 리그</th></tr></thead>
+<tbody>
+<tr><td>서 있는 키</td><td>728 px ÷ 약 485.33 PPU</td><td>720 px ÷ 480 PPU = 1.5m. 발바닥부터 투구 끝까지 재며 투명 여백과 검은 제외합니다.</td></tr>
+<tr><td>기준점</td><td>기존 시트의 발 중앙 (351, 841). 파츠별 크기와 관절은 PlayerRigBuilder에 고정됩니다.</td><td>발 중앙을 루트 (0, 0)으로 둡니다. 어깨·팔꿈치·무릎 등은 새 그림에 맞춰 파츠별 피벗을 둡니다.</td></tr>
+<tr><td>Unity 경로</td><td><code>Assets/Art/Player/Rig/</code><br>Player.prefab에서 사용합니다.</td><td><code>Assets/Art/Player/Sword45/</code><br>같은 노드명을 쓰는 별도 프리팹과 이동 클립 6개로 검토합니다.</td></tr>
+</tbody></table></div>
+<p class="note">기존 프레임 애니메이션용 270 px / 180 PPU 규칙은 이 리그에 적용하지 않습니다. 두 리그의 파츠를 그대로 교환하면 관절이 어긋날 수 있습니다.</p>
+<figure style="margin:20px 0"><a href="Sword45/index.html"><img style="width:100%;display:block;border-radius:10px" src="Sword45/poses.png" width="1080" alt="청회색 갑옷을 입은 검 캐릭터의 대기, 걷기, 대시, 달리기, 벽타기, 벽 점프"></a><figcaption><a href="Sword45/index.html">동작별 재생 및 5종 화면 크기 비교</a> · <a href="Sword45/parts.png">분절 파츠 21개 보기</a></figcaption></figure>
+<h3>검 캐릭터의 외형 기준</h3>
+<p>투구는 기존 높이를 유지하고 폭만 90%로 줄입니다. 파츠 캔버스는 189 × 198px입니다. 바이저의 앞턱 위에 검은 눈구멍을 양쪽에 하나씩 두고, 가운데 금속판을 남깁니다. 옆 경첩에는 금빛 태양 문장을 넣습니다. 목도리 앞주름은 기존 너비의 135%, 높이의 72%로 조절합니다. 앞주름(19)은 투구(18)보다 앞에서 턱 아래를 덮습니다. 뿔, 깃, 뒤로 휜 장식을 붙이지 않습니다. 각 눈구멍은 검게 채우며 눈동자와 안광을 그리지 않습니다. 청회색 갑옷에는 약한 반사광을 더하고 금색 테두리의 모서리만 얇게 밝힙니다. 상아색 목도리와 남색 천은 무광을 유지합니다. 굵기가 변하는 잉크 선과 큰 명암 면으로 형태를 읽을 수 있게 합니다.</p>
+<p>대기 첫 프레임의 높이는 알파 50% 기준 720px입니다. 왼쪽 벽을 짚을 때 루트 기준 손과 장화 외곽은 각각 x = −244px와 −242px입니다. 폭 1m인 캐릭터의 벽면(−240px)에 원화 2~4px만큼 겹쳐 틈을 막습니다.</p>
+<details style="margin:16px 0"><summary>검 리그를 다시 만드는 방법</summary>
+<p>프로젝트 루트에서 Node.js와 sharp로 <code>node Tools/ArtPipeline/Sword45/build.cjs</code>를 실행합니다. 원화 파일은 <code>ArtSource/Player/Rig/Sword45/original_20261213_parts_sun.png</code>와 같은 폴더의 <code>original_20261213_visor.png</code>입니다. 투구는 별도 원화를 사용합니다. 배치나 크기가 변하면 스크립트의 분할 좌표와 관절점을 먼저 조정하세요. 재생성하면 Parts의 PNG와 rig.json, 웹의 data.js가 갱신됩니다.</p>
+<p>Unity에서 <strong>Exiled → 검 45도 → 리그 만들기</strong>를 실행한 뒤 <strong>미리보기</strong>로 확인합니다. 검 45도 전용 프리팹과 컨트롤러만 다시 만듭니다. GIF와 위의 대표 이미지는 <code>node Tools/ArtPipeline/Sword45/preview.cjs</code>로 갱신합니다. 이 단계에는 @napi-rs/canvas도 필요합니다.</p>
+<p>기존 플레이어는 유지됩니다. 실제 게임에 교체하기 전에는 점프와 낙하, 피격, 공격, 무기 교체 등 나머지 상태와 상체 레이어를 신형의 관절점에 맞춰야 합니다.</p></details>
+<h3>조립과 동작 검수</h3>
+<p>몸통은 <code>Squash → Hip → Torso</code>, 검은 <code>Hand_Front → WeaponSlot → Sword</code> 연결을 유지합니다. 손과 검을 분리하고 가려진 관절 안쪽도 채워 회전할 때 틈이 생기지 않게 합니다. 경로와 관절 이름이 같아도 좌표는 각 리그 기준으로 확인합니다.</p>
+<div class="scroll"><table aria-label="검 캐릭터 여섯 동작 검수">
+<thead><tr><th>상태</th><th>기존·신형 재생 길이</th><th>신형 검수 항목</th></tr></thead>
+<tbody>
+<tr><td>Idle</td><td>반복 2.40초</td><td>호흡 중에도 두 발이 고정되고 검 끝이 부츠와 겹치지 않는가?</td></tr>
+<tr><td>Walk</td><td>반복 0.60초</td><td>양발의 접지와 통과 자세가 구분되며 골반이 자연스럽게 오르내리는가?</td></tr>
+<tr><td>Dash</td><td>반복 0.20초</td><td>낮은 자세가 즉시 읽히며 짧은 대시가 끝날 때 검과 천이 튀지 않는가?</td></tr>
+<tr><td>Run</td><td>반복 0.40초</td><td>보폭과 체공으로 걷기와 구별되고, 전방 기울기에도 검이 지면을 뚫지 않는가?</td></tr>
+<tr><td>WallSlide</td><td>반복 0.80초</td><td>어깨가 내려가고 양쪽 팔꿈치가 90°로 굽혀지는가? 손과 발이 벽에 닿고 검날이 엄지 쪽으로 향하는가?</td></tr>
+<tr><td>WallJump</td><td>단발 약 0.33초</td><td>벽을 차는 다리와 이탈 방향이 구별되고 좌우 반전 때 손이 검에서 떨어지지 않는가?</td></tr>
+</tbody></table></div>
+<p class="note">기존 <code>rig_motions.json</code>의 30 fps 샘플 간격으로 계산한 1배속 길이입니다. 실제 이동 속도와 상태 종료는 이동 코드와 ActionConfig가 결정합니다. 신형의 6개 상태만으로 기존 공격·피격·공중 상태 전체를 대체할 수 없습니다.</p>
+<p><a href="Sword45/index.html">Sword45 여섯 동작 비교하기 ↗</a></p>
+</section>
+<section id="world">
+<h2><span>03</span>리소스별 작업 크기와 연결 지점</h2>
+<p>월드에 놓는 그림은 <strong>실제 표시 길이(m) × 제작 밀도(px/m)</strong>로 구합니다. 계산 결과에 투명 여백, 회전 여유, 배경 이동 범위를 따로 더합니다.</p>
+<div class="scroll"><table class="rules" aria-label="분류별 현행과 제작 제안">
+<thead><tr><th>분류</th><th>현행</th><th>신규 제작 제안</th></tr></thead>
+<tbody>
+<tr><td>몬스터·보스</td><td>도형으로 표시합니다. MONSTER의 Size_X·Size_Y가 몸 크기이며 Eye_Height와 Hover_Height는 따로 관리합니다.</td><td>플레이어와 같은 480 PPU로 원화를 시작합니다. 키 2m라면 원화 960 px, 4K 표시 480 px입니다. 비행 높이는 그림 여백에서 제외합니다.</td></tr>
+<tr><td>지형·타일</td><td>엑셀 맵 1칸은 1m입니다. 목화밭은 기존 충돌 지형 위에 장식을 별도로 배치합니다.</td><td>1칸의 유효 영역은 240 × 240 px, 세밀한 원화는 480 × 480 px로 그립니다. 바닥 윗면과 벽 접촉 위치를 일치시키고 등반 가능 여부를 윤곽으로도 구분합니다.</td></tr>
+<tr><td>배경·시차</td><td>CottonNightBuilder는 레이어별 월드 크기로 그림을 늘립니다. 하늘은 19.55 × 11m, 목화밭은 폭 13m와 18m의 반복 레이어입니다.</td><td>고정 한 화면은 3840 × 2160 px입니다. 이동 레이어는 폭 16m에 카메라 이동 거리 × 시차 계수를 더합니다. 19.55 × 11m 하늘은 4692 × 2640 px이므로 4096 제한 시 분할합니다. 흐린 원경은 120 px/m도 비교합니다.</td></tr>
+<tr><td>전경·소품</td><td>목화 등은 그림과 충돌 범위를 개별 지정합니다. 월드상의 폭과 높이가 최종 크기를 결정합니다.</td><td>240 px/m 기준으로 0.5m 표식은 120 px, 폭 3m 장식은 720 px입니다. 플레이어와 겹치는 전경의 대비를 낮추고 상호작용 지점은 선명하게 유지합니다.</td></tr>
+<tr><td>UI·HUD</td><td>PauseMenu의 좌표는 1920 × 1080입니다. VirtualHud는 세로 해상도에 비례하며 프리팹의 hudScale 0.6이 추가됩니다.</td><td>메뉴 배경은 3840 × 2160 px, 기준 64 px 아이콘은 128 px로 준비합니다. 가변 패널은 테두리와 내용 영역을 분리하고 문구는 현지화 텍스트로 표시합니다.</td></tr>
+<tr><td>이펙트·투사체</td><td>Attack 64종, Move 5종, Enemy 25종은 모두 200 PPU입니다. PNG 시트와 JSON의 cover 영역을 실제 판정에 맞춥니다.</td><td>기존 교체 작업은 200 PPU 형식을 유지합니다. 신규 고해상도 효과는 240 PPU로 시험하고 칸 크기·열 수·cover·ppu를 함께 산출합니다. 예고와 타격은 색과 형태 양쪽으로 구분합니다.</td></tr>
+</tbody></table></div>
+<h3>시트 제작 예시 · Move_Dash_Dust</h3>
+<p>현행 1.6 × 0.6m 영역은 200 PPU에서 320 × 120 px입니다. 사방 44 px 여백을 두면 한 칸은 408 × 208 px, 8열 한 줄은 3264 × 208 px입니다. PNG 왼쪽 위부터 행 순서로 읽으며 <code>cover = [44, 44, 320, 120]</code>의 중심이 피벗입니다.</p>
+<p class="note">AttackVfxSetup은 Max Size 4096, Trilinear, Clamp, Mip Maps 켬, Compressed HQ를 적용합니다. 시트의 가로와 세로 모두 4096 이하로 배치해 Unity가 자동 축소하지 않도록 합니다.</p>
+</section>
+<section id="check">
+<h2><span>04</span>납품과 화면 검수</h2>
+<ol>
+<li><b>원본 보관</b> · 레이어가 남은 파일과 무손실 PNG를 <code>ArtSource/</code>의 분류별 폴더에 둡니다. 색 그림은 sRGB, 투명 파츠는 RGBA로 내보냅니다. 영문 PascalCase와 밑줄을 사용하고 기존 참조명은 유지합니다.</li>
+<li><b>Unity 연결</b> · 신규 배경과 타일은 <code>Assets/Art/Background/</code>와 <code>Assets/Art/Tiles/</code> 아래 지역별로, UI와 이펙트는 <code>Assets/Resources/UI/</code>와 <code>Assets/Resources/Vfx/</code> 아래에 둡니다. 기존 리그의 Single·관절 피벗·Mip Maps·Trilinear·Clamp·무압축 설정은 신형의 비교 기준입니다.</li>
+<li><b>4K 검수</b> · 평지에서 F1 화면 가이드와 발 중앙을 맞춥니다. 여섯 상태를 좌우로 재생하며 관절 틈, 알파 테두리, 검 손잡이, 벽 관통과 루프 경계를 살핍니다. 카메라를 끝까지 이동해 배경 이음새와 빈 곳을 확인합니다.</li>
+<li><b>축소 검수</b> · 1440p·1080p·900p·720p를 각각 실제 픽셀 크기로 봅니다. 720p에서 선 하나가 1 px로 보이려면 4K에서 약 3 px, 480 PPU 원화에서는 약 6 px가 필요합니다. 얇은 장식 없이도 발과 검, 공격 예고, 작은 글자가 구별되는지 확인합니다.</li>
+<li><b>판정 대조</b> · 디버그 모드에서 몸과 공격 판정, F3 가상 HUD, F10 몬스터 소환을 확인합니다. SKILL의 판정·발사 시점과 효과 중심을 맞추고 5개 해상도별 동일 장면을 남깁니다.</li>
+</ol>
+</section>
+<footer>
+<b>프로젝트 기준 파일</b>
+<p><a href="리소스-파일-규칙.md">리소스 파일 규칙</a> · <a href="ExcelMap.html">엑셀 맵 설계</a> · <a href="../Assets/Prefabs/MainCamera.prefab">MainCamera</a> · <a href="../Assets/Scripts/Camera/CameraFraming.cs">CameraFraming</a> · <a href="../Assets/Scripts/Editor/PlayerRigBuilder.cs">PlayerRigBuilder</a> · <a href="../Assets/Scripts/Player/PlayerRigAnimator.cs">PlayerRigAnimator</a> · <a href="../Assets/Scripts/Editor/CottonNightBuilder.cs">CottonNightBuilder</a> · <a href="../Assets/Scripts/UI/PauseMenu.Settings.cs">PauseMenu.Settings</a> · <a href="../Assets/Scripts/Editor/AttackVfxSetup.cs">AttackVfxSetup</a></p>
+</footer>
+</main>
+<script>
+const meters=document.querySelector('#meters'), density=document.querySelector('#density'), result=document.querySelector('#result');
+function updateSize(){
+  const m=meters.valueAsNumber;
+  if(!Number.isFinite(m)||m<0){result.textContent='0 이상의 길이를 입력하세요.';return;}
+  const px=rate=>(m*rate).toLocaleString('ko-KR',{maximumFractionDigits:2})+' px';
+  result.textContent='원화 '+px(Number(density.value))+' · 4K '+px(240)+' · 720p '+px(80);
+}
+meters.addEventListener('input',updateSize);
+density.addEventListener('change',updateSize);
+updateSize();
+</script>
+</body>
+</html>

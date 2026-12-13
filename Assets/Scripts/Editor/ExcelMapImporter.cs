@@ -230,7 +230,7 @@ namespace Exiled.EditorTools
         {
             var table = AssetDatabase.LoadAssetAtPath<MapCameraTable>(MapCameraImporter.AssetPath);
             if (!table || table.rows.Count == 0)
-                throw new InvalidDataException("Exiled → 테이블 → 게임 반영 (MapCamera)을 먼저 실행하세요.");
+                throw new InvalidDataException("Exiled → 테이블 → 게임 반영 (전체)을 먼저 실행하세요.");
             ConfigureRegions(root, map, table);
             TestSceneBuilder.ConfigureMapCamera(camera, player, table);
             var go = camera.gameObject;

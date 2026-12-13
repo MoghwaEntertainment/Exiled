@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무기 시스템 기획 종합 v0.2</title>
+<style>
+:root{
+  --ink:#1f2328; --sub:#59636e; --line:#d8dde3; --bg:#ffffff; --soft:#f4f6f8;
+  --sw:#0f6e56; --sw-bg:#e1f5ee; --sw-mid:#9fe1cb;
+  --hm:#534ab7; --hm-bg:#eeedfe; --hm-mid:#cecbf6;
+  --sp:#993c1d; --sp-bg:#faece7; --sp-mid:#f5c4b3;
+  --up:#1d7a3a; --up-bg:#e3f4e6; --dn:#b42318; --dn-bg:#fdecea;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:26px;margin:0 0 4px;font-weight:700}
+h2{font-size:20px;margin:44px 0 12px;font-weight:700;display:flex;align-items:center;gap:10px}
+h2 .no{display:inline-flex;width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;font-size:15px;align-items:center;justify-content:center}
+h3{font-size:16px;margin:22px 0 8px;font-weight:700}
+p{margin:6px 0}
+.meta{color:var(--sub);font-size:13px}
+.hero{margin-top:18px;background:var(--soft);border-radius:14px;padding:18px 20px}
+.hero .lead{font-size:17px;font-weight:600;margin-bottom:12px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chip{border-radius:10px;padding:12px 14px}
+.chip b{display:block;font-size:16px}
+.sw{background:var(--sw-bg);color:var(--sw)} .hm{background:var(--hm-bg);color:var(--hm)} .sp{background:var(--sp-bg);color:var(--sp)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+tr:last-child td{border-bottom:none}
+thead th{background:var(--soft);font-weight:700;white-space:nowrap}
+th.sw,td.swc{background:var(--sw-bg)} th.hm,td.hmc{background:var(--hm-bg)} th.sp,td.spc{background:var(--sp-bg)}
+th.sw{color:var(--sw)} th.hm{color:var(--hm)} th.sp{color:var(--sp)}
+.rowhead{font-weight:700;white-space:nowrap;color:var(--sub);background:#fafbfc}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border-radius:12px;padding:16px 18px}
+.card.neutral{background:var(--soft)}
+.card h4{margin:0 0 8px;font-size:15px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.flow span{background:#fff;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600}
+.flow i{font-style:normal;color:var(--sub)}
+.wcard{border-radius:14px;padding:16px 18px;margin-top:14px}
+.wcard .whead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.wcard .whead b{font-size:18px}
+.wcard .whead em{font-style:normal;font-size:14px;opacity:.85}
+.wcard table{background:#fff;border-radius:10px;overflow:hidden}
+.wcard .tbl-wrap{border:none}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;white-space:nowrap}
+.tag.swap{background:var(--ink);color:#fff}
+.note{font-size:13.5px;margin-top:10px}
+.sk{font-weight:700;white-space:nowrap}
+.bars{margin-top:8px}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13.5px}
+.bar .lab{width:150px;flex:none;color:var(--sub)}
+.bar .fill{height:14px;border-radius:4px}
+.bar .val{font-weight:700}
+.formula{font-family:Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:inline-block;margin:6px 0;font-size:14px}
+.mark{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;border-radius:6px;font-weight:700;font-size:13px}
+.m-up{background:var(--up-bg);color:var(--up)} .m-dn{background:var(--dn-bg);color:var(--dn)} .m-mid{background:var(--soft);color:var(--sub)}
+td.c{text-align:center;white-space:nowrap}
+td.c .why{display:block;font-size:12px;color:var(--sub);text-align:left;white-space:normal;margin-top:4px;min-width:120px}
+.cat td{font-weight:700;font-size:13px;padding:6px 12px}
+.cat-dash td{background:#fff3df;color:#854f0b}
+.cat-melee td{background:#e6f1fb;color:#0c447c}
+.cat-range td{background:#fbeaf0;color:#72243e}
+.cat-air td{background:#e8f4fb;color:#185fa5}
+.cat-zone td{background:#f1efe8;color:#444441}
+.cat-guard td{background:#eaf3de;color:#27500a}
+.cat-mob td{background:#fcebeb;color:#791f1f}
+.cat-long td{background:#eeedfe;color:#3c3489}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:8px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.tally div{border-radius:10px;padding:10px 14px;font-size:14px}
+.principle{background:var(--soft);border-radius:12px;padding:14px 18px;margin-top:14px}
+.principle li{margin:4px 0}
+ul{margin:6px 0;padding-left:20px}
+@media (max-width:720px){.trio,.grid2,.tally{grid-template-columns:1fr}.bar .lab{width:110px}}
+.tb{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.tb-in{max-width:1040px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tb button{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+.tb button:disabled{opacity:.35;cursor:default}
+.tb #btnEdit{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tb-status{font-size:12.5px;color:var(--sub)}
+.wrap:focus{outline:none}
+.editing .wrap :is(td,th,p,li,h1,h2,h3,h4,.chip,.flow span,.lead,.meta,.tally div):hover{outline:1px dashed #9aa4b2;outline-offset:2px}
+.editing .mark{cursor:pointer}
+.editing .legend .mark{cursor:default}
+.row-sel td{box-shadow:inset 0 0 0 9999px rgba(255,200,0,.14)}
+@media print{.tb{display:none}}
+</style>
+</head>
+<body data-rev="1">
+<div class="tb" id="tb"><div class="tb-in">
+  <button id="btnEdit" type="button">편집하기</button>
+  <button id="btnAdd" class="tb-edit" type="button" disabled>행 추가</button>
+  <button id="btnDel" class="tb-edit" type="button" disabled>행 삭제</button>
+  <button id="btnSave" type="button">HTML로 저장</button>
+  <button id="btnReset" type="button">수정 취소</button>
+  <span id="tbStatus" class="tb-status"></span>
+</div></div>
+<div class="wrap">
+
+<h1>무기 시스템 기획 — 종합</h1>
+<div class="meta">v0.2 · 2026-12-06 · 할로우나이트 라이크 2D 메트로배니아 · 이전 초안(v0.1)과 추가 제안을 합친 정리본</div>
+
+<div class="hero">
+  <div class="lead">같은 맵과 보스를 공략하되, 선택한 무기에 따라 공격 기회를 만드는 방식이 달라지는 게임</div>
+  <div class="trio">
+    <div class="chip sw"><b>검</b>빈틈에 대응한다</div>
+    <div class="chip hm"><b>망치</b>큰 빈틈을 만든다</div>
+    <div class="chip sp"><b>창</b>거리와 연속 공격을 유지한다</div>
+  </div>
+</div>
+
+<!-- 1 -->
+<h2><span class="no">1</span>무기 개요</h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th></th><th class="sw">검</th><th class="hm">망치</th><th class="sp">창</th></tr></thead>
+<tbody>
+<tr><td class="rowhead">속성</td><td>참격</td><td>타격</td><td>관통</td></tr>
+<tr><td class="rowhead">기본 성격</td><td>근거리 · 빠른 공격 · 적당한 피해</td><td>근거리 · 느린 공격 · 높은 피해와 스태거 피해</td><td>중~원거리 · 높은 연사 · 낮은 개별 피해</td></tr>
+<tr><td class="rowhead">핵심 재미</td><td>짧은 빈틈에도 공격하고 빠르게 대응</td><td>적의 행동을 예측해 강타하고 무너뜨리기</td><td>유효 거리를 유지하며 출혈까지 공격 누적</td></tr>
+<tr><td class="rowhead">신경 쓸 것</td><td>공격과 회피를 전환하는 타이밍</td><td>공격을 시작할 위치와 시점</td><td>거리 유지와 출혈 누적 상태</td></tr>
+<tr><td class="rowhead">유리한 기회</td><td>짧지만 자주 생기는 빈틈</td><td>예측할 수 있는 접근, 긴 빈틈</td><td>적을 계속 때릴 수 있는 시간</td></tr>
+<tr><td class="rowhead">약점</td><td>긴 사거리나 강한 경직으로 밀어붙이기 어려움</td><td>빗나가거나 공격이 끊기면 손실이 큼</td><td>추격 · 회피로 공격이 끊기면 출혈이 늦어짐</td></tr>
+<tr><td class="rowhead">고유 요소</td><td>안전하게 끼워 넣는 공격량이 곧 숙련도</td><td>스태거(적을 무너뜨리는 게이지 피해)</td><td>출혈(누적해서 터뜨리는 순간 피해)</td></tr>
+<tr><td class="rowhead">교체 스킬</td><td>하이점프</td><td>망치 차지</td><td>창 돌진</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>공통 메카닉</h3>
+<div class="grid2">
+  <div class="card hm">
+    <h4>스태거 — 망치의 무기</h4>
+    <div class="flow"><span>타격</span><i>→</i><span>스태거 게이지 누적</span><i>→</i><span>무너짐</span></div>
+    <ul>
+      <li>모든 무기가 스태거 피해를 주지만 망치가 압도적</li>
+      <li>무너진 동안 적은 행동 불가, 받는 피해 증가</li>
+      <li>무너진 적에게 망치 분쇄격 추가 피해</li>
+    </ul>
+  </div>
+  <div class="card sp">
+    <h4>출혈 — 창의 무기</h4>
+    <div class="flow"><span>타격 누적</span><i>→</i><span>임계치 도달</span><i>→</i><span>순간 피해</span><i>→</i><span>누적 초기화</span></div>
+    <ul>
+      <li>잠깐 회피해도 바로 사라지지 않음: 일정 유예 후 서서히 감소</li>
+      <li>공격을 이어가는 재미와 회피의 필요성이 함께 살아남</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 2 -->
+<h2><span class="no">2</span>무기별 스킬 — 전투 스킬 3개 + 교체 스킬</h2>
+
+<div class="wcard sw">
+  <div class="whead"><b>검</b><em>짧은 빈틈을 놓치지 않는 대응형 무기</em></div>
+  <div class="tbl-wrap"><table>
+  <thead><tr><th>스킬</th><th>동작 · 효과</th><th>전투에서의 역할</th></tr></thead>
+  <tbody>
+  <tr><td class="sk"><span class="tag swap">교체</span><br>하이점프</td><td>위로 찌르며 8m 상승(지상 전용), 머리 위 판정으로 천장을 부숨. 완전 무적이 아니라 적 공격의 높이에 따라 회피 여부가 갈림</td><td>낮은 공격을 넘고 공중 적에게 접근. 수직 회피와 공격을 연결</td></tr>
+  <tr><td class="sk">파고베기</td><td>짧게 전진하며 빠르게 벤다. 이동 거리가 짧고 사용 후 회피로 전환하기 쉬움. 무적 없음</td><td>회피하느라 벌어진 거리를 좁혀 짧은 빈틈에 한 번 더 공격</td></tr>
+  <tr><td class="sk">흘려베기</td><td>짧은 시간 무기로 공격을 받아 흘림. 성공하면 즉시 반격 + FP 회복, 일반 투사체는 반사. 실패하면 짧은 빈틈 발생</td><td>적의 공격 타이밍을 읽어 방어를 공격 기회로 전환. 잡기 · 장판 · 대형 투사체 등 받을 수 없는 공격은 별도 표시</td></tr>
+  <tr><td class="sk">연환참</td><td>추가 입력으로 최대 3회 연속 베기. 타격 사이마다 후속타를 포기하고 회피 가능, 마지막 타격 피해가 가장 높음</td><td>"한 대만 치고 빠질지, 끝까지 넣을지"를 매번 판단</td></tr>
+  </tbody></table></div>
+  <p class="note">숙련 포인트: 단순한 입문 무기로 끝나지 않도록, 같은 시간 안에 얼마나 안전하게 공격을 끼워 넣느냐에서 실력 차이가 남</p>
+</div>
+
+<div class="wcard hm">
+  <div class="whead"><b>망치</b><em>예측한 한 방으로 적의 행동을 끊는 무기</em></div>
+  <div class="tbl-wrap"><table>
+  <thead><tr><th>스킬</th><th>동작 · 효과</th><th>전투에서의 역할</th></tr></thead>
+  <tbody>
+  <tr><td class="sk"><span class="tag swap">교체</span><br>망치 차지</td><td>제자리에서 힘을 모은 뒤 강타. 차지 시간에 따라 체력 · 스태거 피해 증가, 완충(0.6초) 시 파쇄(3.5배)로 약한 벽 · 방패 · 껍질 파괴. 완충 전에 놓아도 공격. 모으는 동안 슈퍼아머(경직만 무시, 피해는 받음)</td><td>적의 접근이나 착지를 예상하고 미리 준비. 적이 예상보다 빨리 움직이면 짧은 차지로 대응</td></tr>
+  <tr><td class="sk">올려깨기</td><td>아래에서 위로 크게 휘두름. 체력 피해보다 스태거 비중이 높음. 일반 적은 조건에 따라 띄우고, 비행형은 스태거 피해 2배(무너지면 추락), 보스는 스태거 누적</td><td>스태거가 얼마 남지 않은 적을 확실히 무너뜨림. 망치의 대공 수단</td></tr>
+  <tr><td class="sk">지면강타</td><td>지면을 내려쳐 전방 짧은 구간에 충격파. 망치 직접 타격은 강하고, 충격파는 약하지만 여러 지상 적에게 닿음. 공중 적에게는 닿지 않음</td><td>짧은 사거리를 일부 보완하고 접근하는 무리를 견제</td></tr>
+  <tr><td class="sk">분쇄격</td><td>긴 준비 동작 후 한 번 크게 내려침. 체력 피해가 높고, 스태거로 무너진 적에게 추가 피해</td><td>직접 만든 긴 공격 기회를 큰 피해로 바꾸는 마무리</td></tr>
+  </tbody></table></div>
+  <div class="flow" style="margin-top:12px"><span>차지로 빈틈 노리기</span><i>→</i><span>스태거 발생</span><i>→</i><span>분쇄격으로 보상</span></div>
+  <p class="note">이 순서만 강제되지 않도록, 일반 강공격만으로도 충분한 기본 성능을 확보</p>
+</div>
+
+<div class="wcard sp">
+  <div class="whead"><b>창</b><em>거리를 지키며 공격을 누적하는 무기</em></div>
+  <div class="tbl-wrap"><table>
+  <thead><tr><th>스킬</th><th>동작 · 효과</th><th>전투에서의 역할</th></tr></thead>
+  <tbody>
+  <tr><td class="sk"><span class="tag swap">교체</span><br>창 돌진</td><td>전방 6m 직선 돌진(공중 1회), 경로의 적을 타격하며 출혈 누적. 잡몹은 통과하지만 대형 적 · 보스의 몸은 통과하지 않음</td><td>멀어진 적을 추격하거나 무리의 반대편으로 이동. 종료 위치를 잘못 잡으면 근접 위험에 노출</td></tr>
+  <tr><td class="sk">집중연격</td><td>한 방향으로 짧은 시간 빠르게 연속 공격. 사용 중 이동 제한, 타격마다 출혈 누적</td><td>공격이 닿는 위치를 확보했을 때 출혈을 빠르게 발동</td></tr>
+  <tr><td class="sk">물러찌르기</td><td>뒤로 짧게 이동하면서 전방 공격. 지형에 막히면 이동 거리가 줄어듦</td><td>접근하는 적에게서 거리를 벌리면서도 공격 누적을 이어감</td></tr>
+  <tr><td class="sk">꿰뚫기</td><td>짧게 준비한 뒤 일직선으로 긴 관통 공격. 여러 적을 관통하지만 단일 대상 출혈 누적 효율은 집중연격보다 낮음</td><td>일렬로 접근하는 적과 후방의 위협에 대응. 단일 누적과 다수 관통 사이의 선택</td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- 3 -->
+<h2><span class="no">3</span>무기 선택 · 강화 · 약점 구조</h2>
+<div class="principle" style="margin-top:0">
+<ul>
+  <li>하나의 무기를 주력으로 골라도 끝까지 공략할 수 있고, 다른 무기를 쓰면 상황에 맞는 추가 이점을 얻음</li>
+  <li>검은 빠른 대응과 안정적인 공격, 망치는 강한 일격과 스태거, 창은 거리 유지와 연속 타격에 따른 출혈로 서로 다른 플레이 경험을 제공</li>
+  <li>무기 교체를 매 순간 요구하지 않음. 무기 변경은 막힌 공략을 푸는 필수 절차가 아니라 더 편한 대응 방식이나 약점 보너스를 고르는 수단</li>
+</ul>
+</div>
+
+<div class="grid2" style="margin-top:12px">
+  <div class="card neutral">
+    <h4>강화 규칙 (같은 진행 구간 기준)</h4>
+    <div class="trio" style="grid-template-columns:1fr 1fr">
+      <div class="chip" style="background:#fff;text-align:center"><span class="meta">주력 무기</span><b style="font-size:24px">N강</b><span class="meta">예: 8강</span></div>
+      <div class="chip" style="background:#fff;text-align:center"><span class="meta">다른 무기</span><b style="font-size:24px">N-1강</b><span class="meta">예: 7강</span></div>
+    </div>
+    <p class="note">주력 무기와 다른 무기의 강화 격차는 약 1단계로 유지</p>
+  </div>
+  <div class="card neutral">
+    <h4>약점 보정</h4>
+    <p>보스의 약점 무기를 쓰면 한 단계 낮은 무기로도 주력 무기보다 약 10% 높은 피해 효율. 주력 무기와 약점이 겹치면 더 수월하게 공략</p>
+    <p class="note">"약점 무기가 10% 강하다" ≠ "약점 보너스가 10%다"</p>
+  </div>
+</div>
+
+<h3>계산 예시 — 무기 간 기본 성능이 같고, 1단계 강화당 피해 +10%일 때</h3>
+<div class="card neutral">
+  <div class="bars">
+    <div class="bar"><span class="lab">7강 · 약점 아님</span><span class="fill" style="width:50%;background:#b4b2a9"></span><span class="val">100</span></div>
+    <div class="bar"><span class="lab">8강 · 약점 아님</span><span class="fill" style="width:55%;background:#888780"></span><span class="val">110</span></div>
+    <div class="bar"><span class="lab">7강 · 약점</span><span class="fill" style="width:60.5%;background:#d85a30"></span><span class="val">121</span></div>
+    <div class="bar"><span class="lab">8강 · 약점</span><span class="fill" style="width:66.6%;background:#993c1d"></span><span class="val">133.1</span></div>
+  </div>
+  <p style="margin-top:10px">7강 약점 무기가 8강 비약점 무기보다 10% 강하려면 <b>약점 보너스는 21%</b>가 필요. 강화 곡선이 바뀌어도 의도가 유지되도록 아래처럼 정의</p>
+  <div class="formula">약점 배율 = 1.1 × (N강 피해 ÷ N-1강 피해)</div>
+  <ul>
+    <li>강화당 ×1.1(곱연산)이면 배율 1.21 / 기본값의 +10%씩 더하는 방식이면 8강·7강 비율이 1.8 ÷ 1.7이라 배율 약 1.165</li>
+    <li>세 무기는 공격 속도가 다르므로 비교 기준은 한 타격 피해가 아니라 <b>같은 공격 기회 동안의 총피해</b></li>
+    <li>창의 출혈 피해와 망치의 스태거 추가타까지 포함해 검증</li>
+  </ul>
+</div>
+
+<!-- 4 -->
+<h2><span class="no">4</span>적 공격 형태별 무기 상성</h2>
+<div class="grid2">
+  <div class="card neutral">
+    <h4>수치 상성</h4>
+    <p>참격 · 타격 · 관통 약점처럼 피해 효율에 영향을 주는 요소</p>
+  </div>
+  <div class="card neutral">
+    <h4>행동 상성</h4>
+    <p>빈틈의 길이, 거리 변화, 접근 방식처럼 공격 성공률에 영향을 주는 요소</p>
+  </div>
+</div>
+<p class="note">수치상 약점 무기라도 적의 행동 때문에 다루기 어려울 수 있고, 익숙한 주력 무기로 그 부분을 극복할 수도 있는 구조. 아래 표는 행동 상성</p>
+
+<div class="legend">
+  <span><span class="mark m-up">▲</span>유리</span>
+  <span><span class="mark m-dn">▼</span>불리</span>
+  <span><span class="mark m-mid">–</span>보통</span>
+  <span>보상 구간 = 불리한 무기도 자기 방식으로 공격할 수 있게 남겨 두는 기회</span>
+</div>
+
+<div class="tbl-wrap">
+<table id="matchup">
+<thead><tr><th style="min-width:130px">공격 형태</th><th style="min-width:170px">행동 구성</th><th class="sw">검</th><th class="hm">망치</th><th class="sp">창</th><th style="min-width:170px">불리 무기 보상 구간</th></tr></thead>
+<tbody>
+
+<tr class="cat cat-dash"><td colspan="6">돌진</td></tr>
+<tr><td>근접 정지형 돌진</td><td>긴 예고 → 플레이어 방향으로 돌진 → 근처에서 긴 경직</td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">회피 후 안정적으로 연속 공격</span></td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">정지 위치를 읽고 차지 · 분쇄격</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">돌진을 피한 뒤 거리를 다시 잡아야 집중연격</span></td>
+<td>—</td></tr>
+<tr><td>관통 후 이탈형 돌진</td><td>플레이어를 지나침 → 먼 곳에서 짧게 정지 → 재돌진</td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">파고베기로 추격하되 깊이 따라갈지 판단</span></td>
+<td class="c"><span class="mark m-dn">▼</span><span class="why">추격 시간과 준비 시간이 겹쳐 빈틈을 놓침</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">사거리 안에서 멈추면 유리, 너무 멀면 추격</span></td>
+<td>재돌진을 몇 번 반복한 뒤 긴 정지 → 망치 차지</td></tr>
+
+<tr class="cat cat-melee"><td colspan="6">근접</td></tr>
+<tr><td>짧은 견제 반복</td><td>빠른 단타 → 짧은 빈틈 → 반복, 일정 횟수 후 긴 휴식</td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">짧은 빈틈마다 공격을 끼워 넣음</span></td>
+<td class="c"><span class="mark m-dn">▼</span><span class="why">짧은 빈틈엔 욕심을 줄여야 함</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">견제 사거리 밖에서 칠 수 있으면 유리</span></td>
+<td>마지막 긴 휴식 → 망치</td></tr>
+<tr><td>고정 위치 연속 공격</td><td>전방으로 여러 번 공격 → 마지막 공격 후 긴 경직</td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">중간에 끼울지 마지막까지 기다릴지 선택</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">연속 공격 중엔 불리, 마지막 경직에 강한 보상</span></td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">범위 밖을 유지하며 연속 타격</span></td>
+<td>—</td></tr>
+<tr><td>슈퍼아머 강공</td><td>긴 선딜, 맞아도 끊기지 않는 강공</td>
+<td class="c"><span class="mark m-dn">▼</span><span class="why">경직이 안 걸려 맞딜하면 손해</span></td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">스태거로 슈퍼아머를 깨 강공 취소</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">거리를 벌리며 누적</span></td>
+<td>강공 후딜 → 검 연환참</td></tr>
+<tr><td>잡기</td><td>근접 범위, 흘려베기 불가</td>
+<td class="c"><span class="mark m-dn">▼</span><span class="why">받아낼 수 없어 근접 리스크</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">선딜에 스태거로 끊기 가능</span></td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">잡기 범위 밖에서 공격</span></td>
+<td>잡기가 빗나가면 긴 후딜 → 검</td></tr>
+
+<tr class="cat cat-range"><td colspan="6">원거리</td></tr>
+<tr><td>주기적 후퇴 사격</td><td>플레이어가 접근하면 후퇴 → 발사 준비 → 투사체</td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">파고베기 · 하이점프로 접근</span></td>
+<td class="c"><span class="mark m-dn">▼</span><span class="why">준비한 공격을 헛치기 쉬움</span></td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">후퇴 거리가 사거리 안이면 계속 공격</span></td>
+<td>세 번째 사격 뒤 긴 재장전 → 망치</td></tr>
+<tr><td>중거리 압박 후 근접 빈틈</td><td>중 · 원거리 구간에 공격 → 몸 근처는 안전 → 잠시 정지</td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">근접 위치를 유지하며 공격</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">가까이 자리 잡으면 긴 공격을 넣기 좋음</span></td>
+<td class="c"><span class="mark m-dn">▼</span><span class="why">평소 거리가 위험 구간</span></td>
+<td>패턴 사이 공격이 멈추는 정지 구간 → 창 집중연격</td></tr>
+<tr><td>느린 대형 투사체</td><td>바위 · 포탄처럼 크고 느린 투사체</td>
+<td class="c"><span class="mark m-dn">▼</span><span class="why">흘려베기로 받을 수 없음</span></td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">휘둘러 되받아치기 → 큰 스태거</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">피하며 견제</span></td>
+<td>투사체 사이 간격을 길게 → 검 접근</td></tr>
+<tr><td>엄폐 후 짧은 노출 사격</td><td>엄폐 → 잠깐 나와서 사격 → 다시 엄폐</td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">노출 순간 끼워 넣기</span></td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">노출 순간 한 방, 엄폐물째 파쇄</span></td>
+<td class="c"><span class="mark m-dn">▼</span><span class="why">출혈 누적이 끊김</span></td>
+<td>엄폐 시간을 출혈 감소 유예보다 짧게 → 창 누적 유지</td></tr>
+
+<tr class="cat cat-air"><td colspan="6">공중</td></tr>
+<tr><td>착지형 급강하</td><td>공중에서 조준 → 급강하 → 지면에 박혀 긴 경직</td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">하이점프로 공중 견제하거나 착지 후 공격</span></td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">착지 지점과 시점을 읽어 강타</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">공중에서 닿으면 누적, 급강하 대응 필요</span></td>
+<td>—</td></tr>
+<tr><td>고공 정지 + 아래로 공격</td><td>높은 곳에 떠서 아래로 공격</td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">하이점프로 짧게 닿음</span></td>
+<td class="c"><span class="mark m-dn">▼</span><span class="why">닿지 않음</span></td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">위 공격 사거리</span></td>
+<td>주기적으로 낮게 하강 → 망치 올려깨기(추락)</td></tr>
+
+<tr class="cat cat-zone"><td colspan="6">지형 · 장판</td></tr>
+<tr><td>추적형 지연 폭발</td><td>플레이어 발밑 표시 → 잠시 후 폭발, 여러 번 반복 → 종료 후 휴식</td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">짧은 공격과 이동을 번갈아 수행</span></td>
+<td class="c"><span class="mark m-dn">▼</span><span class="why">차지 · 분쇄격 위치와 시간이 제한됨</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">집중연격은 어렵지만 물러찌르기로 대응</span></td>
+<td>종료 후 휴식 → 망치</td></tr>
+
+<tr class="cat cat-guard"><td colspan="6">방어</td></tr>
+<tr><td>전방 방어 후 반격</td><td>전면 방어 → 접근에 반격 → 빗나가면 측후면 노출</td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">반격을 유도하고 뒤로 돌아 공격</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">방어에 스태거가 쌓이게 하면 정면 압박 가능</span></td>
+<td class="c"><span class="mark m-dn">▼</span><span class="why">정면 연사 비효율, 대형 적은 돌진 통과 불가</span></td>
+<td>반격이 빗나간 뒤 측후면 노출 시간 → 창 집중연격</td></tr>
+<tr><td>갑옷</td><td>타격마다 고정 피해 감산</td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">보통</span></td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">고피해라 감산 영향이 작음</span></td>
+<td class="c"><span class="mark m-dn">▼</span><span class="why">저피해 다타라 감산을 그대로 맞음</span></td>
+<td>갑옷 파괴 후 감산 해제 → 창</td></tr>
+
+<tr class="cat cat-mob"><td colspan="6">다수</td></tr>
+<tr><td>호위 뒤 준비 공격</td><td>앞의 적들이 접근을 막음 → 뒤의 적이 긴 공격 준비</td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">전열을 빠르게 처리하거나 위로 접근</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">지면강타로 전열을 함께 압박</span></td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">꿰뚫기로 전열 너머 공격</span></td>
+<td>—</td></tr>
+<tr><td>소형 군집 포위</td><td>체력 낮은 다수가 둘러쌈</td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">빠른 공속 · 연환참</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">지면강타는 유효, 느린 공속은 불리</span></td>
+<td class="c"><span class="mark m-dn">▼</span><span class="why">한 마리씩 낮은 피해</span></td>
+<td>일렬로 몰려오는 구간 → 창 꿰뚫기</td></tr>
+
+<tr class="cat cat-long"><td colspan="6">지속</td></tr>
+<tr><td>고체력 탱커</td><td>느리고 몸이 크며 오래 노출됨</td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">보통</span></td>
+<td class="c"><span class="mark m-mid">–</span><span class="why">보통</span></td>
+<td class="c"><span class="mark m-up">▲</span><span class="why">출혈 폭발을 반복해서 넣음</span></td>
+<td>—</td></tr>
+
+</tbody>
+</table>
+</div>
+
+<div class="tally">
+  <div class="sw"><b>검</b> <span class="cnt">▲5 · ▼3</span> — 무난한 대응형</div>
+  <div class="hm"><b>망치</b> <span class="cnt">▲6 · ▼5</span> — 하이리스크형</div>
+  <div class="sp"><b>창</b> <span class="cnt">▲6 · ▼5</span> — 거리 의존형</div>
+</div>
+
+<div class="principle">
+  <h4 style="margin:0 0 6px">패턴 조합 원칙</h4>
+  <ul>
+    <li>불리한 무기에도 자기 방식으로 보상받을 기회를 하나씩 남김 (표의 보상 구간)</li>
+    <li>같은 돌진이라도 빈틈이 어디에 오느냐에 따라 상성이 뒤집힘 — 근처에서 멈추면 망치에 유리, 지나쳐 멀리 이탈하면 망치에 불리</li>
+    <li>망치에 불리하게 만들 때는 긴 대기 자체보다 돌진 후 멀리 이탈하거나 짧게 멈췄다 다시 움직이는 조건이 핵심</li>
+  </ul>
+</div>
+
+</div>
+<script>
+(function(){
+  var KEY = 'weapon-doc:' + (document.body.getAttribute('data-rev') || '1');
+  var wrap = document.querySelector('.wrap');
+  var btnEdit = document.getElementById('btnEdit');
+  var statusEl = document.getElementById('tbStatus');
+  var editing = false, lastRow = null, timer = null;
+  var CYCLE = { '▲': ['▼', 'm-dn'], '▼': ['–', 'm-mid'], '–': ['▲', 'm-up'] };
+  var HELP = '글자를 눌러 바로 수정 · ▲▼– 누르면 바뀜 · 표 칸을 누른 뒤 행 추가/삭제';
+
+  function setStatus(t){ statusEl.textContent = t; }
+
+  function tally(){
+    var t = document.getElementById('matchup'); if (!t) return;
+    var cnt = [[0,0],[0,0],[0,0]];
+    t.querySelectorAll('tbody tr:not(.cat)').forEach(function(tr){
+      [2,3,4].forEach(function(ci, k){
+        var td = tr.children[ci]; var m = td && td.querySelector('.mark'); if (!m) return;
+        var s = m.textContent.trim();
+        if (s === '▲') cnt[k][0]++; else if (s === '▼') cnt[k][1]++;
+      });
+    });
+    document.querySelectorAll('.tally .cnt').forEach(function(el, k){
+      if (cnt[k]) el.textContent = '▲' + cnt[k][0] + ' · ▼' + cnt[k][1];
+    });
+  }
+
+  function bars(){
+    var rows = document.querySelectorAll('.bar'); var vals = [], max = 0;
+    rows.forEach(function(r){ var v = parseFloat((r.querySelector('.val')||{}).textContent); vals.push(v); if (v > max) max = v; });
+    rows.forEach(function(r, i){ var f = r.querySelector('.fill'); if (f && max > 0 && !isNaN(vals[i])) f.style.width = (vals[i] / max * 66.6).toFixed(1) + '%'; });
+  }
+
+  function save(){
+    try {
+      localStorage.setItem(KEY, wrap.innerHTML);
+      setStatus('자동 저장됨 ' + new Date().toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit'}) + ' · 파일로 남기려면 HTML로 저장');
+    } catch (e) { setStatus('이 화면에서는 자동 저장이 안 돼. HTML로 저장을 눌러 파일로 남겨줘'); }
+  }
+  function queue(){ clearTimeout(timer); timer = setTimeout(save, 600); }
+
+  function lockMarks(on){
+    wrap.querySelectorAll('.mark, .cnt').forEach(function(m){
+      if (on) m.setAttribute('contenteditable', 'false'); else m.removeAttribute('contenteditable');
+    });
+  }
+
+  function selectRow(tr){
+    if (lastRow) lastRow.classList.remove('row-sel');
+    lastRow = tr || null;
+    if (lastRow) lastRow.classList.add('row-sel');
+  }
+
+  function setEdit(on){
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    if (on) wrap.setAttribute('contenteditable', 'true'); else wrap.removeAttribute('contenteditable');
+    lockMarks(on);
+    if (!on) selectRow(null);
+    btnEdit.textContent = on ? '편집 끝내기' : '편집하기';
+    document.querySelectorAll('.tb-edit').forEach(function(b){ b.disabled = !on; });
+    setStatus(on ? HELP : '');
+  }
+
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved) { wrap.innerHTML = saved; setStatus('이전에 고친 내용을 불러왔어 (원래대로 → 수정 취소)'); }
+  } catch (e) {}
+
+  btnEdit.addEventListener('click', function(){ setEdit(!editing); });
+
+  document.addEventListener('click', function(e){
+    if (!editing) return;
+    var tr = e.target.closest('.wrap tbody tr'); if (tr) selectRow(tr);
+    var m = e.target.closest('.mark');
+    if (!m || m.closest('.legend')) return;
+    e.preventDefault();
+    var n = CYCLE[m.textContent.trim()]; if (!n) return;
+    m.textContent = n[0];
+    m.classList.remove('m-up', 'm-dn', 'm-mid'); m.classList.add(n[1]);
+    tally(); queue();
+  });
+
+  document.addEventListener('selectionchange', function(){
+    if (!editing) return;
+    var sel = window.getSelection(); if (!sel || !sel.rangeCount) return;
+    var node = sel.anchorNode; var el = node && (node.nodeType === 1 ? node : node.parentElement);
+    var tr = el && el.closest('.wrap tbody tr'); if (tr && tr !== lastRow) selectRow(tr);
+  });
+
+  wrap.addEventListener('input', function(){ if (editing) { tally(); bars(); queue(); } });
+
+  wrap.addEventListener('paste', function(e){
+    if (!editing) return;
+    e.preventDefault();
+    var t = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, t);
+  });
+
+  document.getElementById('btnAdd').addEventListener('click', function(){
+    if (!lastRow) { setStatus('먼저 표에서 행을 추가할 위치의 칸을 눌러줘'); return; }
+    var c = lastRow.cloneNode(true);
+    c.classList.remove('row-sel');
+    c.querySelectorAll('td').forEach(function(td){
+      var m = td.querySelector('.mark'), why = td.querySelector('.why');
+      if (m) { m.textContent = '–'; m.className = 'mark m-mid'; if (why) why.textContent = '이유'; }
+      else if (td.colSpan > 1) td.textContent = '새 분류';
+      else td.textContent = '내용';
+    });
+    lastRow.after(c);
+    lockMarks(true); selectRow(c); tally(); queue();
+  });
+
+  document.getElementById('btnDel').addEventListener('click', function(){
+    if (!lastRow) { setStatus('먼저 지울 행의 칸을 눌러줘'); return; }
+    if (lastRow.parentElement.children.length <= 1) { setStatus('표의 마지막 행은 지울 수 없어'); return; }
+    if (!confirm('선택한 행을 지울까?')) return;
+    lastRow.remove(); lastRow = null; tally(); queue();
+  });
+
+  document.getElementById('btnSave').addEventListener('click', function(){
+    var was = editing; setEdit(false);
+    var keepStatus = statusEl.textContent; statusEl.textContent = '';
+    var oldRev = document.body.getAttribute('data-rev');
+    document.body.setAttribute('data-rev', String(Date.now()));
+    var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    document.body.setAttribute('data-rev', oldRev);
+    var p = function(n){ return String(n).padStart(2, '0'); }, d = new Date();
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], {type: 'text/html'}));
+    a.download = '무기_시스템_기획_종합_' + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()) + '.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+    if (was) setEdit(true);
+    setStatus('저장한 파일이 다운로드 폴더에 생겼어. 다음엔 그 파일을 열어서 이어서 고치면 돼');
+  });
+
+  document.getElementById('btnReset').addEventListener('click', function(){
+    if (!confirm('이 파일을 연 뒤 고친 내용을 모두 버리고 원래대로 돌릴까?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  });
+})();
+</script>
+</body>
+</html>

@@ -121,7 +121,7 @@ namespace Exiled
             MonsterTable.Row data = table != null ? table.Get(monsterIndex) : null;
             if (data == null)
             {
-                Debug.LogWarning($"[Exiled] 몬스터 '{monsterIndex}' 가 MONSTER 테이블에 없습니다 (Exiled > 테이블 → 게임 반영 (MONSTER)).", this);
+                Debug.LogWarning($"[Exiled] 몬스터 '{monsterIndex}' 가 MONSTER 테이블에 없습니다 (Exiled > 테이블 → 게임 반영 (전체)).", this);
                 enabled = false;
                 return;
             }
