@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b99fda30800f44d45988836e6864c0f9, type: 3}
+  m_Name: MonsterTable
+  m_EditorClassIdentifier: Assembly-CSharp::Exiled.MonsterTable
+  rows:
+  - index: TEST_DUMMY
+    nameKey: 0
+    name: "\uD14C\uC2A4\uD2B8 \uB354\uBBF8"
+    bodyType: 0
+    aiMode: 0
+    movesetId: 
+    size: {x: 1, y: 1.5}
+    eyeHeight: 1.3
+    moveSpeed: 0
+    hp: 100
+    staggerEndurance: 30
+    bleedThreshold: 10
+    armor: 0
+    slashNegation: 0
+    strikeNegation: 0
+    thrustNegation: 0
+    fireNegation: 0
+    electricNegation: 0
+  - index: TEST_MONSTER
+    nameKey: 0
+    name: "\uD14C\uC2A4\uD2B8 \uBAAC\uC2A4\uD130 (\uACF5\uACA9 \uD615\uD0DC \uC804\uBD80)"
+    bodyType: 0
+    aiMode: 1
+    movesetId: MOVESET_TEST
+    size: {x: 1, y: 1.5}
+    eyeHeight: 1.3
+    moveSpeed: 3.5
+    hp: 100
+    staggerEndurance: 30
+    bleedThreshold: 10
+    armor: 0
+    slashNegation: 0
+    strikeNegation: 0
+    thrustNegation: 0
+    fireNegation: 0
+    electricNegation: 0
+  moveset:
+  - nodeId: TEST_JAB
+    group: MOVESET_TEST
+    skillId: MON_JAB
+    weight: 1
+    prevNodeId: 
+    memo: "\uC9E7\uC740 \uACAC\uC81C \uBC18\uBCF5"
+  - nodeId: TEST_FLURRY
+    group: MOVESET_TEST
+    skillId: MON_FLURRY
+    weight: 1
+    prevNodeId: 
+    memo: "\uACE0\uC815 \uC704\uCE58 \uC5F0\uC18D \uACF5\uACA9"
+  - nodeId: TEST_HEAVY
+    group: MOVESET_TEST
+    skillId: MON_HEAVY
+    weight: 1
+    prevNodeId: 
+    memo: "\uC288\uD37C\uC544\uBA38 \uAC15\uACF5"
+  - nodeId: TEST_RUSH
+    group: MOVESET_TEST
+    skillId: MON_RUSH
+    weight: 1
+    prevNodeId: 
+    memo: "\uADFC\uC811 \uC815\uC9C0\uD615 \uB3CC\uC9C4"

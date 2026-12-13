@@ -42,6 +42,8 @@ namespace Exiled
         public float bleed;
         /// <summary>조건부 배율 — BreakBonus: 무너진 적 피해, Launch: 비행형 스태거 (0 = 없음)</summary>
         public float bonus;
+        /// <summary>맞은 쪽만 멈추는 시간 (초). SKILL 테이블 HitStop 열</summary>
+        public float hitStop;
         public Element element;
         public HitFlags flags;
         public WeaponType weapon;

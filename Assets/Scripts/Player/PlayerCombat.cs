@@ -363,6 +363,7 @@ namespace Exiled
                 stagger = def.damage * stats.StaggerRateOf(weapon) * staggerScale,
                 bleed = bleed,
                 bonus = bonus,
+                hitStop = def.hitStop,
                 element = element,
                 flags = flags,
                 weapon = weapon,

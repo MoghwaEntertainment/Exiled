@@ -113,6 +113,13 @@ namespace Exiled
         float actionLockUntil = -10f;
         float skillMoveSpeed;
 
+        // 피격 (PlayerHurt 에서 Hurt 호출): Frozen 상태를 빌려 씀 — 히트스톱 동안 멈춤 → 경직 동안 넉백
+        bool hurtActive;
+        float hurtStopLeft;
+        float hurtKnockLeft;
+        float hurtKnockSpeed;
+        int hurtDir;
+
         // 기타
         float stateTimer;
         bool respawnPending;
@@ -803,10 +810,69 @@ namespace Exiled
             if (stats.pogoResetsAirMoves) ResetAirMoves();
         }
 
+        /// <summary>몬스터에게 맞는 중 (히트스톱 + 경직). 이 동안 입력 · 공격 없음</summary>
+        public bool IsHurt => hurtActive;
+
+        /// <summary>
+        /// 피격 — 히트스톱 동안 그 자리에 멈춘 뒤, 경직 시간 동안 dir 쪽으로 넉백 거리만큼 밀린다 (벽에 막히면 덜 감).
+        /// 진행 중인 대시 · 돌진 · 갈고리 · 스킬 이동은 끊긴다. PlayerHurt 가 부른다.
+        /// </summary>
+        public void Hurt(int dir, float hitStop, float knockbackDistance, float stunTime)
+        {
+            if (stats == null) return;
+            if (State == PlayerState.Frozen && !hurtActive) return; // 가시 복귀 · 연출 중이면 무시
+            float now = Time.time;
+            if (State == PlayerState.Grapple) EndGrapple(false);
+            if (IsDashing) EndDash(now);
+            if (State == PlayerState.Rush) EndRush();
+            BreakRoot();
+            State = PlayerState.Frozen;
+            respawnPending = false;
+            hurtActive = true;
+            hurtStopLeft = Mathf.Max(0f, hitStop);
+            stunTime = Mathf.Max(0f, stunTime);
+            stateTimer = hurtStopLeft + stunTime;
+            hurtDir = dir >= 0 ? 1 : -1;
+            hurtKnockLeft = stunTime > 0f ? Mathf.Max(0f, knockbackDistance) : 0f;
+            hurtKnockSpeed = stunTime > 0f ? hurtKnockLeft / stunTime : 0f;
+            rb.linearVelocity = Vector2.zero;
+            IsWallSliding = false;
+            jumpRising = false;
+            ActionId++;
+        }
+
+        void TickHurt(float dt)
+        {
+            stateTimer -= dt;
+            if (hurtStopLeft > 0f)
+            {
+                hurtStopLeft -= dt;
+                rb.linearVelocity = Vector2.zero;
+            }
+            else
+            {
+                float step = Mathf.Min(hurtKnockSpeed * dt, hurtKnockLeft);
+                if (WallDirection == hurtDir) step = 0f;
+                hurtKnockLeft -= step;
+                float vy = 0f;
+                if (!IsGrounded)
+                {
+                    vy = rb.linearVelocity.y - stats.Gravity * stats.fallGravityMultiplier * dt;
+                    if (vy < -stats.maxFallSpeed) vy = -stats.maxFallSpeed;
+                }
+                rb.linearVelocity = new Vector2(dt > 0f ? hurtDir * step / dt : 0f, vy);
+            }
+            if (stateTimer > 0f) return;
+            hurtActive = false;
+            State = PlayerState.Normal;
+            ClampHorizontalToMoveSpeed();
+        }
+
         /// <summary>가시 등에 닿음 → 잠깐 멈췄다가 마지막 안전 지점으로</summary>
         public void HitHazard()
         {
-            if (State == PlayerState.Frozen) return;
+            if (State == PlayerState.Frozen && !hurtActive) return;
+            hurtActive = false;
             if (State == PlayerState.Grapple) EndGrapple(false);
             BreakRoot();
             State = PlayerState.Frozen;
@@ -821,6 +887,7 @@ namespace Exiled
             if (State == PlayerState.Grapple) EndGrapple(false);
             BreakRoot();
             actionLockUntil = -10f;
+            hurtActive = false;
             State = PlayerState.Normal;
             stateTimer = 0f;
             respawnPending = false;
@@ -837,6 +904,7 @@ namespace Exiled
 
         void TickFrozen(float dt)
         {
+            if (hurtActive) { TickHurt(dt); return; }
             rb.linearVelocity = Vector2.zero;
             stateTimer -= dt;
             if (stateTimer > 0f) return;

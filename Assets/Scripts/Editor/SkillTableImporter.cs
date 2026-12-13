@@ -10,20 +10,22 @@ using UnityEngine;
 namespace Exiled.EditorTools
 {
     /// <summary>
-    /// SKILL 테이블 → 공격 · 스킬 수치.
-    ///   Assets/Table/SKILL.xlsm 의 SKILL 시트 (1행 = 스킬 하나, 1 · 2행이 머리글: 묶음 이름 / 열 이름)
-    ///   → [SkillKey] 가 붙은 PlayerCombatStats · PlayerMovementStats 필드
+    /// SKILL 테이블 → 공격 · 스킬 수치. Assets/Table/SKILL.xlsm (1행 = 스킬 하나, 1 · 2행이 머리글: 묶음 이름 / 열 이름)
+    ///   1. SKILL 시트 → [SkillKey] 가 붙은 PlayerCombatStats · PlayerMovementStats 필드 (플레이어)
+    ///   2. SKILL · PROJECTILE 시트 전체 → Assets/Resources/Tables/SkillTable.asset (몬스터처럼 Index 로 찾아 쓰는 쪽)
     /// 엑셀에서 저장한 뒤 Unity 로 돌아오면 자동으로 다시 반영된다. 수동: 메뉴 Exiled > 테이블 → 게임 반영 (SKILL).
     /// 흐름은 테이블 → 에셋 한 방향이라, 인스펙터에서 바꾼 값은 다음 반영 때 테이블 값으로 덮인다.
-    ///   is_use = None → 그 행은 건너뜀 (에셋 값 유지),  '~' 로 시작하는 열은 설명용이라 읽지 않는다.
-    ///   빈칸 = Template_SKILL 의 Default (10만분율 열은 100000, 나머지는 0)
-    ///   게임이 아직 쓰지 않는 행(예: 나중에 넣을 몬스터 공격)은 경고 없이 목록만 남긴다.
+    ///   is_use = None → 그 행은 건너뜀 (플레이어 에셋 값 유지, SkillTable 에도 넣지 않음)
+    ///   '~' 로 시작하는 열은 설명용 (SkillTable 에는 ~Memo 만 표시용으로 담음)
+    ///   빈칸 = Template_SKILL 의 Default (10만분율 열은 100000, Repeat_Count 는 1, Knockback · Stun_Time 은 GameConfig 값, 나머지는 0)
+    ///   글자 값(Move_Type 등)은 밑줄을 빼고 이름을 맞춘다: DASH_THROUGH → SkillMoveType.DashThrough
     /// </summary>
     public class SkillTableImporter : AssetPostprocessor
     {
         public const string TablePath = "Assets/Table/SKILL.xlsm";
         const string SheetName = "SKILL";
-        const double RateScale = 100000.0;
+        const string ProjectileSheet = "PROJECTILE";
+        const double RateScale = TableRows.RateScale;
 
         static readonly Type[] TargetTypes = { typeof(PlayerMovementStats), typeof(PlayerCombatStats) };
 
@@ -73,6 +75,17 @@ namespace Exiled.EditorTools
         [MenuItem("Exiled/테이블 → 게임 반영 (SKILL)", priority = 20)]
         static void ImportFromMenu() => Import(true);
 
+        /// <summary>SkillTable 에셋이 아직 없으면 (처음 열 때) 한 번 반영해 둔다</summary>
+        [InitializeOnLoadMethod]
+        static void ImportIfMissing()
+        {
+            EditorApplication.delayCall += () =>
+            {
+                if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+                if (!File.Exists(SkillTable.AssetPath) && File.Exists(TablePath)) Import(false);
+            };
+        }
+
         public static void Import(bool showDialog)
         {
             if (!File.Exists(TablePath))
@@ -83,10 +96,11 @@ namespace Exiled.EditorTools
 
             var report = new StringBuilder();
             int warnings = 0;
-            Dictionary<string, Dictionary<string, string>> rows;
+            List<TableRow> list, projectiles;
             try
             {
-                rows = ReadRows(TablePath, report, ref warnings);
+                list = TableRows.Read(TablePath, SheetName, "Index", true, report, ref warnings);
+                projectiles = TableRows.Read(TablePath, ProjectileSheet, "Index", true, report, ref warnings, true);
             }
             catch (IOException e)
             {
@@ -98,6 +112,9 @@ namespace Exiled.EditorTools
                 Debug.LogError($"[Exiled] {TablePath} 형식 오류: {e.Message}");
                 return;
             }
+
+            var rows = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
+            foreach (TableRow r in list) rows[r.key] = r.values;
 
             var usedRows = new HashSet<string>(StringComparer.Ordinal);
             int changed = 0, assetCount = 0;
@@ -118,11 +135,13 @@ namespace Exiled.EditorTools
             }
 
             var unused = new List<string>();
-            foreach (string index in rows.Keys)
-                if (!usedRows.Contains(index)) unused.Add(index);
-            if (unused.Count > 0) report.AppendLine("  · 게임에서 아직 쓰지 않는 행: " + string.Join(", ", unused));
+            foreach (TableRow r in list)
+                if (!usedRows.Contains(r.key) && r["Skill_Type"] != "MONSTER_ATK") unused.Add(r.key);
+            if (unused.Count > 0) report.AppendLine("  · 플레이어가 아직 쓰지 않는 행: " + string.Join(", ", unused));
 
-            string summary = $"[Exiled] SKILL 반영 — 스킬 {rows.Count}행, 바뀐 값 {changed}개 (에셋 {assetCount}개), 경고 {warnings}개";
+            int projectileCount = ExportRuntime(list, projectiles, report, ref warnings);
+
+            string summary = $"[Exiled] SKILL 반영 — 스킬 {rows.Count}행 · 투사체 {projectileCount}행, 플레이어 값 바뀜 {changed}개 (에셋 {assetCount}개), 경고 {warnings}개";
             string detail = report.Length > 0 ? summary + "\n" + report : summary;
             if (warnings > 0) Debug.LogWarning(detail);
             else Debug.Log(detail);
@@ -236,70 +255,103 @@ namespace Exiled.EditorTools
             return true;
         }
 
-        // ───────────────────────── 시트 읽기 ─────────────────────────
+        // ───────────────────────── SkillTable 에셋 ─────────────────────────
 
-        /// <summary>Index → (열 이름 → 셀 문자열)</summary>
-        static Dictionary<string, Dictionary<string, string>> ReadRows(string path, StringBuilder report, ref int warnings)
+        /// <summary>SKILL · PROJECTILE 전체 → SkillTable.asset. 투사체 행 수를 돌려준다</summary>
+        static int ExportRuntime(List<TableRow> list, List<TableRow> projectiles, StringBuilder report, ref int warnings)
         {
-            SortedDictionary<int, Dictionary<int, string>> sheet = XlsxReader.ReadSheet(path, SheetName);
+            SkillTable table = TableRows.GetOrCreate<SkillTable>(SkillTable.AssetPath);
+            Undo.RecordObject(table, "SKILL 반영");
+            table.rows.Clear();
+            foreach (TableRow r in list) table.rows.Add(ToRow(r, report, ref warnings));
 
-            // 머리글: 'Index' 가 있는 행 = 묶음 이름 · 단일 열 이름, 그 다음 행 = 묶음 아래 열 이름
-            int headerRow = -1;
-            Dictionary<int, string> top = null;
-            foreach (KeyValuePair<int, Dictionary<int, string>> row in sheet)
+            table.projectiles.Clear();
+            if (projectiles == null)
             {
-                foreach (KeyValuePair<int, string> cell in row.Value)
-                {
-                    if (cell.Value == null || cell.Value.Trim() != "Index") continue;
-                    headerRow = row.Key;
-                    top = row.Value;
-                    break;
-                }
-                if (top != null) break;
+                report.AppendLine($"  ! {ProjectileSheet} 시트가 없습니다 — 투사체 없음");
+                warnings++;
             }
-            if (top == null) throw new InvalidDataException($"{SheetName} 시트에서 Index 머리글을 찾지 못했습니다.");
-            sheet.TryGetValue(headerRow + 1, out Dictionary<int, string> sub);
-            sub = sub ?? new Dictionary<int, string>();
+            else
+            {
+                foreach (TableRow r in projectiles) table.projectiles.Add(ToProjectile(r, report, ref warnings));
+            }
+            table.Invalidate();
 
-            var names = new Dictionary<int, string>();
-            var columns = new HashSet<int>(top.Keys);
-            columns.UnionWith(sub.Keys);
-            foreach (int c in columns)
+            foreach (SkillTable.Row row in table.rows)
             {
-                string name = Get(sub, c).Trim();
-                if (name.Length == 0) name = Get(top, c).Trim();
-                if (name.Length == 0 || name.StartsWith("~")) continue;
-                names[c] = name;
-            }
-            int colIndex = -1, colUse = -1;
-            foreach (KeyValuePair<int, string> n in names)
-            {
-                if (n.Value == "Index") colIndex = n.Key;
-                else if (n.Value == "is_use") colUse = n.Key;
+                if (!row.HasProjectile || table.GetProjectile(row.projectileId) != null) continue;
+                report.AppendLine($"  ! {row.index}.Projectile_ID: {ProjectileSheet} 에 없는 '{row.projectileId}' (is_use None 이면 빠짐)");
+                warnings++;
             }
 
-            var result = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
-            foreach (KeyValuePair<int, Dictionary<int, string>> row in sheet)
-            {
-                if (row.Key <= headerRow + 1) continue;
-                Dictionary<int, string> cells = row.Value;
-                string index = Get(cells, colIndex).Trim();
-                if (index.Length == 0) continue;
-                if (string.Equals(Get(cells, colUse).Trim(), "None", StringComparison.OrdinalIgnoreCase)) continue;
-                if (result.ContainsKey(index))
-                {
-                    report.AppendLine($"  ! {row.Key}행 {index}: 중복 Index — 먼저 나온 행을 씀");
-                    warnings++;
-                    continue;
-                }
-                var values = new Dictionary<string, string>(StringComparer.Ordinal);
-                foreach (KeyValuePair<int, string> n in names) values[n.Value] = Get(cells, n.Key);
-                result.Add(index, values);
-            }
-            return result;
+            EditorUtility.SetDirty(table);
+            AssetDatabase.SaveAssetIfDirty(table);
+            return table.projectiles.Count;
         }
 
-        static string Get(Dictionary<int, string> cells, int col) =>
-            col >= 0 && cells.TryGetValue(col, out string s) && s != null ? s : string.Empty;
+        static SkillTable.Row ToRow(TableRow r, StringBuilder report, ref int warnings)
+        {
+            const string S = SheetName;
+            return new SkillTable.Row
+            {
+                index = r.key,
+                skillType = r["Skill_Type"],
+                weaponType = r["Weapon_Type"],
+                memo = r["~Memo"],
+                hitTime = TableRows.Number(r, "Hit_Time", 0f, S, report, ref warnings),
+                activeTime = TableRows.Number(r, "Active_Time", 0f, S, report, ref warnings),
+                hitInterval = TableRows.Number(r, "Hit_Interval", 0f, S, report, ref warnings),
+                cooldown = TableRows.Number(r, "Cooldown", 0f, S, report, ref warnings),
+                inputWindow = TableRows.Number(r, "Input_Window", 0f, S, report, ref warnings),
+                lagTime = TableRows.Number(r, "Lag_Time", 0f, S, report, ref warnings),
+                armorStart = TableRows.Number(r, "Armor_Start", 0f, S, report, ref warnings),
+                armorEnd = TableRows.Number(r, "Armor_End", 0f, S, report, ref warnings),
+                offset = new Vector2(TableRows.Number(r, "Offset_X", 0f, S, report, ref warnings), TableRows.Number(r, "Offset_Y", 0f, S, report, ref warnings)),
+                size = new Vector2(TableRows.Number(r, "Size_X", 0f, S, report, ref warnings), TableRows.Number(r, "Size_Y", 0f, S, report, ref warnings)),
+                moveDistance = TableRows.Number(r, "Move_Distance", 0f, S, report, ref warnings),
+                moveSpeed = TableRows.Number(r, "Move_Speed", 0f, S, report, ref warnings),
+                effectiveRange = TableRows.Number(r, "Effective_Range", 0f, S, report, ref warnings),
+                projectileId = TableRows.Text(r, "Projectile_ID", true),
+                damageType = r["Damage_Type"],
+                motionValue = TableRows.Rate(r, "Motion_Value", S, report, ref warnings),
+                hitStop = TableRows.Number(r, "HitStop", 0f, S, report, ref warnings),
+                staggerRate = TableRows.Rate(r, "Stagger_Rate", S, report, ref warnings),
+                bleedRate = TableRows.Rate(r, "Bleed_Rate", S, report, ref warnings),
+                breakDamageRate = TableRows.Rate(r, "Break_Damage_Rate", S, report, ref warnings),
+                flyingStaggerRate = TableRows.Rate(r, "Flying_Stagger_Rate", S, report, ref warnings),
+                fpGain = TableRows.Number(r, "FP_Gain", 0f, S, report, ref warnings),
+                moveType = TableRows.Enum(r, "Move_Type", SkillMoveType.None, S, report, ref warnings),
+                hitOrigin = TableRows.Enum(r, "Hit_Origin", SkillHitOrigin.Self, S, report, ref warnings),
+                parryType = TableRows.Enum(r, "Parry_Type", SkillParryType.None, S, report, ref warnings),
+                repeatCount = Mathf.Max(1, TableRows.Int(r, "Repeat_Count", 1, S, report, ref warnings)),
+                vfx = TableRows.Text(r, "Vfx", true),
+                pattern = TableRows.Enum(r, "Pattern", SkillPattern.None, S, report, ref warnings),
+                tellVfx = TableRows.Text(r, "Tell_Vfx", true),
+                restTime = TableRows.Number(r, "Rest_Time", 0f, S, report, ref warnings),
+                knockback = TableRows.Number(r, "Knockback", -1f, S, report, ref warnings),
+                stunTime = TableRows.Number(r, "Stun_Time", -1f, S, report, ref warnings),
+                holdTime = TableRows.Number(r, "Hold_Time", 0f, S, report, ref warnings),
+            };
+        }
+
+        static SkillTable.Projectile ToProjectile(TableRow r, StringBuilder report, ref int warnings)
+        {
+            const string S = ProjectileSheet;
+            return new SkillTable.Projectile
+            {
+                index = r.key,
+                memo = r["~Memo"],
+                speed = TableRows.Number(r, "Speed", 0f, S, report, ref warnings),
+                size = new Vector2(TableRows.Number(r, "Size_X", 0f, S, report, ref warnings), TableRows.Number(r, "Size_Y", 0f, S, report, ref warnings)),
+                lifetime = TableRows.Number(r, "Lifetime", 0f, S, report, ref warnings),
+                gravity = TableRows.Number(r, "Gravity", 0f, S, report, ref warnings),
+                spawnOffset = new Vector2(TableRows.Number(r, "Spawn_Offset_X", 0f, S, report, ref warnings), TableRows.Number(r, "Spawn_Offset_Y", 0f, S, report, ref warnings)),
+                flyVfx = TableRows.Text(r, "Fly_Vfx", true),
+                hitVfx = TableRows.Text(r, "Hit_Vfx", true),
+                aim = TableRows.Enum(r, "Aim", ProjectileAim.Forward, S, report, ref warnings),
+                hitBack = TableRows.Enum(r, "Hit_Back", ProjectileHitBack.None, S, report, ref warnings),
+                backStagger = TableRows.Number(r, "Back_Stagger", 0f, S, report, ref warnings),
+            };
+        }
     }
 }

@@ -57,6 +57,18 @@ namespace Exiled
         [Tooltip("복귀 이동 속도 배율 (테이블 RATE: 100000 = 1배)")]
         [TableKey("Aggro_ReturnSpeedRate")] public float returnSpeedRate = 0.5f;
 
+        [Header("플레이어 피격 (PlayerHurt)")]
+        [Tooltip("넉백 거리, 맞은 반대쪽으로 (m)")]
+        [TableKey("Hurt_KnockbackDistance")] public float hurtKnockbackDistance = 1f;
+        [Tooltip("경직 (초). 히트스톱 뒤, 이 동안 넉백되고 입력 · 공격 불가")]
+        [TableKey("Hurt_StunTime")] public float hurtStunTime = 0.15f;
+        [Tooltip("무적 (초). 맞은 순간부터, 깜빡임")]
+        [TableKey("Hurt_InvincibleTime")] public float hurtInvincibleTime = 1f;
+
+        [Header("몬스터 무너짐 (스태거 누적이 MONSTER Stagger_Endurance 도달)")]
+        [Tooltip("무너진 동안 행동 불가 (초). 쓰던 스킬 취소, 비행형은 추락, 갑옷 파괴")]
+        [TableKey("Stagger_BreakTime")] public float staggerBreakTime = 2f;
+
         [Header("타격감 — 히트스톱 (맞은 캐릭터만 움직임 정지)")]
         [Tooltip("플레이어가 맞았을 때 플레이어만 정지 (초). 적이 맞을 때 정지는 공격마다 SKILL 테이블 HitStop 열. 몬스터 공격 행이 생기면 이 값도 그쪽으로 옮김")]
         [TableKey("HitStop_PlayerHurt")] public float hitStopPlayerHurt = 0.01f;

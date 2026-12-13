@@ -87,7 +87,7 @@ namespace Exiled.EditorTools
             Selection.activeGameObject = combat.gameObject;
         }
 
-        static PlayerAttackVfx Attach(PlayerCombat combat)
+        internal static PlayerAttackVfx Attach(PlayerCombat combat)
         {
             var vfx = combat.GetComponent<PlayerAttackVfx>();
             if (vfx == null) vfx = combat.gameObject.AddComponent<PlayerAttackVfx>();
@@ -97,7 +97,7 @@ namespace Exiled.EditorTools
             return vfx;
         }
 
-        static PlayerMoveVfx AttachMove(PlayerController pc)
+        internal static PlayerMoveVfx AttachMove(PlayerController pc)
         {
             var mv = pc.GetComponent<PlayerMoveVfx>();
             if (mv == null) mv = pc.gameObject.AddComponent<PlayerMoveVfx>();

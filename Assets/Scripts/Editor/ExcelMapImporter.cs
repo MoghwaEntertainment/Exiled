@@ -205,6 +205,13 @@ namespace Exiled.EditorTools
 
         static void CreateCamera(Transform root, PlayerController player, ExcelMapData map)
         {
+            // 카메라 프리팹 (Assets/Prefabs/MainCamera.prefab, CorePrefabs). 못 만들면 예전처럼 코드로 조립
+            Camera fromPrefab = CorePrefabs.InstantiateCamera(root, player);
+            if (fromPrefab != null)
+            {
+                ConfigureCamera(root, player, map, fromPrefab, fromPrefab.GetComponent<CameraFraming>());
+                return;
+            }
             var go = new GameObject("Main Camera");
             go.transform.SetParent(root, false);
             go.tag = "MainCamera";
@@ -228,22 +235,24 @@ namespace Exiled.EditorTools
             TestSceneBuilder.ConfigureMapCamera(camera, player, table);
             var go = camera.gameObject;
             var combat = player.GetComponent<PlayerCombat>();
-            var hud = go.AddComponent<VirtualHud>();
+            var hud = CorePrefabs.GetOrAdd<VirtualHud>(go);
             hud.player = player;
             hud.combat = combat;
-            var guide = go.AddComponent<CompositionGuide>();
+            var guide = CorePrefabs.GetOrAdd<CompositionGuide>(go);
             guide.framing = framing;
             guide.player = player;
             guide.combat = combat;
             guide.showGuide = guide.showHud = false;
 
             // GameInput은 메뉴가 없을 때만 추가한다. 여러 씬이 열려도 이 맵의 HUD를 사용한다.
-            var pause = player.gameObject.AddComponent<PauseMenu>();
+            var pause = CorePrefabs.GetOrAdd<PauseMenu>(player.gameObject);
             pause.input = player.input;
             pause.combat = combat;
             pause.hud = hud;
             camera.orthographicSize = framing.OrthoSize;
             go.transform.position = player.transform.position + new Vector3(0, framing.FloorToCenterOffset, -10);
+            CorePrefabs.RecordAll(go);
+            CorePrefabs.RecordAll(player.gameObject);
         }
 
         static void CreateBlock(Transform parent, ExcelMapData.Block block, Sprite sprite, PhysicsMaterial2D material)

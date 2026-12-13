@@ -77,12 +77,17 @@ namespace Exiled.EditorTools
                 scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
             }
 
-            PlayerController player = BuildPlayer(moveStats, combatStats);
+            // 플레이어 · 카메라는 프리팹 (Assets/Prefabs, CorePrefabs). 프리팹을 못 만들면 예전처럼 코드로 조립
+            PlayerController player = CorePrefabs.InstantiatePlayer(null);
+            if (player != null) player.transform.position = new Vector3(0f, 0.02f, 0f);
+            else player = BuildPlayer(moveStats, combatStats);
             BuildLevel();
             BuildCameraRoom();
             SetupCamera(player);
             SetupCameraSystems(Camera.main, player, BuildSpawns());
 
+            CorePrefabs.RecordAll(player.gameObject);
+            if (Camera.main != null) CorePrefabs.RecordAll(Camera.main.gameObject);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
             Selection.activeGameObject = player.gameObject;
@@ -134,7 +139,15 @@ namespace Exiled.EditorTools
 
         // ───────────────────────── 플레이어 ─────────────────────────
 
+        /// <summary>맵 생성기용 플레이어 — 플레이어 프리팹을 놓는다. 프리팹을 못 만들면 코드로 조립</summary>
         internal static PlayerController BuildMapPlayer(Transform parent, Sprite sprite, PhysicsMaterial2D material)
+        {
+            PlayerController fromPrefab = CorePrefabs.InstantiatePlayer(parent);
+            return fromPrefab != null ? fromPrefab : BuildRawMapPlayer(parent, sprite, material);
+        }
+
+        /// <summary>코드로 조립한 플레이어 (+ 리그). 플레이어 프리팹의 원본 구성</summary>
+        internal static PlayerController BuildRawMapPlayer(Transform parent, Sprite sprite, PhysicsMaterial2D material)
         {
             var movement = AssetDatabase.LoadAssetAtPath<PlayerMovementStats>(MoveStatsPath);
             var combat = AssetDatabase.LoadAssetAtPath<PlayerCombatStats>(CombatStatsPath);
@@ -215,6 +228,16 @@ namespace Exiled.EditorTools
         static void SetupCamera(PlayerController player)
         {
             Camera cam = Camera.main;
+            // 카메라 프리팹이 있으면 템플릿 씬의 카메라를 프리팹으로 바꾼다
+            if (cam == null || !PrefabUtility.IsPartOfPrefabInstance(cam.gameObject))
+            {
+                Camera fromPrefab = CorePrefabs.InstantiateCamera(null, player);
+                if (fromPrefab != null)
+                {
+                    if (cam != null) Object.DestroyImmediate(cam.gameObject);
+                    cam = fromPrefab;
+                }
+            }
             if (cam == null)
             {
                 var camGo = new GameObject("Main Camera");
@@ -246,6 +269,7 @@ namespace Exiled.EditorTools
             if (hud == null) hud = cam.gameObject.AddComponent<VirtualHud>();
             hud.player = player;
             hud.combat = player.GetComponent<PlayerCombat>();
+            CorePrefabs.RecordAll(cam.gameObject);
         }
 
         /// <summary>룸 이동 · 구역 세팅 · 화면 전환 연출</summary>
@@ -280,6 +304,7 @@ namespace Exiled.EditorTools
             framing.director = director;
 
             GetOrAdd<ScreenFader>(cam.gameObject);
+            CorePrefabs.RecordAll(cam.gameObject);
 
             return director;
         }
@@ -301,6 +326,7 @@ namespace Exiled.EditorTools
             EditorUtility.SetDirty(framing);
             EditorUtility.SetDirty(director);
             EditorUtility.SetDirty(menu);
+            CorePrefabs.RecordAll(cam.gameObject);
         }
 
         static Transform[] BuildSpawns()

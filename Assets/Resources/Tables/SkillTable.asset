@@ -1,0 +1,902 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f35b85c91b3577a4984c216874020035, type: 3}
+  m_Name: SkillTable
+  m_EditorClassIdentifier: Assembly-CSharp::Exiled.SkillTable
+  rows:
+  - index: ATK_FORWARD
+    skillType: BASIC_ATK
+    weaponType: COMMON
+    memo: "\uAE30\uBCF8 \uACF5\uACA9 \uC55E (\uC9C0\uC0C1). 2\uBAA8\uC158 \uAD50\uB300, \uC131\uB2A5 \uAC19\uC74C"
+    hitTime: 0
+    activeTime: 0.1
+    hitInterval: 0
+    cooldown: 0.3
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1.05, y: 0.95}
+    size: {x: 2, y: 1.1}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: WEAPON
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: ATK_UP
+    skillType: BASIC_ATK
+    weaponType: COMMON
+    memo: "\uAE30\uBCF8 \uACF5\uACA9 \uC704 (\uC9C0\uC0C1)"
+    hitTime: 0
+    activeTime: 0.1
+    hitInterval: 0
+    cooldown: 0.3
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0, y: 2.15}
+    size: {x: 1.3, y: 1.3}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: WEAPON
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: ATK_DOWN
+    skillType: BASIC_ATK
+    weaponType: COMMON
+    memo: "\uAE30\uBCF8 \uACF5\uACA9 \uC544\uB798 (\uC9C0\uC0C1)"
+    hitTime: 0
+    activeTime: 0.1
+    hitInterval: 0
+    cooldown: 0.3
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1, y: 0.35}
+    size: {x: 1.6, y: 0.7}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: WEAPON
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: ATK_AIR_FORWARD
+    skillType: BASIC_ATK
+    weaponType: COMMON
+    memo: "\uAE30\uBCF8 \uACF5\uACA9 \uC810\uD504 \uC55E"
+    hitTime: 0
+    activeTime: 0.1
+    hitInterval: 0
+    cooldown: 0.3
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1.05, y: 0.95}
+    size: {x: 2, y: 1.1}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: WEAPON
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: ATK_AIR_UP
+    skillType: BASIC_ATK
+    weaponType: COMMON
+    memo: "\uAE30\uBCF8 \uACF5\uACA9 \uC810\uD504 \uC704"
+    hitTime: 0
+    activeTime: 0.1
+    hitInterval: 0
+    cooldown: 0.3
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0, y: 2.15}
+    size: {x: 1.3, y: 1.3}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: WEAPON
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: ATK_AIR_DOWN
+    skillType: BASIC_ATK
+    weaponType: COMMON
+    memo: "\uD558\uB2E8 \uCCD0\uB0B4\uAE30 (\uACF5\uC911 \u2193+\uACF5\uACA9, \uD3EC\uACE0). \uBC1C \uC544\uB798 1.8m\uAE4C\uC9C0"
+    hitTime: 0
+    activeTime: 0.12
+    hitInterval: 0
+    cooldown: 0.3
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0, y: -0.825}
+    size: {x: 1.2, y: 1.95}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: WEAPON
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: ATK_DASH
+    skillType: BASIC_ATK
+    weaponType: COMMON
+    memo: "\uB300\uC2DC \uACF5\uACA9 (\uB3CC\uC9C4 \uC911 \xB7 \uB3CC\uC9C4 \uC9C1\uD6C4 \uACF5\uACA9)"
+    hitTime: 0
+    activeTime: 0.15
+    hitInterval: 0
+    cooldown: 0.35
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1.3, y: 0.9}
+    size: {x: 2.2, y: 1}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: WEAPON
+    motionValue: 1.5
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SWAP_SUPER_JUMP
+    skillType: SWAP_SKILL
+    weaponType: SWORD
+    memo: "\uAC80 \uC288\uD37C \uC810\uD504 (\u2191+\uAD50\uCCB4, \uC9C0\uC0C1\uB9CC). \uC900\uBE44 \uD6C4 \uC704\uB85C \uCC0C\uB974\uBA70 \uC0C1\uC2B9, \uBA38\uB9AC \uC704 \uD310\uC815\uC73C\uB85C \uCC9C\uC7A5 \uD30C\uAD34"
+    hitTime: 0.12
+    activeTime: 0
+    hitInterval: 0
+    cooldown: 0.5
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0, y: 2.4}
+    size: {x: 1.3, y: 1.2}
+    moveDistance: 8
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: SLASH
+    motionValue: 2
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SWAP_SPEAR_RUSH
+    skillType: SWAP_SKILL
+    weaponType: SPEAR
+    memo: "\uCC3D \uB3CC\uC9C4 (\u2190\u2192+\uAD50\uCCB4). \uC644\uC804 \uC9C1\uC120, \uACF5\uC911 1\uD68C\uB294 ActionConfig Rush_AirCount"
+    hitTime: 0
+    activeTime: 0
+    hitInterval: 0
+    cooldown: 0.4
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0.9, y: 0.9}
+    size: {x: 1.4, y: 1}
+    moveDistance: 6
+    moveSpeed: 24
+    effectiveRange: 0
+    projectileId: 
+    damageType: THRUST
+    motionValue: 2
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SWAP_HAMMER_SMASH
+    skillType: SWAP_SKILL
+    weaponType: HAMMER
+    memo: "\uB9DD\uCE58 \uB0B4\uB824\uCE58\uAE30 (\uAD50\uCCB4 \uD640\uB4DC\uB97C \uBAA8\uC73C\uAE30 \uC644\uB8CC \uC804\uC5D0 \uB5CC)"
+    hitTime: 0
+    activeTime: 0.12
+    hitInterval: 0
+    cooldown: 0.45
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1.1, y: 0.8}
+    size: {x: 1.6, y: 1.6}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: STRIKE
+    motionValue: 2
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SWAP_HAMMER_CHARGED
+    skillType: SWAP_SKILL
+    weaponType: HAMMER
+    memo: "\uB9DD\uCE58 \uD30C\uC1C4 (\uBAA8\uC73C\uAE30 \uC644\uB8CC \uD6C4 \uB5CC). \uC57D\uD55C \uBCBD \uD30C\uAD34"
+    hitTime: 0.6
+    activeTime: 0.15
+    hitInterval: 0
+    cooldown: 0.6
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1.3, y: 0.9}
+    size: {x: 2.2, y: 2}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: STRIKE
+    motionValue: 7
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SKILL_SWORD_LUNGE
+    skillType: COMBAT_SKILL
+    weaponType: SWORD
+    memo: "\uD30C\uACE0\uBCA0\uAE30 (\uC2A4\uD0AC). \uC804\uC9C4\uD558\uB294 \uB3D9\uC548 \uD310\uC815 \uC720\uC9C0, \uBB34\uC801 \uC5C6\uC74C"
+    hitTime: 0
+    activeTime: 0.12
+    hitInterval: 0
+    cooldown: 0.35
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1, y: 0.95}
+    size: {x: 1.8, y: 1.1}
+    moveDistance: 1.5
+    moveSpeed: 15
+    effectiveRange: 0
+    projectileId: 
+    damageType: SLASH
+    motionValue: 1.5
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SKILL_SWORD_CHAIN_1
+    skillType: COMBAT_SKILL
+    weaponType: SWORD
+    memo: "\uC5F0\uD658\uCC38 1\uD0C0 (\u2191+\uC2A4\uD0AC). \uCD94\uAC00 \uC785\uB825 \uC2DC\uAC04\uC740 \uC774 \uD589 \uAC12\uC744 \uC500"
+    hitTime: 0
+    activeTime: 0.1
+    hitInterval: 0
+    cooldown: 0.15
+    inputWindow: 0.45
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1.05, y: 0.95}
+    size: {x: 2, y: 1.1}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: SLASH
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SKILL_SWORD_CHAIN_2
+    skillType: COMBAT_SKILL
+    weaponType: SWORD
+    memo: "\uC5F0\uD658\uCC38 2\uD0C0"
+    hitTime: 0
+    activeTime: 0.1
+    hitInterval: 0
+    cooldown: 0.15
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1.05, y: 0.95}
+    size: {x: 2, y: 1.1}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: SLASH
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SKILL_SWORD_CHAIN_3
+    skillType: COMBAT_SKILL
+    weaponType: SWORD
+    memo: "\uC5F0\uD658\uCC38 3\uD0C0. Cooldown = \uC5F0\uD658\uCC38 \uC7AC\uC0AC\uC6A9 \uB300\uAE30"
+    hitTime: 0
+    activeTime: 0.12
+    hitInterval: 0
+    cooldown: 0.45
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1.15, y: 0.95}
+    size: {x: 2.3, y: 1.2}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: SLASH
+    motionValue: 2
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SKILL_SWORD_PARRY
+    skillType: COMBAT_SKILL
+    weaponType: SWORD
+    memo: "\uD758\uB824\uBCA0\uAE30 (\u2193+\uC2A4\uD0AC). \uD328\uB9AC \uD310\uC815 \xB7 \uC2E4\uD328 \uBE48\uD2C8 \xB7 \uC131\uACF5 FP. \uBC18\uACA9 \uD310\uC815\uC740 \uB2E4\uC74C \uD589"
+    hitTime: 0
+    activeTime: 0.2
+    hitInterval: 0
+    cooldown: 0.5
+    inputWindow: 0
+    lagTime: 0.3
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0, y: 0}
+    size: {x: 0, y: 0}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: NONE
+    motionValue: 0
+    hitStop: 0
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 10
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SKILL_SWORD_COUNTER
+    skillType: COMBAT_SKILL
+    weaponType: SWORD
+    memo: "\uD758\uB824\uBCA0\uAE30 \uC131\uACF5 \uBC18\uACA9"
+    hitTime: 0
+    activeTime: 0.12
+    hitInterval: 0
+    cooldown: 0
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1.1, y: 0.95}
+    size: {x: 2.2, y: 1.2}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: SLASH
+    motionValue: 2.5
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SKILL_HAMMER_CRUSH
+    skillType: COMBAT_SKILL
+    weaponType: HAMMER
+    memo: "\uBD84\uC1C4\uACA9 (\uC2A4\uD0AC). \uC900\uBE44 \uD6C4 \uB0B4\uB824\uCE68, \uBB34\uB108\uC9C4 \uC801 \uCD94\uAC00 \uD53C\uD574"
+    hitTime: 0.55
+    activeTime: 0.15
+    hitInterval: 0
+    cooldown: 0.8
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1.2, y: 0.8}
+    size: {x: 2, y: 1.8}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: STRIKE
+    motionValue: 5
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1.5
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SKILL_HAMMER_UPPER
+    skillType: COMBAT_SKILL
+    weaponType: HAMMER
+    memo: "\uC62C\uB824\uAE68\uAE30 (\u2191+\uC2A4\uD0AC). \uB744\uC6C0, \uBE44\uD589\uD615 \uC2A4\uD0DC\uAC70 \uCD94\uAC00"
+    hitTime: 0
+    activeTime: 0.15
+    hitInterval: 0
+    cooldown: 0.5
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0.9, y: 1.5}
+    size: {x: 1.8, y: 2.4}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: STRIKE
+    motionValue: 1.5
+    hitStop: 0.01
+    staggerRate: 2.5
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 2
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SKILL_HAMMER_SLAM
+    skillType: COMBAT_SKILL
+    weaponType: HAMMER
+    memo: "\uC9C0\uBA74\uAC15\uD0C0 (\u2193+\uC2A4\uD0AC, \uC9C0\uC0C1\uB9CC) \uC9C1\uC811 \uD0C0\uACA9"
+    hitTime: 0
+    activeTime: 0.12
+    hitInterval: 0
+    cooldown: 0.6
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0.9, y: 0.5}
+    size: {x: 1.4, y: 1}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: STRIKE
+    motionValue: 3
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SKILL_HAMMER_SHOCKWAVE
+    skillType: COMBAT_SKILL
+    weaponType: HAMMER
+    memo: "\uC9C0\uBA74\uAC15\uD0C0 \uC804\uBC29 \uCDA9\uACA9\uD30C (\uC9C0\uC0C1 \uC801\uB9CC). \uC9C0\uBA74\uAC15\uD0C0\uC640 \uAC19\uC774 \uB098\uAC10"
+    hitTime: 0
+    activeTime: 0.15
+    hitInterval: 0
+    cooldown: 0
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 2.8, y: 0.25}
+    size: {x: 2.4, y: 0.5}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: STRIKE
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SKILL_SPEAR_FOCUS
+    skillType: COMBAT_SKILL
+    weaponType: SPEAR
+    memo: "\uC9D1\uC911\uC5F0\uACA9 (\uC2A4\uD0AC). \uC81C\uC790\uB9AC \uC5F0\uC18D \uACF5\uACA9, \uD0C0\uACA9\uB9C8\uB2E4 \uCD9C\uD608"
+    hitTime: 0
+    activeTime: 0.6
+    hitInterval: 0.1
+    cooldown: 0.5
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1.3, y: 0.95}
+    size: {x: 2.4, y: 0.8}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: THRUST
+    motionValue: 0.4
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SKILL_SPEAR_PIERCE
+    skillType: COMBAT_SKILL
+    weaponType: SPEAR
+    memo: "\uAFF0\uB6AB\uAE30 (\u2191+\uC2A4\uD0AC). \uC900\uBE44 \uD6C4 \uC77C\uC9C1\uC120 \uAD00\uD1B5, \uCD9C\uD608 \uD6A8\uC728 \uB0AE\uC74C"
+    hitTime: 0.2
+    activeTime: 0.12
+    hitInterval: 0
+    cooldown: 0.6
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 2.75, y: 0.95}
+    size: {x: 5, y: 0.5}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 0
+    projectileId: 
+    damageType: THRUST
+    motionValue: 1.5
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 0.5
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: SKILL_SPEAR_RETREAT
+    skillType: COMBAT_SKILL
+    weaponType: SPEAR
+    memo: "\uBB3C\uB7EC\uCC0C\uB974\uAE30 (\u2193+\uC2A4\uD0AC). \uB4A4\uB85C \uBB3C\uB7EC\uB098\uBA70 \uCC0C\uB984, \uBB3C\uB7EC\uB098\uB294 \uB3D9\uC548 \uD310\uC815 \uC720\uC9C0"
+    hitTime: 0
+    activeTime: 0.15
+    hitInterval: 0
+    cooldown: 0.45
+    inputWindow: 0
+    lagTime: 0
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1.4, y: 0.95}
+    size: {x: 2.2, y: 0.7}
+    moveDistance: 2
+    moveSpeed: 12
+    effectiveRange: 0
+    projectileId: 
+    damageType: THRUST
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 0
+    repeatCount: 1
+    vfx: 
+  - index: MON_JAB
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uC9E7\uC740 \uACAC\uC81C \uBC18\uBCF5: \uB2E8\uD0C0 3\uD68C \u2192 \uAE34 \uD734\uC2DD. \uAC80 \uC720\uB9AC / \uB9DD\uCE58 \uBD88\uB9AC (\uAE34 \uD734\uC2DD \u2192 \uB9DD\uCE58)"
+    hitTime: 0.35
+    activeTime: 0.1
+    hitInterval: 0
+    cooldown: 1.8
+    inputWindow: 0
+    lagTime: 0.25
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0.9, y: 0.75}
+    size: {x: 1.2, y: 0.8}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 1.6
+    projectileId: 
+    damageType: NONE
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 1
+    repeatCount: 3
+    vfx: Enemy_Slash
+  - index: MON_FLURRY
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uACE0\uC815 \uC704\uCE58 \uC5F0\uC18D \uACF5\uACA9: \uC81C\uC790\uB9AC \uC5F0\uD0C0 \u2192 \uB9C8\uC9C0\uB9C9 \uB4A4 \uAE34 \uACBD\uC9C1. \uCC3D \uC720\uB9AC"
+    hitTime: 0.5
+    activeTime: 1.2
+    hitInterval: 0.3
+    cooldown: 1
+    inputWindow: 0
+    lagTime: 1.2
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 1, y: 0.75}
+    size: {x: 1.8, y: 1.2}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 1.8
+    projectileId: 
+    damageType: NONE
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 1
+    repeatCount: 1
+    vfx: Enemy_Slash_Combo
+  - index: MON_HEAVY
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uC288\uD37C\uC544\uBA38 \uAC15\uACF5: \uAE34 \uC608\uACE0 \xB7 \uC608\uACE0\uBD80\uD130 \uD310\uC815\uAE4C\uC9C0 \uC288\uD37C\uC544\uBA38 \u2192 \uAC15\uACF5 \uD6C4\uB51C. \uB9DD\uCE58 \uC720\uB9AC / \uAC80 \uBD88\uB9AC (\uD6C4\uB51C \u2192 \uAC80 \uC5F0\uD658\uCC38)"
+    hitTime: 0.9
+    activeTime: 0.15
+    hitInterval: 0
+    cooldown: 2
+    inputWindow: 0
+    lagTime: 0.9
+    armorStart: 0
+    armorEnd: 1.05
+    offset: {x: 1.2, y: 0.9}
+    size: {x: 2.2, y: 1.8}
+    moveDistance: 0
+    moveSpeed: 0
+    effectiveRange: 2.2
+    projectileId: 
+    damageType: NONE
+    motionValue: 2
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 0
+    hitOrigin: 0
+    parryType: 1
+    repeatCount: 1
+    vfx: Enemy_Slash_Heavy
+  - index: MON_RUSH
+    skillType: MONSTER_ATK
+    weaponType: NONE
+    memo: "\uADFC\uC811 \uC815\uC9C0\uD615 \uB3CC\uC9C4: \uC608\uACE0 \u2192 \uB3CC\uC9C4 \u2192 \uD50C\uB808\uC774\uC5B4 \uC55E\uC5D0\uC11C \uBA48\uCDA4 \u2192 \uAE34 \uACBD\uC9C1. \uB9DD\uCE58 \uC720\uB9AC. \uB3CC\uC9C4\uD558\uB294 \uB3D9\uC548 \uD310\uC815 \uC720\uC9C0"
+    hitTime: 0.5
+    activeTime: 0
+    hitInterval: 0
+    cooldown: 1.5
+    inputWindow: 0
+    lagTime: 1.2
+    armorStart: 0
+    armorEnd: 0
+    offset: {x: 0.6, y: 0.75}
+    size: {x: 1.2, y: 1.4}
+    moveDistance: 7
+    moveSpeed: 12
+    effectiveRange: 7
+    projectileId: 
+    damageType: NONE
+    motionValue: 1
+    hitStop: 0.01
+    staggerRate: 1
+    bleedRate: 1
+    breakDamageRate: 1
+    flyingStaggerRate: 1
+    fpGain: 0
+    moveType: 1
+    hitOrigin: 0
+    parryType: 1
+    repeatCount: 1
+    vfx: Enemy_Charge_Trail
+  projectiles:
+  - index: PROJ_BOLT
+    memo: "\uD654\uC0B4 \xB7 \uD0C4 (\uBC18\uC0AC \uAC00\uB2A5)"
+    speed: 14
+    size: {x: 0.5, y: 0.25}
+    lifetime: 1.5
+    gravity: 0
+    spawnOffset: {x: 0.8, y: 1}
+    flyVfx: Enemy_Shot
+    hitVfx: Enemy_Shot_Hit
+  - index: PROJ_ORB
+    memo: "\uB290\uB9B0 \uB300\uD615 \uAD6C (\uD758\uB824\uBCA0\uAE30 \uBD88\uAC00)"
+    speed: 3
+    size: {x: 1.6, y: 1.6}
+    lifetime: 6
+    gravity: 0
+    spawnOffset: {x: 1, y: 1}
+    flyVfx: Enemy_Orb
+    hitVfx: Enemy_Orb_Burst
